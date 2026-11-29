@@ -68,6 +68,10 @@ We prepared the weighted argument as a standalone English paper. Part I describe
 
 Jiewen Wang submitted the paper to Hexagon, where version 1 is now publicly available as a preprint. [*From Lean to a Natural-Language Proof of the Riemann Hypothesis: A Multi-Agent AI Approach Using a Proof Dependency Graph* (Hexagon 2611.01238v1)](https://hexagonmath.org/2611.01238v1) · [Paper (PDF)](https://github.com/adjoint-functor/theta-periods-to-rh-reader/releases/download/paper-v2026.11.28/rh-natural-language-proof.pdf) · [LaTeX source (ZIP)](https://github.com/adjoint-functor/theta-periods-to-rh-reader/releases/download/paper-v2026.11.28/rh-natural-language-proof-source.zip)
 
+### 29 November 2026 · One target window for a Dirichlet character and its conjugate
+
+Part II now states exactly what the Dirichlet extension needs. Fix a primitive character and assume its weighted sum satisfies the stated pointwise bound on arbitrarily distant power windows at each sufficiently small precision. The Mellin residue counts zeros of both the character and its conjugate with positive weights. The same window estimate therefore supplies both exclusions needed to apply the functional equation. The conclusion passes to every character induced by that primitive character. An independent AI reader checked this deduction and its hypotheses. [Target window and weights](reading-guide.pdf#nameddest=proof.dirichlet-target-window) · [Zero exclusion and change of conductor](reading-guide.pdf#nameddest=proof.dirichlet-single-window-exclusion)
+
 ## AI-proposed candidates for new mathematics
 
 The linked passages give the precise statements and their role in the argument. The list gives the statements in their current scope. Their priority and independent mathematical significance remain open to specialist assessment.
@@ -229,6 +233,10 @@ These licenses apply to the extent the contributors hold rights to license the m
 我们把加权路线整理成一篇独立的英文论文。第一部分介绍多智能体 AI 系统如何从证明依赖图的整体框架入手，逐层写出证明，并核对每一步所需的前提是否都由上游结论给出。第二部分沿加权路线给出经典黎曼猜想的自洽自然语言证明。每一步均可凭正文和所引数学文献核查，无须查阅 Lean 代码。
 
 Hexagon 已收录 Jiewen Wang 提交的预印本，第一版现已公开。[*From Lean to a Natural-Language Proof of the Riemann Hypothesis: A Multi-Agent AI Approach Using a Proof Dependency Graph*（Hexagon 2611.01238v1）](https://hexagonmath.org/2611.01238v1) · [论文（PDF）](https://github.com/adjoint-functor/theta-periods-to-rh-reader/releases/download/paper-v2026.11.28/rh-natural-language-proof.pdf) · [LaTeX 源码（ZIP）](https://github.com/adjoint-functor/theta-periods-to-rh-reader/releases/download/paper-v2026.11.28/rh-natural-language-proof-source.zip)
+
+### 2026 年 11 月 29 日 · 一个目标的窗口估计同时处理特征及其共轭
+
+第二部分明确了狄利克雷推广所需的假设。固定一个本原特征，假设对每个充分小的精度，它的加权和都在任意远的幂次区间上满足文中的逐点上界。Mellin 留数以正权重计入这个特征及其共轭特征的零点重数，因此同一个目标的窗口估计就能排除两者在临界线右侧开带内的零点，再用函数方程处理左侧。结论也适用于由这个本原特征诱导的所有特征。独立 AI 审读者已核查这一步推导及其假设。[窗口假设与权重](reading-guide.pdf#nameddest=proof.dirichlet-target-window) · [零点排除与导子变换](reading-guide.pdf#nameddest=proof.dirichlet-single-window-exclusion)
 
 <a name="candidates-zh"></a>
 

@@ -1611,6 +1611,7 @@ specified intervals. This is precisely the hypothesis of the
 It gives classical RH from the window estimate above.
 
 \subsection{Extension to Dirichlet \texorpdfstring{\(L\)}{L}-functions}
+\teamanchor{proof.dirichlet-target-window}%
 
 \rhrange{The release proves Dirichlet nonvanishing right of \(1/2\)
 away from the principal pole, and places the zeros in
@@ -1682,9 +1683,12 @@ with value zero at nonzeros. The calculation of
         {2\rho(1-\rho)}
  \qquad(0<\Re\rho<1).
 \]
-Thus a zero of any retained character gives a simple pole even
-when shared by several characters. At a real pole the residue is
-positive, since \(0<\rho<1\).
+For \(\mathcal F=\mathcal K\), the term indexed by \(\psi\) contributes
+\(a_\psi(m_\psi(\rho)+m_{\bar\psi}(\rho))\) to the numerator.
+A zero of either character makes this term positive, and all other
+terms are nonnegative. This also covers real characters, for which
+the two multiplicities agree. At a real pole the residue is positive
+since \(0<\rho<1\).
 
 \paragraph{Positive majorants and real poles.}
 \teamanchor{proof.one-sided-positive-majorant}%
@@ -1732,19 +1736,23 @@ residue because \(\alpha>\theta\). The
 therefore excludes its pole at \(\rho\), a contradiction.
 
 \paragraph{Primitive and imprimitive targets.}
-For a hypothetical zero \(\rho\) of \(L(s,\psi)\) with
+\leavevmode\teamanchor{proof.dirichlet-single-window-exclusion}%
+For a hypothetical zero \(\rho\) of \(L(s,\psi)\) or \(L(s,\bar\psi)\) with
 \(1/2<\Re\rho<1\), choose \(1/2<\theta<\Re\rho\) and a fixed
 sufficiently small \(\varepsilon>0\) with \(9\varepsilon\le\theta-1/2\).
-Use \(\mathcal F=\mathcal K\) and put \(g(u)=G_{\mathcal K}(e^u)\).
-The growth bound \(O(e^u(1+u^2))\) gives the required \(Me^{2u}\).
-By \eqref{eq:primitive-target-window}, the integral in
-\eqref{eq:positive-majorant-window} is at most \((\lambda-1)U\)
-on arbitrarily distant windows at \(\lambda=3/2\).
-For each \(\eta>0\) this is at most \(e^{\eta U}\) once \(U\)
-is large. The Mellin residue computation and \(\psi\in\mathcal K\)
-give a pole at \(\rho\), contradicting the criterion.
+Apply the \hyperlink{proof.one-sided-power-window-bound}{pointwise
+power-window criterion} to \(H=G_{\mathcal K}\) for this \(\psi\).
+The finite real sum is continuous and \(O_\psi(x(1+\log^2 x))\)
+by its ramp formula. Its centered Mellin transform has at most
+simple poles in \(\Re s>0\), with positive residues at real poles.
+Equation~\eqref{eq:primitive-target-window} bounds this same \(H(x)\)
+by \(x^\theta\) throughout arbitrarily distant \([Y,Y^{3/2}]\).
+The criterion gives holomorphy on \(\Re s>\theta\), contradicting
+the nonzero residue at \(\rho\).
 
-Let \(\chi\) be a primitive nonprincipal character of conductor \(d\)
+For the conductor-one target, \(\mathcal K=\{1\}\) and the
+\hyperlink{proof.zeta-reflection}{zeta functional equation} completes
+the argument. Otherwise take \(\chi=\psi\), of conductor \(d\)
 and parity \(a\in\{0,1\}\), defined by \(\chi(-1)=(-1)^a\). Its
 completed function is entire and satisfies
 \begin{equation}
@@ -1760,9 +1768,8 @@ has modulus \(1\).
 \cite[(10.17) and Cor.~10.8]{z6montgomery-vaughan}
 The gamma and conductor factors are finite and nonzero in the open
 strip, so a zero there at \(s\) gives one at \(1-s\) for \(\bar\chi\).
-Thus the window bound \eqref{eq:primitive-target-window} for the two
-fixed targets \(\chi\) and \(\bar\chi\) puts every zero in the open
-strip on \(\Re s=1/2\).
+The right-strip exclusion just proved for \(\bar\psi\) therefore
+excludes left-strip zeros of \(\psi\) using the same target window.
 
 For any Dirichlet character \(\chi\) modulo \(N\ge1\), use
 \eqref{eq:common-character-conductor} with its inducing primitive
@@ -1770,9 +1777,11 @@ character \(\chi^*\) of conductor \(d\mid N\).
 The omitted Euler factors preserve the zero orders in \(\Re s>0\).
 For a principal character \(\chi^*=1\), so \(L(s,\chi)\) has a simple
 pole at \(s=1\) of residue \(\prod_{p\mid N}(1-p^{-1})=\varphi(N)/N\).
-Consequently, given the window bound for each primitive target,
-every \(L(s,\chi)\) is nonzero in \(\Re s>1/2\) away from the
-principal pole. Every zero in \(0<\Re s<1\) then has real part \(1/2\).
+Thus \eqref{eq:primitive-target-window} for \(\psi=\chi^*\),
+together with \hyperlink{proof.dirichlet-zero-free-line}{boundary
+nonvanishing}, gives nonvanishing of \(L(s,\chi)\) in \(\Re s>1/2\)
+away from the principal pole. Every zero in \(0<\Re s<1\) then
+has real part \(1/2\).
 Alp\"oge uses
 \releasecite{Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean}{5}{the same change of conductor}
 for the right-hand nonvanishing in the
