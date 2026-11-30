@@ -116,6 +116,10 @@ The 347-page paper by Jiewen Wang is publicly available on Hexagon as version 1 
 
 We simplified the natural-language proof of the weighted route, clarified the exposition and updated the proof map where dependencies changed. Jiewen Wang submitted a 335-page, three-part revision to Hexagon as v2. Part III of the new 824-page integrated reader and Part II of that revision both group 22 AI-proposed candidates by subject. Each entry states the mathematics, gives the proof evidence in one sentence and explains its possible mathematical value or intrinsic interest in light of the literature. The candidates await specialist assessment.
 
+### 30 November 2026 · The target premise and passage links for the Dirichlet extension
+
+The Dirichlet extension now specifies that a character modulo any integer needs the window estimate for its inducing primitive character. The common Mellin calculation counts zeros of that primitive character and its conjugate with positive weights, supplying the two exclusions used in reflection. The window proof map links to the target premise and its zero-exclusion argument. An independent AI reader checked the deduction and the linked hypotheses. [Target window and weights](reading-guide.pdf#nameddest=proof.dirichlet-target-window) · [Zero exclusion and change of conductor](reading-guide.pdf#nameddest=proof.dirichlet-single-window-exclusion)
+
 ## AI-proposed candidates for new mathematics
 
 The twenty-two AI-proposed candidates are grouped by subject. Each entry identifies a result, method or phenomenon worth comparing with earlier work. Several comparisons draw on 仿射变换’s AI-assisted assessment of the original nineteen. Novelty and mathematical significance await specialist review. [Community contributions](https://github.com/adjoint-functor/theta-periods-to-rh-reader/pull/4)
@@ -441,6 +445,10 @@ Jiewen Wang 署名的 347 页论文已在 Hexagon 发布第一版预印本。[*F
 ### 2026 年 11 月 29–30 日 · 自然语言证明与候选目录
 
 我们简化了加权路线的自然语言证明，理顺表述，并在依赖关系变化处同步更新了证明图。Jiewen Wang 将 335 页的三部分论文新版作为 v2 提交至 Hexagon。新版 824 页综合读本的第三部分和这篇论文的第二部分均按主题收录 22 项 AI 建议的新数学候选。每项列出数学陈述，用一句话交代证明依据，并结合已有文献说明其可能的数学价值或内在趣味。这些候选仍待同行评议。
+
+### 2026 年 11 月 30 日 · 狄利克雷推广的目标假设与段落链接
+
+狄利克雷推广现在明确指出，对任意整数模的特征，只需假设诱导它的本原特征满足窗口估计。公共 Mellin 计算以正权重计入这个本原特征及其共轭特征的零点，为函数方程的反射步骤提供两者的零点排除结论。窗口路线证明图也已链接到目标假设及其零点排除论证。独立 AI 审读者已核查推导及链接所指的假设。[窗口假设与权重](reading-guide.pdf#nameddest=proof.dirichlet-target-window) · [零点排除与导子变换](reading-guide.pdf#nameddest=proof.dirichlet-single-window-exclusion)
 
 <a name="candidates-zh"></a>
 

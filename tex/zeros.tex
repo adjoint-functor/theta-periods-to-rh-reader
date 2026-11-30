@@ -1525,8 +1525,8 @@ a_\chi(\Phi_\chi+\Phi_{\bar\chi})\). In the open strip it has residue
             a_\chi\bigl(m_\chi(\rho)+m_{\bar\chi}(\rho)\bigr)}
            {2\rho(1-\rho)}.
 \]
-A zero of a retained character gives a simple pole, since the
-numerator is positive there. At a real pole, \(0<\rho<1\) makes the
+A zero of a retained character or its conjugate gives a simple pole,
+since the numerator is positive there. At a real pole, \(0<\rho<1\) makes the
 residue positive. The continuity and growth
 \(G_{\mathcal F}(x)=O(x(1+\log^2 x))\) for \(x\ge1\) follow from
 the common ramp calculation, with the finite set and weights fixed.
@@ -1625,6 +1625,7 @@ specified intervals. This is precisely the hypothesis of the
 It gives classical RH from the window estimate above.
 
 \subsection{Extension to Dirichlet \texorpdfstring{\(L\)}{L}-functions}
+\teamanchor{proof.dirichlet-target-window}%
 
 \rhrange{The release proves Dirichlet nonvanishing right of \(1/2\)
 away from the principal pole, and places the zeros in
@@ -1660,6 +1661,7 @@ is applied to the primitive character class in the
 \releasecite{Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean}{26}{Dirichlet construction}.
 
 \paragraph{Primitive and imprimitive targets.}
+\leavevmode\teamanchor{proof.dirichlet-single-window-exclusion}%
 For any \(1/2<\theta<1\), fix a sufficiently small \(\varepsilon>0\)
 with \(1/2+9\varepsilon\le\theta\). Equation~\eqref{eq:primitive-target-window}
 gives \(G_{\mathcal K}(x)\le x^\theta\) throughout arbitrarily distant
@@ -1695,9 +1697,11 @@ character \(\chi^*\) of conductor \(d\mid N\).
 The omitted Euler factors preserve the zero orders in \(\Re s>0\).
 For a principal character \(\chi^*=1\), so \(L(s,\chi)\) has a simple
 pole at \(s=1\) of residue \(\prod_{p\mid N}(1-p^{-1})=\varphi(N)/N\).
-Consequently, given the window bound for each primitive target,
-every \(L(s,\chi)\) is nonzero in \(\Re s>1/2\) away from the
-principal pole. Every zero in \(0<\Re s<1\) then has real part \(1/2\).
+Thus \eqref{eq:primitive-target-window} for \(\psi=\chi^*\),
+together with \hyperlink{proof.dirichlet-zero-free-line}{boundary
+nonvanishing}, gives nonvanishing of \(L(s,\chi)\) in \(\Re s>1/2\)
+away from the principal pole. Every zero in \(0<\Re s<1\) then
+has real part \(1/2\).
 Alp\"oge uses
 \releasecite{Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean}{5}{the same change of conductor}
 for the right-hand nonvanishing in the
