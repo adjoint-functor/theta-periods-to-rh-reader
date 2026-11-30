@@ -148,33 +148,35 @@ and collaborators \cite{sernau-compact,sernau-readable}. A common family
 of rows connects bounds for periods and traces to an arithmetic volume
 comparison. Cancellation bounds the signed remainder. The prime-sum
 identity uses that remainder at the two scales of the same datum.
-For each fixed precision, a quadratic large sieve supplies the
-quadratic character \(\chi_d\) for the zero test. A finite maximum
-then selects one square per covering interval. At each such square
-the untwisted determinants and fixed local allowances select at most
-one coefficient place. When a test is needed, choose a fitted
-character \(\theta\) there and take the first-order Hecke bound at
-the selected embedding. Both integral tests use that character
-and its prescribed powers on the same rows. The prime number
-theorem at the auxiliary scale and interpolation then give the
-real-scale bound used to exclude zeros.
+For each precision, a quadratic large sieve supplies a prime \(d\)
+such that \(L(s,\xi\chi_d)\) is zero-free in the prescribed box for
+every character \(\xi\bmod18480\), where \(\chi_d=(\cdot/d)\).
+The arithmetic applies at every sufficiently large integer square.
+The untwisted
+determinant and preassigned allowances would give a witness at one
+coefficient place if the global bound failed.
+At that place one fitted character \(\theta\) gives the first-order
+Hecke bound at the chosen embedding and the two integral tests on
+the same rows with its prescribed powers. The prime number theorem
+at the auxiliary scale and interpolation then give the real-scale
+bound used to exclude zeros.
 
 \begin{center}
 \begin{tikzpicture}[x=1mm,y=1mm]
   \node[argument block,fill=FieldTint] (data) at (0,0)
     {\shortstack{\hyperlink{proof.weighted-twist}{Fixed zero-free twist}\\
-      \hyperlink{proof.weighted-square-selection}{Test square and datum}}};
+      \hyperlink{proof.weighted-square-scale}{Integer square and datum}}};
   \node[argument block] (rows) at (55,0)
     {\hyperlink{proof.weighted-rows}{\shortstack{Short lifts and rank\\on the same rows}}};
   \node[argument block,fill=TraceTint,text width=43mm] (height) at (110,0)
-    {\shortstack{\hyperlink{proof.weighted-selected-coefficient}{Coefficient place and volume}\\
+    {\shortstack{\hyperlink{proof.weighted-denominator-witness}{Local witness and volume}\\
       \hyperlink{proof.weighted-height}{Height cancellation}}};
   \node[argument block,fill=AnalysisTint] (prime) at (110,-20)
-    {\shortstack{Bound at the test square\\
+    {\shortstack{Bound at integer squares\\
       \hyperlink{proof.weighted-prime-identity}{Two-scale identity} and\\
-      \hyperlink{proof.weighted-second-scale}{fixed-modulus PNT}}};
+      \hyperlink{proof.fixed-modulus-pnt}{fixed-modulus PNT}}};
   \node[argument block,fill=AnalysisTint] (squares) at (55,-20)
-    {\hyperlink{proof.weighted-squares}{\shortstack{Block maximum and\\square interpolation}}};
+    {\hyperlink{proof.weighted-squares}{\shortstack{Interpolation from the\\upper adjacent square}}};
   \node[argument block,fill=AnalysisTint] (zeros) at (0,-20)
     {\hyperlink{proof.weighted-rh}{\shortstack{Landau's lemma\\and zeta zeros}}};
   \draw[argument arrow] (data.east) -- (rows.west);
@@ -196,9 +198,9 @@ traces the dependencies and links to the supplying passages.
 
 Part~II retains the \hyperlink{proof.route-comparison}{ordinary window
 argument}, including the extension from corresponding window bounds
-for primitive Dirichlet targets. \hyperref[part:candidates]{Part~III} places the nineteen
-AI-proposed candidates from the window reconstruction alongside the
-relevant earlier mathematics. Human specialist assessment is pending.
+for primitive Dirichlet targets. \hyperref[part:candidates]{Part~III} groups twenty-two AI-proposed
+candidates from both routes by subject and compares their statements and proofs
+with earlier mathematics. Human specialist assessment is pending.
 
 \vfill
 \noindent{\color{RuleGrey}\rule{\linewidth}{.4pt}}\par
@@ -206,7 +208,7 @@ relevant earlier mathematics. Human specialist assessment is pending.
 {\small
 \noindent Original argument by Levent Alp\"oge.\par
 \noindent Reading edition by The Theta Periods to RH Reading Edition
-contributors, revised 28~November~2026.\par
+contributors, revised 30~November~2026.\par
 \noindent Original text and figures in this edition are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 Third-party materials retain their terms.\par
@@ -238,9 +240,9 @@ Choose a prime \(d=d_k\equiv9239\pmod M\) for which
 \]
 where \(\chi_d(n)=\bigl(\frac nd\bigr)\) and \(\chi\chi_d\) is viewed
 at modulus \(Md\). The choice is simultaneous for all characters
-modulo \(M\), including imprimitive ones. Since \(9239\) is prime to
-\(M\), the twist is nonprincipal by the Chinese remainder theorem, so
-its \(L\)-function is entire. The class also satisfies
+modulo \(M\), including imprimitive ones. Each twist has
+\hyperlink{proof.weighted-twist-conductor}{primitive conductor \(f_\chi d>1\)},
+so its \(L\)-function is entire. The class also satisfies
 \(d\equiv7\pmod8\), \(M\mid2(d+1)\) and \(M\nmid d+1\), as required
 for the arithmetic construction.
 The \hyperlink{proof.weighted-twist-exceptions}{quadratic large sieve with
@@ -248,14 +250,14 @@ a mollified zero detector} gives a power saving for the exceptional
 primes for each character. Taking the finite union before choosing
 \(d_k\) supplies this prime for the whole rectangle.
 
-The target for classical RH is the conductor-one character, induced to
-\(M\). Fix \(d_k\) before choosing the first scale. In each block
-\([2^{2^j},2^{2^{j+1}}]\), \(j\ge1\), the
-\hyperlink{proof.weighted-square-selection}{weighted ramp selects one
-square} before the arithmetic datum is formed. The arithmetic below
-is used at those squares for all sufficiently large \(j\), with
-thresholds allowed to depend on \(k\) and \(d_k\). We have
-\(0<\varepsilon<1/100\) and \(8\varepsilon=1/(2k)\).
+The target for classical RH is the conductor-one character induced to
+\(M\).
+
+\teamanchor{proof.weighted-square-scale}%
+With \(k\) and \(d_k\) fixed, take any sufficiently large integer
+square \(x\). The threshold for the arithmetic construction may depend
+on \(k,d_k\). We have \(0<\varepsilon<1/100\) and
+\(\beta_k=1/2+16\varepsilon_k\).
 
 \section*{The arithmetic volume comparison}
 \addcontentsline{toc}{section}{The arithmetic volume comparison}
@@ -288,8 +290,8 @@ follows.
  & \textbf{Weighted prime sums} & \textbf{Ordinary windows} \\
 \midrule
 Fields and scales &
-One fixed quadratic field and an admissible datum at the square
-selected by the weighted ramp in each sufficiently distant block. &
+One fixed quadratic field and an admissible datum at every
+sufficiently large integer square. &
 A fitted family with character estimates, Selmer bounds and both
 sampling arrays on admitted real intervals. \\
 Periods and rank &
@@ -299,14 +301,14 @@ Simultaneous theta--Bessel comparison on the prescribed word tests.
 Equal-word and mixed trace estimates supply the rank and lattice
 comparison on the matching record. \\
 Local and global\newline bounds &
-The untwisted determinants and fixed allowances select at most one
-coefficient prime. The fitted twist there controls the determinant
-for the product formula. &
+A failure of the global determinant bound would give a local witness
+at one coefficient prime. The fitted twist there rules out that
+witness. &
 Local valuations and donor lengths, integral division and slope
 bounds give \(D(u_*)\le E_{x_I}\) on the selected record. \\
 Prime sums and zeros &
 The progression \(1\bmod M\) with weight \(1-\chi_d(n)\), the datum's
-auxiliary scale, the block maximum, square interpolation and Landau's lemma. &
+auxiliary scale, square interpolation and Landau's lemma. &
 The ordinary ramp \(G_1\), finite Fourier inversion at a maximizing
 translate, the extremum at \(x_I\) and Kaczorowski--Pintz oscillation. \\
 \bottomrule
@@ -372,15 +374,13 @@ need all of the first \(m\) powers at the
 \hyperlink{proof.weighted-selected-coefficient}{selected coefficient place}.
 
 \paragraph{From prime sums to zeros.}
-The \hyperlink{proof.centered-ramp-maximum}{maximum principle for a
-centered ramp} and its \hyperlink{proof.mellin-ramp-kernel}{Mellin kernel}
-apply with different coefficients. For instance, the ordinary sum
-counts \(2^j\) with weight \(\log 2\) for every \(j\ge1\), whereas none
-of these powers lies in \(1\bmod M\). The
-\hyperlink{proof.weighted-square-selection}{weighted maximum} is taken
-over squares and needs interpolation. The
-\hyperlink{proof.classical-window-test-scale}{ordinary maximum} is
-taken over a real interval. The weighted auxiliary scale uses the
+Both arguments use the \hyperlink{proof.mellin-ramp-kernel}{centered
+Mellin kernel} with their respective coefficients. The bound at
+every sufficiently large integer square gives the weighted
+\hyperlink{proof.weighted-squares}{real-scale estimate by interpolation}.
+The \hyperlink{proof.classical-window-test-scale}{ordinary test scale}
+maximizes a centered discrepancy on a real interval. The weighted
+auxiliary scale uses the
 \hyperlink{proof.fixed-modulus-pnt}{fixed-modulus von Mangoldt estimate}.
 The \hyperlink{proof.full-interval-prime-progressions}{full-interval
 progression estimate} handles the growing window moduli. The weighted zero test
@@ -391,8 +391,8 @@ Sections~\ref{sec:family}--\ref{sec:zeros} give the window argument
 from its own hypotheses. The \href{proof-map.html\#window}{window
 proof map} follows that chain and records the formal inputs that still
 supply individual implications. A \hyperlink{proof.weighted-window-variant}{weighted
-variant using power windows} takes the discrepancy of Part~I and
-requires arithmetic at a different set of scales.
+variant using power windows} applies the same maximum rule to the
+weighted discrepancy at real test scales.
 
 \section*{The selected scale on a window}
 \addcontentsline{toc}{section}{The selected scale on a window}
@@ -403,7 +403,31 @@ The analytic estimate concerns the centered sum
   \qquad(x>0).
 \end{equation}
 Here \(\Lambda\) is the von Mangoldt function, \(\gamma\) is Euler's
-constant and \(r_+=\max(r,0)\). For each sufficiently small fixed
+constant and \(r_+=\max(r,0)\).
+
+\paragraph{The maximum of a centered ramp on an interval.}
+\teamanchor{proof.centered-ramp-maximum}%
+For real \(b(n),a,c\) in \eqref{eq:common-ramp-count}, fix
+\(0<\alpha<1\) and \(\kappa>0\). The continuous function
+\(B(y)=\mathcal R_b(y)-\kappa y^{\alpha-1}\) has a least maximizer
+\(y_*\) on \([Y,Z]\subseteq[1,\infty)\). If
+\(\mathcal R_b(y_*)\le\kappa y_*^{\alpha-1}\), then
+\(\mathcal R_b(y)\le\kappa y^{\alpha-1}\) throughout the interval.
+The constant \(c\) leaves the maximizing set unchanged.
+Equation~\eqref{eq:common-ramp-count} gives
+\begin{equation}\label{eq:common-ramp-maximum}
+ B(y)-B(Y)=\int_Y^y
+      \frac{A_b(t)-at+(1-\alpha)\kappa t^\alpha}{t^2}\,dt
+      \qquad (Y\le y\le Z).
+\end{equation}
+If \(a>\alpha(1-\alpha)\kappa Y^{\alpha-1}\), the function
+\(at-(1-\alpha)\kappa t^\alpha\) is strictly increasing on the
+interval. Between successive support points of \(b\), the count
+\(A_b(t)\) is constant. Thus it suffices to compare the endpoints,
+the support points in \((Y,Z)\), and any interior solution of
+\(at-(1-\alpha)\kappa t^\alpha=A_b(t)\) in each open piece.
+
+For each sufficiently small fixed
 \(\varepsilon>0\), choose one classical family and fix a common
 threshold \(x_*\). In any admitted interval \(I=[Y,Y^{3/2}]\)
 above \(x_*\), the prime powers up to \(Y^{3/2}\) select a scale
@@ -474,692 +498,430 @@ rational projector and gave the elementary-divisor comparison
 \section*{A weighted variant on power windows}
 \addcontentsline{toc}{section}{A weighted variant on power windows}
 
-\noindent\rhscopelabel{TraceTint}{Optional stronger bound}\enspace
-With \(M=18480\), a fixed admissible \(d\) and \(0<\varepsilon<1/100\),
-the compact Lean proof gives \(R_{d,M}(x)\le x^{-1/2+8\varepsilon}\) at
-every sufficiently large real \(x\). It moves \(\log x_1\) within an
-auxiliary window to bound the error there.
-\weightedpin{grh-compact/src/New/Main.lean}{147-L167}{Compact all-real bound.}
-Part~I keeps the original \(x_1\) and uses \eqref{eq:weighted-square-bound}
-at the \hyperlink{proof.weighted-square-selection}{selected square} of
-each sufficiently distant covering block for \(d=d_k\),
-\(\varepsilon=\varepsilon_k\). Maximality and interpolation give the bound with
-exponent \(\beta_k-1\) on all large real scales in
-\eqref{eq:weighted-real-bound}.
-
 \teamanchor{proof.weighted-window-variant}%
 Fix \(k,d=d_k\) as in Part~I, and fix \(\lambda>1\). On each of an
 arbitrarily distant sequence of intervals \(I=[Y,Y^\lambda]\), take the
 least maximizer \(x_I\) of \(R_{d,M}(x)-x^{\beta_k-1}\). The
 \hyperlink{proof.centered-ramp-maximum}{maximum rule} applies on the
 real interval with \(b=\lambda_{d,M}\), \(a=1/\varphi(M)\),
-\(c=c_{d,M}\), \(\alpha=\beta_k\) and \(\kappa=1\). It determines
-\(x_I\) from the sum and the interval. Assume that at each such \(x_I\) there is an
-admissible datum with the scale relations and arithmetic bound
-\eqref{eq:weighted-star} of Part~I. The scale \(x_I\) may be a nonsquare.
-At the level of the formal sources the compact data construction and
-volume comparison supply these inputs at all sufficiently large real
-scales, as in the \hyperlink{proof.weighted-data}{data theorem}.
-The \hyperlink{proof.weighted-second-scale}{fixed-modulus estimate at
-the auxiliary scale} applies at these real scales as well and gives
-\(R_{d,M}(x_I)\le x_I^{\beta_k-1}\) for large \(Y\). By maximality,
-\(R_{d,M}(x)\le x^{\beta_k-1}\) throughout each such interval. With the
-square data of Part~I, the eventual bound \eqref{eq:weighted-real-bound}
-also gives this estimate on every sufficiently distant window.
+\(c=c_{d,M}\), \(\alpha=\beta_k\) and \(\kappa=1\). For large
+\(Y\) the derivative condition holds, so the support of the sum
+through \(Y^\lambda\) determines \(x_I\). The test point can be a
+nonsquare. It suffices to obtain \(R_{d,M}(x_I)\le x_I^{\beta_k-1}\)
+at each such point, since maximality then gives the bound throughout
+each interval.
+
+For \(\varepsilon=\varepsilon_k\), the compact construction supplies
+a datum at every sufficiently
+large real \(x_I\), with \(\log x_1=x_I^{\varepsilon/6}\),
+\(\log b=x_I^\varepsilon\), \(m\ge\sqrt{x_I}\) and
+\(J\ge T/\log b\). Its signed inequality
+\(m\operatorname{rem}\le fa(\log b)^5\) applies to that datum,
+with the two-scale remainder identity on the same weights.%
+\footnote{\weightedpin{grh-compact/src/New/Data/DataExist.lean}
+{47-L51}{Data at real scales}, \weightedpin{grh-compact/src/New/Main.lean}
+{117-L121}{The signed inequality}, and
+\weightedpin{grh-compact/src/New/Endgame/ShortAndEnough.lean}
+{84-L87}{Remainder on the same datum}.}
+The fixed-modulus estimate \eqref{eq:weighted-second-scale-error}
+then gives
+\[
+ R_{d,M}(x_I)\le \varphi(M)x_I^{-1/2+6\varepsilon}
+                            +(1+x_I^\varepsilon)x_I^{-2}.
+\]
+Both terms are \(o(x_I^{\beta_k-1})\) since
+\(\beta_k=1/2+16\varepsilon_k\). This gives the required estimate
+at \(x_I\) for large \(Y\).
 
 Apply the \hyperlink{proof.one-sided-power-window-bound}{pointwise
 power-window criterion} with \(H(x)=xR_{d,M}(x)\) and
-\(\theta=\beta_k\). The ramp is continuous. Since
-\(0\le\lambda_{d,M}(n)\le2\Lambda(n)\), its defining sum gives
-\(\lvert H(x)\rvert\ll_{d,M}x(1+\log^2 x)\ll_{d,M}x^2\) for \(x\ge1\).
+\(\theta=\beta_k\). Since \(0\le\lambda_{d,M}(n)\le2\Lambda(n)\),
+the \hyperlink{proof.mellin-ramp-kernel}{ramp calculation}
+gives a continuous \(H\) with \(\lvert H(x)\rvert\ll_{d,M}x^2\).
 Its \hyperlink{proof.weighted-polar}{Mellin transform}
 \(\Phi_{d,M}(s)\) is meromorphic on \(\Re s>0\), with at most
-simple poles. For real \(\beta_k<\sigma<1\), every twisted order in
-\eqref{eq:weighted-residue} vanishes and the denominator is positive,
-so each real pole there has positive residue. There are no poles on
-\(\Re s\ge1\). On the indicated windows \(H(x)\le x^{\beta_k}\),
+simple poles. The \hyperlink{proof.weighted-real-residue-sign}{residue
+test} gives positive residue at every real pole above \(\beta_k\).
+On the indicated windows \(H(x)\le x^{\beta_k}\),
 which excludes every pole in \(\Re s>\beta_k\). A zeta zero \(\rho\)
 with \(\beta_k<\Re\rho<1\) and \(|\Im\rho|\le k\) would give a pole
 by the \hyperlink{proof.weighted-rh}{principal contribution and twist
 nonvanishing} of Part~I. Increasing \(k\) and applying the
 \hyperlink{proof.zeta-reflection}{common reflection argument} gives RH.
 
+\paragraph{An all-real estimate in the compact proof.}
+With \(M=18480\), a fixed admissible \(d\) and \(0<\varepsilon<1/100\),
+the compact proof gives \(R_{d,M}(x)\le x^{-1/2+8\varepsilon}\) at
+every sufficiently large real \(x\). It moves \(\log x_1\) within
+an auxiliary window to bound the error there.
+\weightedpin{grh-compact/src/New/Main.lean}{147-L167}{Compact all-real bound.}
+
+\section*{An effective uniform ray-prime variant}
+\addcontentsline{toc}{section}{An effective uniform ray-prime variant}
+
+The following optional form also allows the quadratic field to vary.
+
+\teamanchor{proof.weighted-effective-ray-primes}%
+For a prime \(d>3\) with \(d\equiv3\pmod4\), put \(K=\mathbf Q(\sqrt{-d})\).
+Let \(H\ge3\) be an integer and \(B'=4dH^2\). There is an absolute
+effective \(C_{\rm p}>0\) such that, if \(X\ge(B')^{C_{\rm p}}\) and
+\(1\le v_0<v_1\le2\) with \(v_1-v_0\ge1/2\), there is a prime
+\(P\in(v_0X,v_1X]\) with \(P=\pi\bar\pi\) for
+\(\pi\in\mathcal O_K\) satisfying \(\pi\equiv1\pmod{H\mathcal O_K}\).
+
+Take the ray class field \(L/K\) of \(H\mathcal O_K\). The Artin map
+identifies the ideals prime to \(H\), modulo principal ideals with a
+generator congruent to one, with \(\operatorname{Gal}(L/K)\)
+\cite[Ch.~V, Theorems~3.5--3.6]{f1milne-cft}.
+Conjugation preserves the ray subgroup, so uniqueness of the class
+field gives that \(L/\mathbf Q\) is Galois. A rational prime \(P\)
+prime to \(dH\) that splits completely in \(L\) has a prime
+\(\mathfrak p\) of norm \(P\) in the trivial ray class of \(K\).
+Thus \(\mathfrak p=(\pi)\) with \(\pi\in\mathcal O_K\) and
+\(\pi\equiv1\pmod{H\mathcal O_K}\). Its norm gives
+\(\pi\bar\pi=P\equiv1\pmod H\).
+
+Apply Thorner and Zaman with base field \(\mathbf Q\), conjugacy class
+\(\{1\}\) in \(\operatorname{Gal}(L/\mathbf Q)\), and abelian subgroup
+\(\operatorname{Gal}(L/K)\) with fixed field \(K\). Its Hecke characters
+have conductors dividing \(H\mathcal O_K\), so their largest conductor
+norm \(Q_{\rm TZ}\) is at most \(H^2\). The absolute discriminant \(d\)
+and degree \(2\) of \(K\) give the theorem's parameter
+\(D_{\rm TZ}=4dQ_{\rm TZ}\le B'\).
+For \(y\ge D_{\rm TZ}^{c_2}\) the count \(\Pi(y)\) of unramified rational
+primes at most \(y\) splitting completely in \(L\) is
+\[
+ \Pi(y)=\frac{A(y)}{[L:\mathbf Q]}(1+e(y)),\qquad
+ e(y)=O\!\left(e^{-c_3\log y/\log D_{\rm TZ}}
+                    +e^{-\sqrt{c_3\log y/2}}\right)
+\]
+with absolute effective constants
+\cite[Theorem~1.4, p.~1042, and \S2]{f6thorner-zaman-chebotarev}.
+Here \(A(y)=\operatorname{Li}(y)\) in the ordinary case. If there is
+an exceptional real zero \(\beta_1\) with
+\(0<1-\beta_1<1/(8\log D_{\rm TZ})\), then \(\beta_1>1/2\) and
+\(A(y)=\operatorname{Li}(y)-\operatorname{Li}(y^{\beta_1})\), since the
+exceptional character has value one on the identity class.
+
+Put \(q_X=1-X^{\beta_1-1}>0\) in the exceptional case and \(q_X=1\)
+otherwise. On \(X\le y\le2X\) one has
+\[
+ A'(y)\ge q_X/\log(2X),\qquad A(y)\ll Xq_X/\log X .
+\]
+In the exceptional case the derivative is
+\((1-y^{\beta_1-1})/\log y\). Also, integrating from \(y^{\beta_1}\)
+to \(y\) gives \(A(y)\le2y(1-y^{\beta_1-1})/\log y\).
+Since \(y\le X^2\), the factor \(1-y^{\beta_1-1}\) is at most \(2q_X\).
+In the ordinary case the upper bound follows by splitting the
+logarithmic integral at \(\sqrt y\).
+The main-term increment \(A(v_1X)-A(v_0X)\) is at least
+\(Xq_X/(2\log(2X))\). The two endpoint errors in
+\([L:\mathbf Q](\Pi(v_1X)-\Pi(v_0X))\) have total absolute value
+\[
+ O\!\left(\frac{Xq_X}{\log X}
+       \left(e^{-c_3\log X/\log B'}+e^{-\sqrt{c_3\log X/2}}\right)\right).
+\]
+The common positive factor \(Xq_X/\log X\) cancels in the comparison.
+Since \(B'\ge252\), choose \(C_{\rm p}\ge\max(1,c_2)\) large enough
+to make the error smaller than the main-term increment for
+\(X\ge(B')^{C_{\rm p}}\). The count difference is positive. Each prime
+in it exceeds \(X\ge B'>dH\), so the ray class argument supplies its
+generator.
+
 \clearpage
 \part{AI-proposed candidates for new mathematics}
 \label{part:candidates}
 \markboth{AI-proposed candidates for new mathematics}{}
 
-We compare the nineteen candidates below with earlier results under
-the hypotheses, normalizations and uniformity needed in the window
-reconstruction. A short deduction from earlier work can supply the
-required conclusion. A broader range or a reusable argument can make
-a candidate worth recording. The sections specify the scope of the
-independent proof checks.
+These twenty-two AI-proposed candidates are grouped by subject.
+Each entry identifies a result, method or phenomenon worth comparing with earlier work.
+Several comparisons draw on the \href{https://github.com/adjoint-functor/theta-periods-to-rh-reader/pull/4}{community assessment of the original nineteen}.
+Novelty and mathematical significance await specialist review.
 
-\subsubsection*{Arithmetic windows and Galois cohomology}
-\noindent\textbf{\hyperlink{candidate.family}{Uniform bounds for higher fine Selmer groups}}.
-Fix the primitive target \(\psi\), \(0<\varepsilon<1/52\) and the
-dyadic profile \(h\) from Section~\ref{sec:family}. The release gives
-\(J\ge1\) and \(X_0\). For every \(X\ge X_0\) and every pair \(q,d\)
-with the prescribed sizes and congruences at \(Z=X^{1/J}\), there is
-\(W\ge Z\) with \(W^2\le X\). At every real \(y\in[W,W^2]\), every
-CM field \(E\) of the prescribed type at \((h(y),q,d)\) satisfies
-\[
- \sum_{\ell\in S}(\log\ell)
-   \sum_{1\le r<\lfloor y^{401}\rfloor}s_\ell(E,r)
-   \le \exp(y^\varepsilon/2)
- \qquad\text{for every finite set \(S\) of primes}.
-\]
-Here \(s_\ell(E,r)\) is the length of the localization kernel for the
-Tate twist \((-r)\).
-\rhrange{The window above works for every primitive target and every
-admissible auxiliary prime pair, with the \(401\) cutoff on \([W,W^2]\).}
-{At conductor one, the analytically selected pair and its actual
-fields need the \(400\) cutoff on arbitrarily distant intervals
-\([Y,Y^{3/2}]\). The remaining odd-primary plus estimate is supplied
-by the release.}
-Duality bounds these lengths at each fixed field
-and twist in terms of \(K_{2r}(\mathcal O_E)\)
-\cite{f1milne-adt,f1weibel-kbook}. For \(\psi=1\), prime-counting,
-zero-density estimates and the explicit formula give the required three
-quadratic-twist bounds, their logarithmic-derivative bounds, and the
-large-argument estimate for all primitive host associates
-\cite{f1thorner-zaman,f1thorner-zaman-density,f1heath-brown,f1ihara-murty-shimura}.
-For classical zeta, \hyperlink{proof.selmer-classical-all-layers}{Mizusawa's class-group
-calculation and the two parity formulas} bound the dyadic summands at
-every layer and twist, uniformly as the auxiliary primes move.
-For the cutoff \(\lfloor x^{400}\rfloor\) needed in integral division,
-the \hyperlink{proof.selmer-classical-low-layer}{small-layer estimate}
-also bounds part of the odd-primary contribution. The remaining
-\hyperlink{proof.selmer-classical-residual}{odd-prime plus sum}
-must be controlled on the same real interval.
+Each title links to its mathematical passage and \emph{Evidence} to the fixed Lean source.
+Natural-language proofs appear in this reader, the standalone weighted paper and the
+\href{https://github.com/adjoint-functor/theta-periods-to-rh-reader}{project repository}.
 
-The \textbf{\hyperlink{candidate.crystalline-rows}{lifting of integral finite
-cohomology classes with separated Hodge jumps}} occurs at inert places
-in Section~\ref{sec:integral}. Let \(K/\mathbf Q_\ell\) be unramified
-of degree \(n\), \(\ell\ge11\), and let \(T_1\twoheadrightarrow T_2\)
-be a surjection of crystalline lattices over a coefficient ring
-\(\mathcal O\) whose fraction field splits \(K\). Write \(r\) for the
-rank of \(T_2\). For each embedding of \(K\), its decreasing-filtration
-jumps lie in a central interval and one signed interval. Large
-intervals can occur singly or in pairs in Frobenius order, with at
-least \(j\) small labels between successive groups. The large
-intervals have the prescribed comparable size, separated from the
-central interval as in Section~\ref{sec:integral}. Write \(H\) for
-the common bound on the absolute endpoints of all the intervals and
-\(g\) for the sum of the three small width parameters. For the full
-inverse-image Bloch--Kato finite condition the bound is
-\[
- \frac{\operatorname{length}_{\mathcal O}
-   \operatorname{coker}[H^1_f(K,T_1)\longrightarrow H^1_f(K,T_2)]}
-      {\operatorname{length}_{\mathcal O}(\mathcal O/\ell\mathcal O)}
- \ \ll\ (n+1)r\!
- \left(\frac{H}{(\ell-1)^{j+1}}+(g+1)(j+1)+
-             \log_\ell\max(1,H)\right).
-\]
-The cyclic spacing suppresses the contribution from the largest
-jumps even when their average width exceeds the Fontaine--Laffaille
-range of Zhu's Theorem~B. An integral description of \(H^1_f\) for
-an individual lattice with one-sided weights is available from
-Čoupek, Gazaki and Marmora \cite{zhu-labelled,cgm-integral}.
-In the \hyperlink{proof.crystalline-cluster-lifting}{proof of the
-lifting bound}, the intervening small jumps control the loss in
-integral Frobenius coordinates. At two large jumps of opposite
-signs, compatibility of the two lifts must be proved in both cyclic
-orders. The local lifts then give one exponent annihilating the
-cokernel, independently of the number of pairs. This supplies the
-corresponding inert-place term in the Hecke lattice comparison.
-\rhrange{The clustered bound is uniform over surjections with the
-stated signed jump windows and arbitrary allowed multiplicities.}
-{A cokernel bound on the installed long inert rows that fits the
-weighted Hecke length budget. Short and all-thick rows have separate
-estimates.}
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Selmer groups and torsion specialization}{inventory.topic.selmer}
+\subsection*{Selmer groups and torsion specialization}
 
-The \textbf{\hyperlink{candidate.residual-crystalline-admissibility}{finite
-condition for torsion extensions with prescribed crystalline lifts}}
-concerns a fixed lattice. Let \(K/\mathbf Q_\ell\) be unramified,
-\(\ell\ge5\), and let the coefficient DVR \(\mathcal O\), with
-uniformizer \(\lambda\), contain the integers of every conjugate
-of \(K(\mu_\ell)\). Fix a crystalline lattice \(T\) with labelled
-filtration jumps \(U_i\), and characters
-\(\chi_c=\chi_1\varepsilon_\ell^{1-c}\), \(1\le c\le t\), with
-labelled jumps \(w_i+c-1\). Section~\ref{sec:integral} gives
-the separation and residue conditions on these jumps at each embedding.
-For a finite \(\mathcal O\)-module \(X\) with trivial action, a class
-in \(H^1(K,T(\chi_1^{-1})\otimes X)\) gives extensions of
-\((\mathcal O/\lambda^a)(\chi_1)\) by \(T\otimes X\) for
-\(\lambda^a X=0\). Test whether for every sufficiently large \(a\)
-the extension is a quotient of nested stable lattices in a finite
-direct sum of crystalline representations. Each summand must have
-the full labelled jumps and residual characteristic polynomials of
-\((T\otimes\operatorname{Frac}\mathcal O)\oplus\bigoplus_c\chi_c\).
-The classes passing the test form exactly the image of
-\[
- H_f^1(K,T(\chi_1^{-1}))\otimes_{\mathcal O}X
-       \longrightarrow H^1(K,T(\chi_1^{-1})\otimes_{\mathcal O}X).
-\]
-Here the integral finite group is the inverse image of the rational
-Bloch--Kato group. With a lattice in \(\chi_c\) in place of \(T\),
-the same test gives zero for \(c\ge2\) and the unramified subgroup
-for \(c=1\). In particular, an isomorphism of two crystalline lattices
-modulo \(\lambda^a\) identifies their finite images at that precision
-when the characters and labelled type agree. This conclusion reaches
-some profiles beyond the Fontaine--Laffaille range. For short
-crystalline representations over \(\mathbf Q_\ell\), Atobe and
-coauthors lift a residue-field subquotient extension together with
-suitable endpoints \cite[Lemma~7.6]{atobe-harder-crystalline}.
-Here the endpoints are prescribed. The three local conclusions give
-zero local loss at the large primes satisfying the separation conditions.
-\rhrange{The release identifies the finite condition in both directions
-for arbitrary finite coefficient modules with the prescribed endpoints.}
-{At the selected large nonexceptional primes and cyclic coefficient
-lengths, admissibility implies the finite condition on the cuspidal
-slot, vanishing on the higher character slots, and unramifiedness on
-the first character slot.}
+\Needspace{5\baselineskip}
+\teamanchor{inventory.21}%
+\noindent\textbf{\hyperlink{candidate.odd-cocycle-bound}{One integer bounding finite Tate-twisted cocycles}}\par\nobreak
+\noindent\emph{Statement.} Let \(E\subseteq\mathbf Q(\mu_N)\) be CM and fix \(t\ge1\). For each prime \(\ell\), depth \(\nu\), index \(0\le e<t\) and finite coefficient extension \(O/\mathbf Z_\ell\), take continuous cocycles in \((O/\ell^\nu O)(-e)\) unramified away from \(\ell\). At \(e=0\) they vanish on inertia above \(\ell\). For \(e>0\) they vanish on the local cyclotomic kernels above \(\ell\) and obey \(z(cgc^{-1})=-z(g)\), where \(c\) is complex conjugation. Divide \(O\)-length by the ramification index and normalize \(v_\ell(\ell)=1\). One positive integer \(X_{\rm L}\le h_E\,2^{4(N+t+3)^{27}}\), with \(h_E\) the class number, bounds every such length by \(v_\ell(X_{\rm L})\) when \(O\) contains a primitive root of unity whose order is the exponent of \((\mathbf Z/N\mathbf Z)^\times\). If \(i\in E\) and \(E/E^+\) is unramified at finite places, the integer \(X=h_E2^{C_2}\prod_{k=2}^t|M_k|w_k(E)\) bounds the lengths by \(v_\ell(X)\) over every finite coefficient extension and satisfies \(\log X\ll n^2\log(2N)+nt^2\log(2ntN)\), where \(n=[E:\mathbf Q]\). Here \(M_k\) is the critical-value product with denominators cleared, \(w_k(E)=|H^0(E,\mathbf Q/\mathbf Z(k))|\), and \(C_2\) bounds the dyadic losses.
 
-At each of the two type primes a different
-\textbf{\hyperlink{candidate.tame-type-lifting}{integral lifting bound}}
-uses the Frobenius action on tame inertia characters. Let
-\(T_1\twoheadrightarrow T_2\) be a surjection of stable lattices in
-potentially crystalline representations of \(G_{\mathbf Q_p}\), over
-the integers of a finite extension of \(\mathbf Q_p\). Suppose their
-characteristic-zero inertial
-types have characters in a common Frobenius-stable set \(\Sigma\)
-of at most \(N\) tame characters, including \(1\), with \(N\ge2\).
-Their de Rham filtration jumps must lie in a common set of at
-most \(N+1\) integers in \([-\eta,H]\) containing zero.
-Write \(q\) for the maximum Frobenius orbit length of a ratio
-of two characters in \(\Sigma\). If \(1\le\eta<H\) and
-\(p>40(HN^2+N^3)\), then
-\[
- p^{\,7(Nq+\eta(N+q))}H^1_f(\mathbf Q_p,T_2)
- \ \subseteq\ \operatorname{im}
- \bigl[H^1_f(\mathbf Q_p,T_1)\longrightarrow H^1_f(\mathbf Q_p,T_2)\bigr].
-\]
-Here the integral finite subgroup is the full inverse image of the
-rational Bloch--Kato subgroup. Once the prime satisfies the threshold,
-the exponent is independent of the positive endpoint \(H\), the tame
-splitting degree and the multiplicities of the characters and jumps.
-The covariant Breuil--Kisin comparison gives left exactness and an
-unspecified power of \((p,u)\) killing the final module cokernel
-\cite[Proposition~3.4]{cgm-integral}. The
-\hyperlink{proof.tame-type-lifting}{quantitative argument} first
-separates the characters on two ranges of Euler degrees and then
-corrects the monodromy of a lifted finite class. At \(g_0,g_1\) the
-argument uses \(q\le\lfloor N^2/4\rfloor\) for the graph lattices
-of the cohomology maps and their Tate duals. A length bound for
-the local Hecke defect also uses the rank of each target.
-\rhrange{Under the prime threshold the displayed annihilator is uniform
-over all the stated tame lattices and independent of \(H\), the
-splitting degree and the multiplicities.}
-{The length estimates on the actual graph lattices and their Tate
-duals at \(g_0,g_1\), multiplied by the target ranks where the
-annihilator is converted to a length bound.}
+\noindent\emph{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean\#L63-L134}{Evidence.}} Lean proves the \(X_{\rm L}\) bound, and the \hyperlink{proof.weighted-fit-odd-class-budget}{reader} proves the finer estimate for \(X\) on the specified fields, including at \(2\).
 
-The \textbf{\hyperlink{candidate.tame-selmer}{integral Selmer bound for tame
-anticyclotomic twists}} concerns the finite list of good cuspidal
-signatures attached to one place where the preliminary twist label
-differs from the base label. Over the prescribed CM field \(E\), their
-lattices \(T_s\) have odd rank \(r\ge100\).
-Their conjugate Tate duals are \(T_s\epsilon_\ell^t\), with \(t\)
-positive and odd. Here \(\epsilon_\ell\) is the cyclotomic character.
-The residual representations are absolutely irreducible. Use the
-prescribed Galois representations and finite local conditions of
-Section~\ref{sec:integral}, including the Hodge gap, the conditions
-on the Tate duals and the common tame inertia element. Put
-\(\nu_\ell=\min_{g\in G_E}v_\ell(\epsilon_\ell(g)^{rt}-1)\), with
-\(v_\ell(\ell)=1\). Given \(\delta_A,\delta_D>0\) and the prescribed
-finite set to avoid, choose one finite \(\ell\)-power anticyclotomic
-character \(\psi\), trivial at every decomposition group over
-\(\ell\), with tame ramification at split conjugate pairs \(Q\).
-For each \(a\) prime to \(\ell\), let \(L_{a,s}\) be the normalized
-length of the discrete Selmer group presented for the twist by
-\(\psi^{a\sigma_s}\), with the local conditions and sign \(\sigma_s\)
-assigned to \(s\).
-The desired conclusions are
-\[
-  \sum_s (L_{a,s}-\nu_\ell)_+ \le \delta_A
-       \quad ((a,\ell)=1),\qquad
-  t\sum_{v\in Q}v_\ell(\psi(\tau_v)-1)\le\delta_D ,
-\]
-where \(\tau_v\) generates the inertia image. On the classical family
-\(\nu_\ell=0\) at odd primes and \(\nu_2=1\). The distinction matters
-for lengths over ramified coefficient fields. With these hypotheses,
-Section~\ref{sec:integral} obtains a bounded-degree coefficient of
-valuation at most \(\nu_\ell\) in each integral Selmer determinant
-for one choice of split prime pairs. A simultaneous specialization
-then gives the common character and both bounds. At a good point of
-the Hecke calculation, the actual finite Selmer group maps injectively
-into this group after transport of coefficients. Its length therefore
-satisfies the same upper bound. To pass to the
-integral Hecke row, Section~\ref{sec:integral} compares the vacuum
-and the algebraic section at the same marked point of every cover.
-Their changes of frame cancel, leaving one phase and one harmonic
-scalar for the stage. Projecting the finite row vectors to the
-quotients by their complementary planes then identifies the
-specialized columns in the prescribed twisted lattice. Bounds for
-its congruence index also require the local Galois estimates. Earlier
-theorems control residual Selmer groups in suitable cyclic twists or
-give distributions in specified families of twistable modules
-\cite{tame-selmer-mazur-rubin,tame-selmer-smith}. The bound here feeds
-the cuspidal contribution to the integral Hecke comparison.
-\rhrange{The sum of the positive excesses is bounded over the
-prescribed finite list of good signatures, for every allowed signed
-reading of the single character.}
-{An upper bound for each actual Selmer length under its injection,
-and the tame, toric and projected-column bounds for that same
-character at every primitive power used at the final places.}
+\noindent\emph{Mathematical interest.} Poitou--Tate duality identifies the fine Selmer group with the Pontryagin dual of the \'etale wild kernel \cite[\S3.3]{f1lim-wild}. The critical-value formulas control the signed contribution through degree-two cohomology \cite[Theorems~1.3.1 and 1.4.1]{f2-huber-kings}\cite[Theorem~6.1]{f2-kolster-sands}\cite[Appendix~A, Theorem~A.1 and Corollary~A.3]{f2-rognes-weibel-dyadic}. For \(e>0\) the map from odd cocycles to cohomology with coefficients in \((\mathbf Q_\ell/\mathbf Z_\ell)(-e)\) is injective at odd primes. Over \(\mathbf Z_2\) at positive depth it has a single nonzero odd coboundary in its kernel, so the cocycle length exceeds the length of its image by one.
 
-\subsubsection*{Theta and Bessel periods}
-At a selected translate with the prescribed unitary towers, real tests,
-levels and transport data, the \textbf{\hyperlink{candidate.periods}{theta--Bessel period comparison}}
-uses one finite central element and row isometry \(sV\) for all words.
-For each \(w\), one unitary \(U_w\) and one \(a_w\ne0\) give, for every
-twisting tuple \(\boldsymbol\mu\), ramified column \(\phi\) and projected row \(F_m\),
+\Needspace{5\baselineskip}
+\teamanchor{inventory.01}%
+\noindent\textbf{\hyperlink{candidate.family}{Uniform higher fine Selmer bounds on arithmetic windows}}\par\nobreak
+\noindent\emph{Statement.} Fix a primitive Dirichlet character \(\psi\), \(0<\varepsilon<1/52\), and \(h:[1,\infty)\to\mathbf Z_{\ge0}\) with \(y^{2+8\varepsilon}\le 2^{h(y)}\le 2y^{2+8\varepsilon}\). There are \(J\ge1\) and \(X_0\) such that for every \(X\ge X_0\) and each prime pair \(q,d\) admissible at \(Z=X^{1/J}\) (Section~\ref{sec:family}), there is an interval \([W,W^2]\subseteq[Z,X]\) with the following property. At each real \(y\) in it, set \(E=\mathbf Q(\zeta_{2^{h(y)+2}})^+\mathbf Q(\psi)\mathbf Q(\sqrt{-q},\sqrt{-d})\), where \(\mathbf Q(\psi)\) is cut out by \(\psi\). For \(1\le r<\lfloor y^{401}\rfloor\), localization at \(\ell\) on \(H^1\) unramified outside \(\ell\) with coefficients \((\mathbf Q_\ell/\mathbf Z_\ell)(-r)\) has kernel of finite length \(s_\ell(E,r)\). For every finite prime set \(S\), \(\sum_{\ell\in S}(\log\ell)\sum_{1\le r<\lfloor y^{401}\rfloor}s_\ell(E,r)\le\exp(y^\varepsilon/2)\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean\#L7-L11}{Evidence.}} Lean proves the full window bound, and the reader's conductor-one estimate on \([U,U^{3/2}]\) at cutoff \(\lfloor y^{400}\rfloor\) combines its dyadic and odd-primary component estimates with Lean's \hyperlink{proof.selmer-classical-residual}{bound for the remaining odd plus sum}.
+
+\noindent\emph{Mathematical interest.} Lim gives an asymptotic for the dual \'etale wild kernels at a fixed prime and twist in a fixed \(\mathbf Z_\ell\)-extension \cite[arXiv v2, Proposition~5.1]{f1lim-wild}. The window bound controls a growing range of twists and all coefficient primes in one sum as the CM fields vary with \(y\) and the auxiliary primes.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.20}%
+\noindent\textbf{\hyperlink{candidate.torsion-specialization}{Simultaneous finite-level torsion specialization}}\par\nobreak
+\noindent\emph{Statement.} Fix a prime \(\ell\), integers \(q,m,L\ge0\) and \(a\ge1\), a tolerance \(\delta>0\), and finitely many \(B_i\ge0\). Normalize \(v_\ell(\ell)=1\). Choose any sufficiently large \(N\) in terms of these parameters. Over the valuation ring of \(\overline{\mathbf Q}_\ell\), take polynomials \(F_{i,j}\) in at most \(q\) variables, \(1\le j\le m\), and monic univariate \(D_b\) with \(\sum_b\deg D_b\le L\). Suppose each \(F_{i,j}\) has a witness \(u_{i,j}\) with \(v_\ell(F_{i,j}(u_{i,j}))\le B_i\) and \(v_\ell(u_{i,j,v}-1)\ge1/a\) at every coordinate \(v\). One tuple \(\zeta\) then satisfies \(\zeta_v^{\ell^N}=1\) and \(\sum_b v_\ell(D_b(\zeta_v))\le\delta\) for every \(v\), and \(v_\ell(F_{i,j}(\zeta^j))\le B_i+\delta\) for all \(i,j\), including \(j\) divisible by \(\ell\).
+
+\noindent\emph{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RootsOfUnityPoints.lean\#L66-L105}{Evidence.}} Lean proves specialization over a coefficient ring large enough for the chosen level (\weightedpin{grh/src/New/Congruences/Selmer/RootsOfUnity.lean}{294-L329}{harmonic cutoff}), and the \hyperlink{proof.weighted-torsion-specialization}{reader} gives a direct bound.
+
+\noindent\emph{Mathematical interest.} Fresnel and de Mathan's character expansions imply existence \cite[Theorem~2 and (22)--(23)]{weighted-fresnel-mathan}. Berger bounds distances between primitive Lubin--Tate torsion points \cite[\S\S1.2--1.3, especially Lemma~1.3.6]{weighted-berger-boundary}. Counting roots of the product of the tests on the valuation circles of primitive layers gives a torsion level independent of the degrees of \(F_{i,j}\) once the auxiliary degree bound and the other parameters are fixed.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.05}%
+\noindent\textbf{\hyperlink{candidate.tame-selmer}{Simultaneous Selmer bounds for tame anticyclotomic twists}}\par\nobreak
+\noindent\emph{Statement.} On the prescribed CM host \(E\), fix a realized nonzero twist index with coefficient prime \(\ell\) and its finite list of good signatures. The lattices \(T_s\) have common odd rank \(r\ge100\) and polarization \((T_s^\vee(1))^c\simeq T_s\epsilon_\ell^t\) for positive odd \(t\). Require the labelled jump gap \([-1,t]\), full residual matrix span, and the local-model and ray hypotheses of Section~\ref{sec:integral}, including one tame inertia element acting on each \(T_s\) by a scalar \(d_s\) with \(d_s^2-1\) a unit. Given \(\delta_A,\delta_D>0\) and any finite avoidance set, there is a single anticyclotomic character \(\psi\) of finite \(\ell\)-power order. It is trivial at all decomposition groups above \(\ell\) and ramifies tamely exactly at a union \(Q\) of selected split conjugate pairs. Write \(L_{a,s}\) for the length of the full discrete Selmer group for the signed twist \(\psi^{a\sigma_s}\) with the stated local conditions, divided by the absolute ramification index after adjoining the values of \(\psi\). With \(\nu_\ell=\min_{g\in G_E}v_\ell(\epsilon_\ell(g)^{rt}-1)\) and \(v_\ell(\ell)=1\), this choice satisfies \(\sum_s(L_{a,s}-\nu_\ell)_+\le\delta_A\) for every \((a,\ell)=1\) and \(t\sum_{v\in Q}v_\ell(\psi(\tau_v)-1)\le\delta_D\) for inertia generators \(\tau_v\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TwistAllPowersOfGaloisCohomologyClassField.lean\#L20-L30}{Evidence.}} Lean proves the bound, supplying the dyadic dual class with its nonzero pairing and the bounded-degree, low-valuation determinant coefficients used in the reader's \hyperlink{proof.twist-single-level-jet}{specialization}.
+
+\noindent\emph{Mathematical interest.} Mazur and Rubin use critical and silent primes to lower residual relative Selmer lengths for an abelian variety in cyclic extensions \cite[Proposition~9.17 and Remark~10.4]{tame-selmer-mazur-rubin}. The bound here controls full discrete Selmer groups. The ray relation \((1+X)^{\ell^M}-1\) has leading coefficient \(1\) in degree \(\ell^M\), which grows with \(M\), and vanishes at every \(X=\zeta-1\) with \(\zeta^{\ell^M}=1\). This illustrates why the degree of a low-valuation coefficient matters.
+
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Crystalline extensions and integral lifting}{inventory.topic.crystalline}
+\subsection*{Crystalline extensions and integral lifting}
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.03}%
+\noindent\textbf{\hyperlink{candidate.residual-crystalline-admissibility}{A crystalline lattice quotient test for the finite condition}}\par\nobreak
+\noindent\emph{Statement.} Let \(K/\mathbf Q_\ell\) be unramified with \(\ell\ge5\), and let \(O\) be the ring of integers, with uniformizer \(\lambda\), of a finite extension of \(\mathbf Q_\ell\) containing every image of \(K(\mu_\ell)\). Fix a crystalline \(O\)-lattice \(T\) and crystalline characters \(\chi_c=\chi_1\varepsilon_\ell^{1-c}\), \(1\le c\le t\), satisfying the labelled edge, carry and residue conditions \eqref{eq.top.size}--\eqref{eq.top.avoidance}. Let \(X\) be a finite \(O\)-module with trivial \(G_K\)-action. Admit a class in \(H^1(K,T(\chi_1^{-1})\otimes_O X)\) if, for every sufficiently large \(a\) with \(\lambda^aX=0\), its extension of \((O/\lambda^a)(\chi_1)\) by \(T\otimes_O X\) is a quotient of nested stable lattices in a finite sum of crystalline representations. Each summand must have the full labelled jumps and residual characteristic polynomials of \(T[1/\lambda]\oplus\bigoplus_c\chi_c\). The admitted classes are exactly the image of \(H_f^1(K,T(\chi_1^{-1}))\otimes_O X\). With the same test type, using a lattice in \(\chi_c\) in place of \(T\) gives zero for \(c\ge2\) and the unramified subgroup for \(c=1\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BlochKatoTopOfLocalTateDualityEulerChar.lean\#L25-L42}{Evidence.}} Lean and the reader's \hyperlink{proof.residual-crystalline-admissibility}{Wach argument} both prove the three equalities for the stated finite coefficient modules.
+
+\noindent\emph{Mathematical interest.} Atobe and coauthors choose endpoint lifts for residue-field subquotient extensions of a short crystalline \(G_{\mathbf Q_\ell}\)-representation \cite[Lemma~7.6]{atobe-harder-crystalline}. The quotient test fixes the endpoints at arbitrary torsion precision, including some profiles outside the Fontaine--Laffaille range. At common qualifying labelled type and fixed characters, congruence modulo \(\lambda^m\) identifies the finite images at that precision.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.02}%
+\noindent\textbf{\hyperlink{candidate.crystalline-rows}{Integral lifting with separated signed Hodge jumps}}\par\nobreak
+\noindent\emph{Statement.} Let \(K/\mathbf Q_\ell\) be unramified of degree \(n\) with \(\ell\ge11\), and take a surjection \(T_1\twoheadrightarrow T_2\) of crystalline \(O\)-lattices with \(O[1/\ell]\) splitting \(K\). Order the embeddings by \(\tau_{i+1}\circ\sigma_K=\tau_i\), where \(\sigma_K\) is Frobenius. For any sufficiently large absolute \(C\), choose nonnegative integers \(b,w,S,\eta,s_i\) and \(1\le j<n\) with \(g=w+S+\eta\) and \(b\ge C(j+1)(g+1)\). At label \(i\), the jumps of \(T_1\) lie in the union of \([-\eta,\eta]\) and an independently signed interval with absolute endpoints \(s_i,s_i+S\), with arbitrary multiplicities. Call a label large if \(s_i\in[b,b+\eta]\) and require \(s_i\le w\) otherwise. Group the large labels cyclically into singletons or pairs, with distance at most \(j\) within each pair and at least \(j\) small labels between groups. Set \(H=b+\eta+S\) if there is a large label and \(H=g\) otherwise. Write \(r=\operatorname{rank}_O T_2\). The cokernel on integral \(H^1_f\), the full preimage of the rational finite subgroup, has \(O\)-length divided by \(\operatorname{length}_O(O/\ell O)\) at most \(C(n+1)r[H/(\ell-1)^{j+1}+(g+1)(j+1)+\log_\ell\max(1,H)]\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TheoremECorollaryAClosingAllData.lean\#L17-L31}{Evidence.}} Lean and the reader's \hyperlink{proof.crystalline-cluster-lifting}{Wach-coordinate argument} both give the full bound for all allowed multiplicities.
+
+\noindent\emph{Mathematical interest.} Zhu classifies lattices by strong divisibility below an average labelled-width threshold \cite[Theorem~B]{zhu-labelled}. The lifting bound reaches some profiles beyond that threshold. With the same multiset of widths, the cyclic order can change the admissible separation \(j\), and increasing \(j\) by one divides the term linear in \(H\) by \(\ell-1\).
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.04}%
+\noindent\textbf{\hyperlink{candidate.tame-type-lifting}{Integral lifting for tame inertial types}}\par\nobreak
+\noindent\emph{Statement.} Let \(T_1\twoheadrightarrow T_2\) be a surjection of stable lattices in potentially crystalline \(G_{\mathbf Q_p}\)-representations over the integers of a finite coefficient extension. Both tame inertia types use characters in one Frobenius-stable set \(\Sigma\) with \(1\in\Sigma\), \(|\Sigma|\le N\), and \(N\ge2\). Both de Rham jump sets lie in \(U\subset[-\eta,H]\cap\mathbf Z\), with \(0\in U\), \(|U|\le N+1\), and \(1\le\eta<H\). Let \(q\) be the largest Frobenius period of a ratio of characters in \(\Sigma\). If \(p>40(HN^2+N^3)\), then \(p^{7(Nq+\eta(N+q))}\) annihilates the cokernel on integral \(H^1_f(\mathbf Q_p,-)\), the full preimage of the rational finite subgroup.
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LiftSurjectionGoodCrystallineLattices.lean\#L27-L43}{Evidence.}} Lean and the reader's \hyperlink{proof.tame-type-lifting}{lifting argument} both give the stated exponent over the original coefficients.
+
+\noindent\emph{Mathematical interest.} Čoupek, Gazaki and Marmora prove left exactness and show that some power of \((p,u)\) kills the Breuil--Kisin module cokernel \cite[Proposition~3.4]{cgm-integral}. Once the prime threshold is met, the cohomological exponent is uniform in the tame extension degree needed to trivialize inertia, the jump multiplicities and \(H\). For \(\{1,\omega\}\) with \(\omega\) of order \(p-1\), Frobenius fixes every ratio, so \(q=1\). Every tame base-field extension that trivializes this inertia action has ramification index divisible by \(p-1\).
+
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Theta lifts and period tests}{inventory.topic.theta}
+\subsection*{Theta lifts and period tests}
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.22}%
+\noindent\textbf{\hyperlink{candidate.split-test-conjugation}{Galois transport of one-sided split residue tests in a rank-one theta lift}}\par\nobreak
+\noindent\emph{Statement.} Let \(\sigma\) fix the specified imaginary quadratic subfield \(K\) of \(\mathbf C\), and let \(c\) be complex conjugation. In the weighted CM Weil model put the modulus on one half of each chosen split pair and take the vacuum elsewhere. Multiply each residue-matrix indicator by the vacuum to obtain a test. Transport sends the test to its central translate times a vacuum scalar. For the prescribed standard column of the untwisted lift \(F_1\) from \(U(1)\) to \(U(n)\), with \(n=2z_p\ge4\), the full source torus class sum absorbs the central translations. Both \(\sigma\) and \(c\sigma c\) yield the same ordinary lift \(Y\) and the same unitary target character. The target factors cancel in the mixed pairing, and the conjugate squared norm satisfies \(\left|\sigma(\|F_1\|^2)\right|=C_{\sigma,n}(g/\Omega)^{D_p}\|Y\|^2\), where \(D_p=\sum_\tau(c_p(\tau)-z_p)\), \(g/\Omega\) is the squared normalized jet scale, and \(C_{\sigma,n}>0\) is explicit and independent of the weights.
+
+\noindent\emph{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/AlgebraicPartSize.lean\#L212-L277}{Evidence.}} Lean proves \weightedpin{grh-compact/src/New/Curve/ConjugatesOfJets.lean}{157-L185}{local transport} and the mixed identity, and the reader gives direct proofs of \hyperlink{proof.shared-cm-residue-transport}{transport} and the \hyperlink{proof.weighted-rank-one-mixed-norm}{normalized identity}.
+
+\noindent\emph{Mathematical interest.} Harris's corrected theorem conjugates the finite Schwartz function, splitting characters, and finite additive character together \cite[Theorem~E.2.1 and (E.2.2)]{rank-harris-spherical}. Bengoechea computes the action on normalized scalar theta values and their modulus squares in a CM calculation \cite[Proposition~4.1]{weighted-bengoechea-theta}. On one side of a split pair, the same permutation acts on the finite Fourier coefficients and the dual translations of the residue test.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.07}%
+\noindent\textbf{\hyperlink{candidate.transfer}{Complementary-frame transfer at a split place}}\par\nobreak
+\noindent\emph{Statement.} At a prescribed split finite place, fix an additive character of conductor \(\mathcal O_v\), a congruence depth \(e\ge1\), and a ramified unitary determinant ratio \(\nu=\alpha/\beta\) of conductor exponent at most \(e\). Transfer sends every admissible test supported on the integral lattice at depth \(e\) to a test on the opposite path with integral support, the same depth and the prescribed level and determinant actions. For complementary row ranks \(a>a'\) with \(n=a+a'\), the mixed-model zeta sections agree for every \(h\in\mathrm{GL}_n(F_v)\). The new section uses \(\beta\) and \(\operatorname{vol}(\mathrm{GL}_a(\mathcal O_v))=1\). The old section uses \(\nu\beta\) and gives the inverse transpose of the old middle level volume one.
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/PrimitiveFrameDatumZetaIntegralEqSmaller.lean\#L143}{Evidence.}} Lean proves the local section identity and the level and character actions, and the reader gives the local proof of the transfer.
+
+\noindent\emph{Mathematical interest.} Kudla and Rallis realize a prescribed standard section by a rectangular zeta integral with primitive-frame support and volume one on the integral row group \href{https://doi.org/10.1515/crll.1988.387.1}{(5.3), p.~29, and Lemma~5.4(i), pp.~35--36}. Eischen, Harris, Li and Skinner construct a split doubling section by partial Fourier transform \cite[\S4.3.1, (55)--(58)]{p2eischen-doubling} and describe its support and character actions \cite[Lemma~4.3.2]{p2eischen-doubling}. Here one transfer matches sections of complementary ranks at the same depth with the prescribed determinant characters for every admissible starting test.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.06}%
+\noindent\textbf{\hyperlink{candidate.periods}{Simultaneous comparison of theta and Bessel periods}}\par\nobreak
+\noindent\emph{Statement.} Fix a selected translate with the prescribed unitary towers, levels and tests and bottom rank difference \(2r_S+1\), where \(r_S\ge1\). All words use the same finite central placement and conjugate-linear row isometry \(sV\). For each \(w\), a unitary \(U_w\) and a nonzero scalar \(a_w\) give
 \[
  b_{w,\boldsymbol\mu}(\phi,F_m)
  =\frac{d_{w,\boldsymbol\mu_0}}{d_{w,\boldsymbol\mu}}\,
- a_w\big\langle sV\iota_{\boldsymbol\mu}F_m,
-             \mathcal P_w\jmath_wU_w\phi\big\rangle .
+ a_w\langle sV\iota_{\boldsymbol\mu}F_m,\mathcal P_w\jmath_wU_w\phi\rangle
 \]
-The general comparison controls the prime support of a positive power
-of the ratio. For the prescribed tests, cancellation of the two local
-level indices at each pair of stages leaves a
-\hyperlink{proof.period-relative-phase}{root of unity}.
-Seesaw compares matched kernels. The Bessel formula gives normalized
-squared periods of factorizable vectors in a fixed tempered representation
-with discrete Hermitian weak base change \cite{seesaw,p2bp-chaudouard-bessel}.
-The simultaneous comparison permits descent to a common row dual for
-the rank argument. The support property preserves valuations at the
-finite places where the tuple avoids the residue characteristic.
-\rhrange[Stronger conclusion from the pinned construction]{The index
-cancellation and finite-order phases give a root of unity for the
-relative constant on the installed tests.}
-{The common period comparison and the unit valuations of the relative
-constant at the actual serving places.}
+for every allowed tuple, ramified column and projected top row. Some positive integer power of the ratio is rational and supported at the tuple's twisting primes. On the prescribed tests the ratio is a root of unity.
 
-At a split finite place, the \textbf{\hyperlink{candidate.transfer}{transfer around a square}}
-takes an admissible test at depth \(e\ge1\) with the prescribed ramified
-unitary determinant ratio of conductor exponent at most \(e\). Partial Fourier transforms and
-a primitive-frame integral give the opposite test with integral support,
-the same depth and the required level and character actions. In these
-Fourier models the large zeta section
-equals the complementary small section with the product determinant
-character when \(\operatorname{vol}(\mathrm{GL}_a(\mathcal O))=1\).
-Related partial transforms construct split doubling sections
-\cite{p2eischen-doubling}. The matching lets the calculation of integral
-row tests change paths in the grid of lifts.
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MiStar2AtRealisation.lean\#L84}{Evidence.}} Lean proves the identity on coefficient-field tests, and the reader extends it by bilinearity and proves the \hyperlink{proof.period-relative-phase}{root-of-unity conclusion}.
 
-\textbf{\hyperlink{candidate.fixed-level-period}{Detection at the prescribed principal level}}
-is proved in Section~\ref{sec:periods} for the prescribed grids.
-Fix the precision and depth constant \(C_F\ge6510\). Beyond one
-threshold, take an admissible grid over \(E/F\), its bottom
-Hermitian space \(Y\), and \(V=Y\perp\langle1\rangle\).
-For every nonzero cuspidal multiplicity map \(t\) on \(U(Y)\) of the
-prescribed real type at principal level \((g_0g_1)\), and every
-nonzero vector \(w\) in its smooth real tensor space, the assertion
-gives a cusp form \(a\) on \(U(V)\) of the prescribed discrete-series
-type, with a \(K_\infty\)-finite testing vector, such that
+\noindent\emph{Mathematical interest.} Beuzart-Plessis and Chaudouard give normalized squared periods for factorizable vectors in a fixed tempered cuspidal representation with discrete Hermitian weak base change \cite[Theorem~1.3.6.1]{p2bp-chaudouard-bessel}. The identities for the prescribed twists share one row dual over the coefficient field, and every relative factor has valuation zero at each finite place.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.08}%
+\noindent\textbf{\hyperlink{candidate.fixed-level-period}{Period detection at the prescribed principal level}}\par\nobreak
+\noindent\emph{Statement.} Fix the precision and \(C_F\ge6510\). Above one threshold, take any admissible grid with bottom space \(Y\) of rank \(r\) and \(V=Y\perp\langle1\rangle\). The principal levels on \(U(Y)\) and \(U(V)\) have moduli \((g_0g_1)\) and \(\mathfrak m=\prod_{v\in S_0}\mathfrak w_v^{d_v}\), respectively, and both level characters are trivial. In \(\mathfrak m\) the specified split primes have depth two away from \(v_0\), and the chosen place over \(q_0\) has depth
 \[
-  \int_{[U(Y)]}a(\iota h)t(w)(h)\,dh\ne0 .
+ d_{v_0}=1+\left\lfloor
+ \frac{C_F[F:\mathbb Q]^2(r+1)^6\log(b(r+1)g_0g_1p_{\rm de}p'_{\rm de}|\Delta_E|)}{\log q_0}
+ \right\rfloor .
 \]
-The finite level for \(a\) is the principal subgroup for the one
-ideal \(\mathfrak m\) specified by the grid before \(t,w\) vary.
-Both level characters are trivial. The gain over qualitative
-period nonvanishing is uniform control of that level as the field,
-rank and real weights vary. For a Hermitian Arthur parameter on
-the product group, the global GGP theorem relates a nonzero central
-value to a nonzero period on some relevant unitary pair. Harris's
-restriction theorem starts with a cuspidal representation of the
-larger group with sufficiently regular discrete series at infinity.
-Here the smaller row and the larger principal level are both prescribed
-\cite{depth-endoscopic-ggp,depth-harris}. The proof bounds a translated
-real matrix coefficient relative to its reproducing scalar. At a point
-where the row is large, the prescribed depth makes the nonidentity
-terms in the Poincar\'e period smaller than the stabilizer term.
-Compact averaging then supplies a \(K_\infty\)-finite testing vector.
-The \hyperlink{proof.principal-core-span}{spanning argument} expresses
-the core tests in terms of descending lifts. The
-\hyperlink{proof.principal-fixed-ascent}{ascent argument} transports
-the nonzero Bessel pairing along the prescribed core tower.
+With these levels fixed, take any nonzero cuspidal multiplicity map \(t\) of the prescribed bottom discrete-series type and any nonzero vector \(w\) in its smooth real tensor space. There is a cusp form \(a\) on \(U(V)\) of the prescribed discrete-series type, given by a \(K_\infty\)-finite real vector, with \(\int_{[U(Y)]}a(\iota h)t(w)(h)\,dh\ne0\).
 
-\subsubsection*{Relative traces and automorphic multiplicities}
-The \textbf{\hyperlink{candidate.trace}{mixed Gram estimate}} uses the levels,
-real types and rank conditions of the tied family. At each translate the
-normalized Poincar\'e operators \(L_w=c_0(w)^{-1/2}\mathcal P_w\) act on full
-columns of dimension \(d_w\) and share a Petersson target. With
-\(b=\exp(x^\varepsilon)\) and reference dimension \(D_\star\) the estimate is
-\[
- \|L_w^*L_v\|_{\rm HS}^2
- \le (1+b^{-6})\,d_wd_v/D_\star
- \qquad(w\ne v).
-\]
-One threshold works for all selected translates and distinct words.
-Relative trace unfolding and density formulas give the orbit reindexing
-and primitive counts \cite{tr3getzhahn,tr3hironaka}. The signed scalar main
-term and nongeneric corank-one remainder, with absolute bounds on other
-errors, give the second moment for the period span.
-\rhrange{The displayed full-column estimate holds for every ordered
-pair of distinct words separately.}
-{The \hyperlink{proof.summed-mixed-estimate}{sum over ordered distinct
-pairs}, with error \(\sigma/2\) relative to
-\(\sum_{w\ne v}d_wd_v/D_\star\), where \(\sigma=x^{-C_H}\).}
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/RealBands/BranchPeriod.lean\#L14}{Evidence.}} Lean proves detection at the prescribed level, and the reader gives the \hyperlink{proof.core-poincare-packing}{Poincar\'e argument} using Lean's branching and lattice bounds.
 
-The \textbf{\hyperlink{candidate.diagonal}{single-word estimate}} uses the full
-columns from the mixed Gram estimate and the balance \(d_w\Gamma^2\asymp D_\star\) of
-\eqref{eq:trace-balance}, where \(\Gamma=\exp(C_\Gamma m^5 f\log b)\),
-\(f=[F:\mathbb Q]\) and \(k,m\) are the rank parameters. Beyond one
-threshold, every selected translate and every word satisfy
+\noindent\emph{Mathematical interest.} Harris fixes a sufficiently regular cuspidal representation of the larger group and obtains a nonzero period against a representation of the smaller group \cite[Proposition~2.6 in the author's version]{depth-harris}. Here the grid fixes the upper level before the smaller-group form is chosen, with a depth formula uniform in the field, rank and weights.
+
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Relative traces and automorphic multiplicities}{inventory.topic.trace}
+\subsection*{Relative traces and automorphic multiplicities}
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.10}%
+\noindent\textbf{\hyperlink{candidate.diagonal}{Same-word Gram defect on the full column space}}\par\nobreak
+\noindent\emph{Statement.} Use the normalized operators \(L_w\) on the full column spaces. Let \(k,m\) be the family parameters, and put \(f=[F:\mathbb Q]\), \(b=\exp(x^\varepsilon)\) and \(\Gamma=\exp(C_\Gamma m^5 f\log b)\). The family satisfies \(k\ge8\log\Gamma\) and \(C_0^{-1}\le d_w\Gamma^2/D_\star\le C_0\) with \(C_0=3\). Beyond one threshold, every word at every selected translate satisfies
 \[
  \frac{\|L_w^*L_w-I\|_{\rm HS}^2}{d_w}
- \le 2\exp(-kf\log k)+2C_0/\Gamma.
+ \le 2e^{-kf\log k}+2C_0/\Gamma.
 \]
-Schur orthogonality gives the identity term. Bounds on the degenerate and
-nondegenerate orbital remainders control the mean-square deviation of the
-squared singular values from \(1\).
-\rhrange{The displayed mean-square defect bound holds separately on
-every full word space.}
-{Before comparing periods, the early equal-word estimate gives a
-nonzero ramified column for each word. This same Gram estimate
-controls the trace lost on a retained subspace and the diagonal
-contribution to the full second moment.}
+This mean includes the zero singular values of \(L_w\).
 
-The \textbf{\hyperlink{candidate.count}{spectral multiplicity estimate}} fixes a discrete
-series at each real place for the unitary group \(G\) of common signature
-\((p,q)\) and rank \(r=p+q\), with \(q^2\le r\). Use a finite projector
-\(e\) of level \(g\le b^{A}\) with the prescribed split-prime support.
-The cross-sign Harish--Chandra gaps must be at least
-\(Cr^{19}f^5\log(b\,\operatorname{rd}(E))\).
-The projector's rank \(D\) on the multiplicity space satisfies
-\(|D-D_\star|\le \exp(-rf\log r/16)D_\star\). The main term \(D_\star\)
-is the product of the formal degrees, \(\operatorname{vol}([G])\), and
-\(\Re e(1)\). Section~\ref{sec:trace} compares this with multiplicity
-theorems for a fixed group and field. For the
-\hyperlink{proof.row-cusp-poincare}{integrated estimate in a cusp},
-the diameter of a short-flag unipotent fiber is controlled as the
-rank, field and level vary. Cuspidal cancellation and one real
-derivative then bound its contribution to the row count.
-\rhrange{The multiplicity estimate is two-sided under the stated
-signature, level, support and weight conditions.}
-{The \hyperlink{proof.one-sided-row-count}{full upper count},
-the \hyperlink{proof.common-deep-row-cut}{combined estimate for the
-omitted rows}, and the
-\hyperlink{proof.full-moment-dimension}{lower dimension bound from
-the full Gram moments}.}
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Formalism/SharpRestriction/CuspSpanNormBounds/StandingHypothesesHoldFamily.lean\#L144}{Evidence.}} Lean proves the full-column defect bound, and the reader derives it from the pinned \hyperlink{proof.pinned-equal-word-orbitals}{equal-word orbital estimates}.
 
-\subsubsection*{Integral lattices and divisibility}
-For the \textbf{\hyperlink{candidate.jet}{short window for perturbed determinant jets}},
-let \(v\) be a nonarchimedean valuation on a characteristic-zero field
-with \(v(p)=1\), \(p\ge5\) prime. Take \(q=p^h\) for odd \(h\ge1\),
-\(\rho=(p^2-1)^{-1}\), \(e=1+(q-p)\rho\) and \(1\le r\le n\).
-Let \(X,Y\) be \(r\)-by-\(r\) matrices of independent variables and
-\(H\) a formal power series in those variables. With ordinary derivatives set
+\noindent\emph{Mathematical interest.} Wei estimates the Fourier-coefficient matrix of a growing family of full-level genus-two Siegel Poincar\'e series entrywise, with main term \(8I\) \cite[Lemma~2.3 and \S3.1]{tr3wei-poincare}. The bound controls the mean-square deviation of all squared singular values from \(1\), counting any zeros, uniformly in rank, field and level. Can one obtain a comparable bound per retained dimension on the steps of the column height filtration?
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.09}%
+\noindent\textbf{\hyperlink{candidate.trace}{Mixed Gram bounds for distinct lift words}}\par\nobreak
+\noindent\emph{Statement.} Fix the target, precision and selected family with its prescribed levels, weight gaps and rank conditions. At each selected translate, \(L_w=c_0(w)^{-1/2}\mathcal P_w\) maps the full word space of dimension \(d_w\) to the common Petersson space. The reference dimension \(D_\star\) is the quotient volume times the product of real formal degrees divided by the volume of the deep row subgroup. Beyond one scale threshold, at every selected translate and for each ordered pair of distinct words,
 \[
- \Lambda_y=\left.
-   \det(\partial_X)^{qy}\det(\partial_Y)^y
-   \exp\!\left(-p^{-e}\sum_{i,j}X_{ij}^{q}Y_{ij}+H(X,Y)\right)
-   \right|_{X=Y=0}.
+ \|L_w^*L_v\|_{\rm HS}^2\le (1+b^{-6})\,d_wd_v/D_\star,
+ \qquad b=\exp(x^\varepsilon).
 \]
-Every nonzero term of \(H\) has positive \(Y\)-degree and coefficient
-valuation plus weight at least \(1/(p-1)\). The weights per variable are
-\(\rho+3/(8q)\) for \(X\) and \(\rho+1/2-1/(8q)\) for \(Y\).
-Every interval of \(\lceil64r^2(h+3+3\log_p(r+1))\rceil\) consecutive
-nonnegative integers contains an order \(y\) with
-\(v(\Lambda_y)\le ry((q+1)p\rho-1)+n(\log_p n+1)\).
-Cayley's identity gives the factorial normalization \cite{lt4cayley}.
-The bound for the resulting Newton coefficients makes the short
-interval accessible by finite differences.
-\rhrange{The short-window theorem covers each perturbation satisfying
-the displayed weight and axis conditions and every interval of the
-specified length.}
-{A test of controlled valuation near the prescribed order for each
-actual marked odd Frobenius block.}
 
-The \textbf{\hyperlink{candidate.gain}{realization of Frobenius gains by integral division}}
-uses the prescribed Artin data at sufficiently large designated scales, with
-sampling degrees, stage weights and metrized period lattices at each
-tied translate. Local division realizes valuation gains on the source
-lattices enlarged by fractional ideals. The inertia-weighted sum of
-ramps \eqref{eq:prime-power-ramp} through \(\lceil2xb\rceil\) is at most
-the weighted valuation gain net of restriction plus
-\(C_{\rm loss}|T|mbx^{e_L\varepsilon}\), with the same bound for the
-weighted index allowance in \eqref{eq:frobenius-gain-loss}.
-\rhrange{The release gives separate pointwise upper bounds for the
-ramp deficit and index cost on the admitted records.}
-{At the chosen translate the signed ramp deficit and the
-\hyperlink{proof.classical-donor-weighted-index}{weighted donor index}
-suffice. The \hyperlink{proof.generator-valuation-classical-trivial}{trivial
-inert orbits} cost a common shift of the source slopes.}
-Height and slope inequalities and the CM period normalization give
-the comparison in the prescribed metrics
-\cite{tr3chenHN,lt4barquero,siegel-kron}. Combining those inputs with
-the realized gains gives the centered inequality \(D(u)\le E_x\) of
-\eqref{eq:integral-excess} at every tied translate \(u\). For classical
-zeta the \hyperlink{proof.served-prime-predecessor}{local gain comparison}
-gives the needed upper bound at the
-\hyperlink{proof.classical-maximizing-translate}{maximizing label}
-with the same samples, weights and cutoff as Fourier inversion.
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/OffK0Closed.lean\#L673}{Evidence.}} Lean proves the bound for each ordered pair, and the reader \hyperlink{proof.mixed-word-estimate}{describes the orbital estimates on the full column spaces}.
 
-There is also a \textbf{\hyperlink{candidate.integral-weyl-content}{weightwise
-integral refinement}} of the comparison between Weyl and dual Weyl
-lattices. Let \(\lambda=(a^t,\kappa)\) be a dominant polynomial
-weight, and let \(\Delta,\nabla\) use the same primitive highest
-vector. At grade \(i\), take the monic least common multiple
-\(D_i(T)\) of the polynomials
-\(\prod_{(b,c)\in\tau/\kappa}(T-(c-b))\) over the allowed skew
-shapes with nonzero value at \(a\). Each shape has \(i\) boxes,
-at most \(t\) in any column, and \(\tau\) has length at most
-that of the second block. If \(p^{e_L}\) clears the Levi weight
-lattices up to an integer depth measured with weakly decreasing
-integer coefficients, then at every weight \(v\) of grade \(i\) up to
-that depth one has
+\noindent\emph{Mathematical interest.} Kowalski, Saha and Tsimerman estimate individual Fourier coefficients of genus-two Siegel Poincar\'e series over \(\mathbb Q\) \cite[Proposition~3.3]{tr3kowalski-saha-tsimerman}. The unitary bound controls each full mixed block as the field, rank and word primes vary. Can one bound the orbital sum directly after summing over word labels, at the same scale \(\sum_{w\ne v}d_wd_v/D_\star\), independently of pairwise estimates?
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.11}%
+\noindent\textbf{\hyperlink{candidate.count}{Uniform multiplicity for finite projectors on unitary groups}}\par\nobreak
+\noindent\emph{Statement.} Let \(V\) be a rank-\(r\) Hermitian space over a CM extension \(E/F\) unramified at finite places, with a self-dual lattice, and put \(G=U(V)\). All real signatures are \((p,q)\), with \(p+q=r\) and \(q^2\le r\). Fix \(A>0\) and take \(r\) sufficiently large in terms of \(A\). Write \(f=[F:\mathbb Q]\) and require \(b\ge2\), \(1\le g\le b^A\), \(\log\log\mathrm{rd}(E)\le r\), \(\log f\le\sqrt r\) and \(\log\log b\le rf\log r/16\). The finite projector \(e\) is a positive-type self-adjoint convolution idempotent, bi-invariant at principal level \(g\). Its support lies in the lattice stabilizer and has unipotent reduction modulo a rational prime \(g_0>4r\) that splits completely in \(E\). Prescribe a discrete series \(\sigma_v\) at each real place. Its Harish--Chandra parameters have absolute value at most \(b^2\), with gaps of at least \(8\cdot10^{14}(A+4)r^{19}f^5\log(b\,\mathrm{rd}(E))\) between parameters with opposite signature labels. Finite convolution by \(e\) on the bounded intertwiners from the Hilbert tensor product of these series to \(L^2([G])\) has finite rank \(D\) satisfying
 \[
-  p^{e_L+v_p(D_i(a))}\nabla(\lambda)_v\subseteq\Delta(\lambda)_v .
+ |D-D_\star|\le e^{-rf\log r/16}D_\star,\qquad
+ D_\star=\operatorname{vol}([G])\,\operatorname{Re}e(1)\prod_{v\mid\infty}d(\sigma_v),
 \]
-Taking the polynomial least common multiple before specializing
-retains distinct factors whose values coincide modulo \(p\).
-The formula includes singular specializations and primes dividing
-\(i!\). Nakahama computed the rational scalar on each isotypic
-component \cite[Theorem~1.2]{nakahama-norms}. The candidate is
-the resulting denominator on the integral weight lattice, with
-the original cutoff on its Levi coefficients. The historical priority
-of the integral inclusion is open.
-\rhrange{The displayed integral inclusion retains the polynomial
-least common multiple separately at each prime and weight.}
-{The prime-summed denominator budget for the selected weights.
-The factorial denominators of the rational projectors enter this
-budget alongside the other inclusions and transport terms.}
+where the quotient volume uses the Haar measures for the formal degrees and finite convolution.
 
-A local estimate in the height calculation concerns
-\textbf{\hyperlink{candidate.mixed-determinant-depth}{divisibility of a
-determinant of invariant derivatives}}. Let \(p\) be odd and
-\(G\) a commutative formal group over the valuation ring of an
-algebraically closed valued field of characteristic zero, with
-\(v(p)=1\). For an even integer \(h>0\), suppose
-\(\mu_{p^h-1}\) acts integrally with logarithmic types
-\(\zeta\mapsto\zeta^{p^s}\), \(s\in\mathbf Z/h\mathbf Z\).
-Assume that each odd type has tangent dimension at most \(j\).
-Choose any \(i\ge1\) integral tangent vectors in a single even
-type whose matrix has a unit \(i\)-minor. Write \(D_a^{(b)}\)
-for the invariant derivative along vector \(a\) in copy \(b\)
-of \(G^i\). Let \(\delta_c\) be the infimum, over all integral
-power series \(f\) on \(G^i\), of
-\(v((\det(D_a^{(b)})^c f)(0))\). For every integer \(c\ge1\)
-some integer \(0\le r\le\min(i,j(3+\log_p c)/2)\) satisfies
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/UnitaryAutomorphicCountingUnbundled.lean\#L40}{Evidence.}} Lean proves the two-sided count, and the reader gives the \hyperlink{proof.one-sided-row-count}{upper count on the selected family} using Lean's orbital bounds and a cusp estimate.
+
+\noindent\emph{Mathematical interest.} Shin and Templier give quantitative Plancherel estimates in level and weight over a fixed group and field \cite[Theorems~9.16 and~9.19 and Corollary~9.25]{tr3shin-templier}. The two-sided relative error for the full projected multiplicity of the prescribed real discrete-series tensor is uniform as rank, field and finite projector vary together. It includes noncompact quotients under the stated hypotheses. Large gaps are required between opposite signature labels, and gaps within each label can be small.
+
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Integral lattices, Frobenius and determinant derivatives}{inventory.topic.lattices}
+\subsection*{Integral lattices, Frobenius and determinant derivatives}
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.12}%
+\noindent\textbf{\hyperlink{candidate.jet}{Short intervals for perturbed determinant jets}}\par\nobreak
+\noindent\emph{Statement.} Let \(v\) be a real-valued nonarchimedean valuation on a characteristic-zero field, with \(v(p)=1\) for a prime \(p\ge5\). For odd \(h\ge1\), put \(q=p^h\), \(\rho=(p^2-1)^{-1}\), and \(e=1+(q-p)\rho\). For independent \(r\)-by-\(r\) variable matrices \(X,Y\), set
 \[
- \delta_c\ \ge\ (i-r)c\,\frac{p}{p^2-1}-i^2(1+\log_p c).
+\Lambda_y=\left.\det(\partial_X)^{qy}\det(\partial_Y)^y
+\exp\!\left(-p^{-e}\sum_{a,b}X_{ab}^qY_{ab}+H\right)\right|_0
 \]
-The coefficient \(p/(p^2-1)\) already occurs for a
-one-dimensional Lubin--Tate group for the unramified quadratic
-extension, with its primitive dual character
-\cite[\S V]{depth-katz}\cite[Appendix, Theorem~(c)]{depth-lubin-tate}.
-The candidate is the bound on how many directions can lose this
-gain in an arbitrary saturated frame of mixed type. The proof
-chooses successive bases of \(p\)-typical curves and controls the
-dimensions lost at each step.
-\rhrange{The order-dependent bound controls the number of directions
-losing divisibility for arbitrary saturated frames under these
-hypotheses and all positive orders.}
-{The \hyperlink{proof.mixed-determinant-multiradius}{finite-stage
-divisibility estimate} on the actual frames at the small inert primes,
-with the radii retained for the prescribed number of stages.}
+using ordinary derivatives. Each nonzero term of the formal series \(H\) has positive \(Y\)-degree and coefficient valuation plus \((\rho+3/(8q),\rho+1/2-1/(8q))\)-weight at least \(1/(p-1)\). For \(1\le r\le n\), every interval of \(\lceil64r^2(h+3+3\log_p(r+1))\rceil\) consecutive nonnegative orders contains \(y\) with \(v(\Lambda_y)\le ry((q+1)p\rho-1)+n(\log_p n+1)\) and \(v(\Lambda_y/[(-p^{-e})^{ry}C_r(qy)])\le0\), where \(C_r(m)=\prod_{b=0}^{r-1}(m+b)!/b!\). If \(r=0\), then \(\Lambda_y=1\) for every \(y\).
 
-The \textbf{\hyperlink{candidate.marked-frobenius-pairing}{Frobenius pairing on
-two prescribed tangent planes}} occurs before the estimate for perturbed determinant jets is applied.
-Take a prime \(p\ge5\) in either alternating case of the local
-index calculation. Use the Raynaud chart with unramified CM action
-and the biextension pulled back from the principally polarized abelian part.
-On each of two paired Frobenius cycles the tangent ranks alternate
-between \(n+j\) and \(j'\). In the self-conjugate case use two
-copies of the factor as in Section~\ref{sec:integral}.
-Fix an odd \(0<i<D\), where \(D\) is the full cycle length.
-Prescribe integral rank-\(n\) direct summands in the large types
-\(a\) and \(\overline{a+i}\) on opposite sides. Put \(q=p^i\) and
-\(E_i=1+(q-p)/(p^2-1)\). There are saturated subplanes of equal
-rank \(s\ge\max(0,n-(i+1)j'-j)\) inside these summands such that the
-mixed coefficient of the polarized biextension, in formal
-logarithm coordinates on them, satisfies
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/SumEqOfIsHomogeneous.lean\#L917-L963}{Evidence.}} Lean and the \hyperlink{candidate.jet}{reader} prove both valuation bounds at the same order.
+
+\noindent\emph{Mathematical interest.} Krattenthaler and M\"uller give scalar congruences at step \(p^\ell\) under truncated Dwork conditions \cite[Theorem~2, (2.4)--(2.6)]{lt4krattenthaler-muller}. The optimal universal scalar window has three consecutive orders, sharp at \(p=q=5\). In rank two at \(p=5\), for every \(N\) some odd distance and a triangular choice of cross-row coefficients give zero jets at orders \(1,\ldots,N\). Which cancellations can occur when the phase is a sum of terms in disjoint sets of row variables?
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.15}%
+\noindent\textbf{\hyperlink{candidate.mixed-determinant-depth}{Divisibility of mixed-type determinant derivatives}}\par\nobreak
+\noindent\emph{Statement.} Let \(G\) be a commutative formal group over the valuation ring of an algebraically closed characteristic-zero field with \(v(p)=1\), for an odd prime \(p\). An integral \(\mu_{p^h-1}\)-action has types \(\zeta\mapsto\zeta^{p^s}\), with \(h>0\) even and odd-type dimensions at most \(j\). Fix a rank-\(i\) frame with a unit minor in one even type. Let \(\delta_c\) be the minimum valuation at the identity of the \(c\)-th power of the invariant determinant operator on integral germs, with one copy of \(G\) per column. For each integer \(c\ge1\),
 \[
- p^{E_i}[Gh]_{q,1}\bmod\mathfrak m
-      =-\sum_{b=1}^s x_b^q y_b
+\begin{aligned}
+\delta_c&\ge(i-r)cp/(p^2-1)-i^2(1+\log_p c),\\
+\delta_c&\ge icp/(p^2-1)-jcp^3/(p^2-1)^2-i^2\log_p(c+1),
+\end{aligned}
 \]
-in suitable integral bases. Here \(h\) is its rigidified additive
-gauge, \(G\) is the \(p\)-unit scalar of the level, and \(\mathfrak m\)
-is the maximal ideal in the valuation ring of the completed
-algebraic closure at \(p\), with \(v(p)=1\).
-The coefficient thus gives a perfect pairing after Frobenius
-twist. The proof bounds the other coefficients on the same
-planes, which allows the determinant estimate to be applied.
-Classical display theory constructs the biextension from the
-polarization \cite[\S4.3]{cartier-display}. On the universal cover
-of a one-dimensional height-two Lubin--Tate formal module, the
-normalized reduction of the determinant already has leading terms
-\(XY^{q_{\rm LT}}-X^{q_{\rm LT}}Y\), where \(q_{\rm LT}\) is the
-residue cardinality \cite[Proposition~5.3.1]{weinstein-semstable-models}.
-The candidate concerns the uniform surviving rank, the integral
-scaling and the weighted remainder of the marked Raynaud biextension
-on two prescribed tangent planes.
-\rhrange[Stronger bound from the pinned construction]{An intermediate
-rank count on the same frames yields \(n_0\ge\max(0,n-ij'-j)\).}
-{The exported rank \(n_0\ge\max(0,n-(i+1)j'-j)\) and the same weighted
-normal form. The row loss fits the odd-edge jet budget.}
+where \(r\) is some integer with \(0\le r\le\min(i,j(3+\log_p c)/2)\).
 
-\subsubsection*{Heights, section lattices and Fourier--Jacobi coefficients}
-The \textbf{\hyperlink{candidate.height}{finite-degree bound for metrized
-adjoint section lattices}} gives, for a birational moving system of degree
-\(d_Z\) on a flag component of dimension \(s\), a degree lower bound
-with leading term
-\(q_Z\ell h_Z\), with normalized Chow height \(h_Z\) and the chosen
-degree \(\ell\ge3s+5\). For the actual cusp lattice of rank \(r_Z\),
-the rank comparison requires
-\((1-z)r_Z\le q_Z=\binom{\ell-1}{s}d_Z\le r_Z\), with
-\(z=7(s^2/\ell+s\rho)\le1/2\), where \(\rho\) is the relative
-degree tolerance of the cover. It uses controlled multiplication,
-short integral frames and rank and metric comparisons. The Chow determinant
-method has precedents in David--Philippon and Chen. The chosen degree may
-lie below a projective Hilbert-point threshold. After descent from the
-cover and truncation, the component bounds control the covolumes of
-cusp-section lattices in the indefinite tower. These covolumes enter
-the division estimates. The reference slopes on the definite column
-spaces require a separate calculation.
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/DetDepthLowerBoundSaturatedEvenType.lean\#L199-L283}{Evidence.}} Lean proves the bound with \(r\), and the \hyperlink{proof.mixed-determinant-multiradius}{reader} proves the bound with linear \(jc\) loss on the same frame.
 
-The \textbf{\hyperlink{candidate.flag-height}{height of the metrized full flag
-at finite cutoff}} enters the mean slope on a nonterminal unitary cover.
-Let \(E\) be an abelian CM field of degree \(2f\) with \(f\ge2\),
-unramified over its maximal real subfield \(E^+\) at every finite
-prime. Fix \(k_0=\mathbf Q(\sqrt{-d_0})\subset E\) with \(d_0\)
-prime, \(d_0\equiv7\pmod{16}\), and a chosen square root such that
-\((1+\sqrt{-d_0})/2\in\mathcal O_E\). Take the CM type induced by
-one complex embedding of \(k_0\).
-Each label has signature \((p,q)\), with \(q\ge1\) and \(N=p+q\ge3q+1\).
-Use the prescribed good level \(M'\) with auxiliary parameter \(A=1\)
-and at most \(4fN^2\) exceptional prime divisors of
-\(2|\operatorname{disc}E|M'\). The compatible integral models are
-chosen before the weight and cutoff. For a strictly decreasing weight
-\(u\) with integral entries of any sign, require that, at each label, every one of the last \(q\) entries
-be at distance at least \(g>0\) from each other entry. Take an integer
-\(B\) with \(B+1>4fN^2(1+\|u\|_\infty/g)\). The integral Hodge--Tate
-lattices are used at the exceptional primes and at all primes up to \(B\).
+\noindent\emph{Mathematical interest.} Translation and composition make \(\delta_c\) superadditive, and the product of the \(c\)-th powers of the adapted diagonal coordinates gives \(\delta_c\le i v_p(c!)\), so \(\lim_{c\to\infty}\delta_c/c\) exists and is finite. For \(h=2\), the product of an unramified quadratic Lubin--Tate factor and a formal torus with regular quadratic action has even and odd ranks \(2,1\). Put \(\theta=p/(p^2-1)\). The \(c\) Lubin--Tate derivatives in each determinant monomial give \(\delta_c\ge c\theta-2\) by the scalar bound of \href{https://www.numdam.org/item/10.5802/aif.3018.pdf\#page=12}{Bannai and Kobayashi, Proposition~3.5}, and a torus character with unit derivative and a primitive Lubin--Tate character give \(\delta_c\le c\theta\) \cite[Appendix, Theorem~(c)]{depth-lubin-tate}. The split slope is \(\theta\). Can a nonsplit group of the same ranks have a smaller slope?
 
-Put \(D=f\binom N2\). Let \(H_B(u)\) be the sum of the normalized
-arithmetic self-intersections of the metrized weight line on the
-components, divided by \(D+1\) times the sum of their geometric
-degrees. Write \(\chi_{d_0}\) for the quadratic character of \(k_0\) and set
-\(\Lambda_B=\log(B\,\operatorname{rd}E)+|\Re(L'/L)(1,\chi_{d_0})|\).
-Section~\ref{sec:integral} obtains the absolute lower bound
+\Needspace{5\baselineskip}
+\teamanchor{inventory.14}%
+\noindent\textbf{\hyperlink{candidate.integral-weyl-content}{Integral Weyl comparison at a weight and a prime}}\par\nobreak
+\noindent\emph{Statement.} For a dominant polynomial weight \(\lambda=(a^t,\kappa)\) with second block of length \(r\), take the Weyl lattice \(\Delta\) and its contravariant dual \(\nabla\) with a common primitive highest vector. Let \(D_i(T)\) be the monic polynomial least common multiple of \(P_\tau(T)=\prod_{(b,c)\in\tau/\kappa}(T-(c-b))\) over \(i\)-box skew shapes with \(\ell(\tau)\le r\), at most \(t\) boxes per column, and \(P_\tau(a)\ne0\). For integral \(I\) and weakly decreasing integral \(\xi\), assume \(p^{e_L}\) kills the Levi lattice quotient at weights \(w'\) with \(\xi\cdot(\lambda-(a^t,w'))\le I\). Then \(p^{e_L+v_p(D_i(a))}\nabla(\lambda)_w\subseteq\Delta(\lambda)_w\) at every weight \(w\) with \(\sum_{k=1}^t w_k=ta-i\) and \(\xi\cdot(\lambda-w)\le I\). This includes singular \(a\) and primes dividing \(i!\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Formalism/PieriBlockIdeals/PieriColumnMinors/RealOfSkeleton.lean\#L46-L84}{Evidence.}} Lean and the \hyperlink{proof.weyl-graded-comparison}{reader} prove the same weightwise inclusion.
+
+\noindent\emph{Mathematical interest.} Nakahama obtains the rational isotypic scalars from the Fischer norm comparison for \(\mathrm{SU}(t,r)\) \cite[Theorem~1.2]{nakahama-norms}. At a grade-one weight, two scalars of valuation one can give a largest Smith factor of valuation two. The polynomial least common multiple retains both content factors before specialization.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.16}%
+\noindent\textbf{\hyperlink{candidate.marked-frobenius-pairing}{Frobenius pairings on prescribed tangent planes}}\par\nobreak
+\noindent\emph{Statement.} At \(p\ge5\), take a Raynaud chart with unramified CM and alternating tangent ranks \(n+j,j'\). Use the biextension from the principally polarized abelian part and, in the self-conjugate case, the integral two-copy chart. In a cycle of length \(D\), take odd \(0<i<D\) and saturated rank-\(n\) planes in the paired large types \(a,\overline{a+i}\). They contain saturated subplanes of common rank \(n_0\ge\max(0,n-(i+1)j'-j)\). Put \(q=p^i\), \(\rho=(p^2-1)^{-1}\), and \(E_i=1+(q-p)\rho\). In formal logarithm coordinates the rigidified gauge scaled by the level unit is
 \[
- H_B(u)\ \ge\ -C\left(\Lambda_B\sum_{\tau,i}|u_{\tau i}|
-              +q\sum_\tau(\max_i u_{\tau i}-\min_i u_{\tau i})\right).
+-p^{-E_i}\sum_{b=1}^{n_0}x_b^q y_b+H.
 \]
-This controls a height used to estimate the mean of the component Chow
-heights in the finite-degree adjoint bound. Geometric proportionality
-gives the ordinary flag degrees \cite{flag-hormann}. Arithmetic volume
-formulas for a Hodge line in signature \((n-1,1)\) over an imaginary
-quadratic field, or with only one noncompact real place, concern fixed
-integral models \cite{flag-bruinier-howard,flag-guo}. The equivariant
-arithmetic Chern character formulas for abelian schemes in
-\cite{flag-maillot-rossler} apply away from the coefficient discriminant.
-Here each newly selected good prime changes the integral flag.
-Section~\ref{sec:integral} computes that change on the common finite
-model, including its toroidal boundary, and bounds the resulting
-prime tail. On each fixed cover the mixed intersections converge to
-those for the prescribed Hodge metric. The proof tests weights on the
-walls of the dominant chamber with positive last entry at each real
-place. Polynomial continuation then gives the estimate for signed
-weights under the stated gap and cutoff conditions. Two determinant
-heights account for the terms
-that survive the wall tests. This gives the displayed component mean
-at the original cutoff. Applying it to a lattice of sections also
-uses the finite-place trace and the norms of sections on that cover.
-\rhrange{On the prescribed host and compatible models the estimate
-holds for every signed weight and every cutoff meeting the stated
-conditions.}
-{The height lower bound at the weights and finite cutoffs of the
-selected flag covers used in the component covolumes.}
+Set \(\alpha=\rho+3/(8q)\), \(\beta=\rho+1/2-1/(8q)\), and \(\epsilon=1/(p-1)\). The remainder \(H\) vanishes on \(y=0\). Its coefficient valuations plus \((\alpha,\beta)\)-weights are at least \(\epsilon\), and its first \(y\)-derivatives have nonnegative \((\alpha,\epsilon)\)-weighted valuations. At \(i=1\), the coefficients of \(H\) of left degree \(<p^2\) and right degree \(<p\) are integral. The scaled bidegree-\((q,1)\) residue is a perfect Frobenius-semilinear pairing.
 
-The \textbf{\hyperlink{candidate.cm-boundary-fourier-jacobi}{detection of a
-prescribed Fourier--Jacobi coefficient at a CM boundary}} concerns
-either principal-level cover at a nonterminal stage. Fix an isotropic
-line of the marked unitary lattice and a frequency \(\nu\) with
-\(0<\sum_{\tau}\nu_\tau\le c_1\), where the sum is over the \(f\)
-embeddings in the CM type.
-If this coefficient of a complex cusp section is nonzero, there is
-a one-parameter degeneration with CM abelian part and torsion
-extension data on which a Laurent coefficient, followed by a monomial
-coefficient in the tangent frames, detects it. The resulting linear
-functional kills every section whose coefficient at this line and
-frequency vanishes. Let \(E\) be the CM field of degree \(2f\),
-\(r\) the unitary rank, \(M\) the level, \(d_E=|\operatorname{disc}E|\),
-\(N_A,N_c\) the two lattice comparison integers, and
-\(W\) the bound for the analytic weight spread. If \(X\ge1\) bounds
-\(f,r\) and the logarithms of \(M,d_E,N_A,N_c,c_1,W\), the torsion
-denominator \(n_Q\) and the factor \(\Lambda_Q\) bounding the lengths
-of the CM tangent generators satisfy
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/UnramifiedDepth/RowDataMainTermNormalFormAndLevelOne.lean\#L98-L204}{Evidence.}} The Lean proof gives \(n_0\ge\max(0,n-ij'-j)\) on the same subplanes, and the \hyperlink{proof.marked-frobenius-pairing}{reader} identifies the residue with normalized invariant derivatives.
+
+\noindent\emph{Mathematical interest.} Zink constructs biextensions from bilinear forms of displays \cite[\S4.3]{cartier-display}, and Weinstein obtains an alternating Frobenius leading term for the determinant on the height-two Lubin--Tate universal cover \cite[Proposition~5.3.1]{weinstein-semstable-models}. When the same type recurs after one period, can several Frobenius terms be controlled on common subplanes?
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.13}%
+\noindent\textbf{\hyperlink{candidate.gain}{Frobenius gains realized by integral division}}\par\nobreak
+\noindent\emph{Statement.} At sufficiently large \(x\), take any admitted tied translate \(u\) satisfying the prescribed local hypotheses and the chosen-top, bad-top, and small-share conditions. At a finite \(v\mid p\), normalize \(\operatorname{ord}_v(\pi_v)=1\) on a uniformizer and set \(e_v=\operatorname{ord}_v(p)\). The integral tests satisfy \(\operatorname{ord}_v B_{K,w}(\phi)(F)\ge d_{wv}=\lfloor e_vg_{wv}\rfloor\), so rescaling the source by \(\prod_v\mathfrak p_v^{-d_{wv}}\) gives an integral map. Put \(\lambda_v=(\log\mathrm N\mathfrak p_v)/[K:\mathbf Q]\). For sampling set \(T\) and ramp cutoff \(\lceil2xb\rceil\), the signed deficit
 \[
-       \max(\log n_Q,\log\Lambda_Q)\le 200X^2 .
+J=\sum_{t\in T}\sum_{j=1}^m A(a_t,t,w_{u,j})-2\sum_v e_v\lambda_v\Bigl(\sum_jg_{jv}-\tau_v\Bigr)
 \]
-\rhrange[Stronger result in the original Lean proof]{The choice of cusp and
-nonzero low Fourier--Jacobi coefficient can be prescribed, and the
-construction keeps their indices.}
-{For each nonzero class in the low-frequency quotient, a detector
-with the uniform size and metric bounds. The arithmetic application
-allows the coarser quartic bound on the logarithms of the two arc
-constants.}
-The same functional has bounded denominators at every finite place
-and bounded operator norm at every complex embedding, in its
-metrized value line. It therefore gives a lower bound for the
-first minimum of the integral quotient by sections whose low
-coefficients all vanish. The proof begins at a point where the
-prescribed coefficient is large. Positivity of the rank-two Fourier
-indices bounds the reduced lattice minimum there, allowing the
-sign plane and the extension data to be varied together.
-Pasten uses Heegner points to bound norms of integral differentials
-on quaternionic Shimura curves \cite[\S\S13--14]{pasten-cm-norm}.
-Richter and Westerholt-Raum use specialization of Jacobi forms at
-torsion points for Siegel modular forms modulo a prime
-\cite[proof of Proposition~2.4]{richter-westerholt-sturm}. Here the
-uniform bounds on a test for the specified boundary coefficient enter
-both the rational rank and the integral height of the quotient.
+and the weighted index allowance \(\sum_v e_v\lambda_v\iota_v\) are each at most \(C_{\rm loss}|T|mb\), uniformly in \(x,u\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Formalism/LocalToGlobal/GlobalTheory/LossRequirementsOfSmallShares.lean\#L86-L161}{Evidence.}} Lean proves integrality and both bounds on matched local data at each admitted translate, and the \hyperlink{proof.classical-inert-division}{reader} proves a signed-deficit bound and a weighted donor-index bound for the classical family.
+
+\noindent\emph{Mathematical interest.} Bost bounds divided jets of commuting flows with zero reduced \(p\)-th powers over absolutely unramified fields and gives slope inequalities from evaluation heights \cite[Propositions~3.9(2), 4.5--4.6]{lt4bost-jets}. Division preserves the archimedean metric of the restricted period lattice \(N_w\). At each finite place the length of \(H_w/N_w\) records the index of \(N_w\), and the rounded Frobenius exponent specifies its fractional-ideal rescaling.
+
+\Needspace{7\baselineskip}
+\pdfbookmark[1]{Heights, section lattices and boundary coefficients}{inventory.topic.heights}
+\subsection*{Heights, section lattices and boundary coefficients}
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.19}%
+\noindent\textbf{\hyperlink{candidate.cm-boundary-fourier-jacobi}{Detection of a prescribed Fourier–Jacobi coefficient at a CM boundary}}\par\nobreak
+\noindent\emph{Statement.} On either marked nonterminal principal-level cover, fix an isotropic cusp direction \(\xi\) and a frequency in its trace-dual lattice with \(\nu_\tau=\tau(\nu_0)\ge0\) and \(0<\mathrm{Tr}_{E^+/\mathbf Q}(\nu_0)\le c_1\). For each section \(P\) with \(\mathrm{FJ}_{\xi,\nu}P\ne0\), take a Laurent coefficient along a suitable one-parameter CM degeneration, then a monomial coefficient in the tangent-frame variables. This defines a functional nonzero on \(P\) and zero on the entire kernel of \(\mathrm{FJ}_{\xi,\nu}\). Relative to one metrized value line, it has bounded denominators on the integral cusp lattice at every finite place and bounded norm at every complex embedding. The normalized degree of that line is bounded above. The arc's torsion denominator \(n_Q\) and tangent length factor \(\Lambda_Q\) satisfy \(\max(\log n_Q,\log\Lambda_Q)\le200X^2\), where \(X\ge1\) bounds \(f,r\) and the logarithms of \(d_E,M,N_A,N_c,c_1,W\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/ThetaShiftProofs/ExistsFamilyMemberFunctionalNeZero.lean\#L184-L208}{Evidence.}} Lean proves \hyperlink{proof.marked-low-cm-arcs}{detection at the prescribed cusp and frequency} with bounded arc constants, and the reader establishes the \hyperlink{proof.marked-arc-integral-theta}{value-line estimates}.
+
+\noindent\emph{Mathematical interest.} Richter and Westerholt-Raum use a torsion evaluation matrix invertible modulo a prime to test vanishing of scalar Jacobi forms \cite[proof of Proposition~2.4]{richter-westerholt-sturm}. Pasten uses Heegner points to estimate norms of integral differentials on quaternionic Shimura curves \cite[\S\S13--14]{pasten-cm-norm}. For a nonzero algebraic value of the chosen CM functional on an integral section, the denominator bounds at every finite place and the bounds relative to the section norm at every complex embedding concern that same value in the functional's metrized line.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.17}%
+\noindent\textbf{\hyperlink{candidate.height}{A finite-degree bound for an adjoint section lattice}}\par\nobreak
+\noindent\emph{Statement.} Let \(Z\) be a nonterminal flag component of dimension \(s\ge1\) over a totally complex field. Choose a base-point-free birational moving system of degree \(d_Z\), two nef and big twisting lines, and integral multiplication with bounded norms. At \(\ell\ge3s+5\), require short integral families spanning the rational section spaces in degrees \(0,s,\ell\), and
+\[
+ (1-z)r_Z\le q_Z=\binom{\ell-1}{s}d_Z\le r_Z,
+ \qquad z=7(s^2/\ell+s\rho)\le1/2.
+\]
+Here \(r_Z\) is the cusp lattice's rank. Under the bounds \(b\) on the frames and residues and a comparison loss of at most \(r_Zc_{\rm cmp}\), the normalized Arakelov degree is at least
+\[
+ q_Z\bigl[\ell h_Z-3(s+1)|h_Z|-26(26s^2+2z\ell)\log(2+|h_Z|)-4000b-2c_{\rm cmp}\bigr],
+\]
+where \(h_Z\) is the normalized Chow height in \eqref{eq:finite-hilbert-samuel}. The sharper lower bound per unit rank on the chosen cover has leading term \((q_Z/r_Z)\ell h_Z\) and an error at most \(339b/28+c_{\rm cmp}\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/DegBoundOfClaimNumbers.lean\#L9}{Evidence.}} Lean proves the finite-degree bound, and the \hyperlink{proof.adjoint-component-mean}{natural-language proof} sharpens it under the cover's bounds.
+
+\noindent\emph{Mathematical interest.} David and Philippon use the Chow form for homogeneous coordinate quotients \cite[Proposition~4.10]{lt4david-philippon}. Chen bounds the slope of a symmetric-power coordinate quotient with its quotient metric at degrees meeting a threshold set by the image \cite[Theorem~4.8]{lt4chen-finite-hs}. At the prescribed degree the adjoint estimate uses the cover's rank and metric conditions on the cusp lattice. The cofactor degree is at most \(\ell(r_Z-q_Z)\), and the cost of the remaining \(r_Z-q_Z\) short columns scales with their number. Comparing with the target lattice adds a cost across the full rank.
+
+\Needspace{5\baselineskip}
+\teamanchor{inventory.18}%
+\noindent\textbf{\hyperlink{candidate.flag-height}{Arithmetic height of a metrized full flag at finite cutoff}}\par\nobreak
+\noindent\emph{Statement.} Let \(E\) be an abelian CM field of degree \(2f\), \(f\ge2\), with \(E/E^+\) unramified at finite primes and type induced from \(k_0=\mathbf Q(\sqrt{-d_0})\), \(d_0\equiv7\pmod{16}\) prime. Fix the prescribed compatible good-level models with \(A=1\) and signature \((p,q)\), \(q\ge1\), \(N=p+q\ge3q+1\). Let \(u\) be a strictly decreasing integral weight with entries of any sign. At each label, every one of its last \(q\) entries is at distance at least \(g>0\) from all other entries there. Use integral Hodge--Tate flags at the exceptional primes and all primes up to an integer \(B\) with \(B+1>4fN^2(1+\|u\|_\infty/g)\). The volume-weighted mean height satisfies
+\[
+ H_B(u)\ge-C\left(\Lambda_B\|u\|_1+q\sum_\tau\Delta_\tau\right),
+\]
+where \(C\) is absolute, \(\Lambda_B=\log(B\,\mathrm{rd}(E))+|\Re(L'/L)(1,\chi_{d_0})|\) and \(\Delta_\tau=\max_i u_{\tau i}-\min_i u_{\tau i}\). For the classical CM field, the relative different of \(E/k_0\) is supported above rational primes split in \(k_0\).
+
+\noindent\emph{\href{https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicSpectrum/Proofs/GeometryProofs/FullIntersectionGoodLevel.lean\#L18-L45}{Evidence.}} Lean proves the height bound for the stated CM fields and compatible models, and the \hyperlink{proof.flag-hodge-calibration}{reader proves it for the classical CM field}.
+
+\noindent\emph{Mathematical interest.} At a cutoff admissible for both weights, shifting all entries at one embedding by the same integer preserves the gaps and geometric degrees. The arithmetic first Chern class of the weight line changes by a signed multiple of the full determinant class. Its term in the \hyperlink{proof.flag-balanced-limit}{mean height} explains the dependence on absolute weights. The integral flag also changes when a \hyperlink{proof.flag-finite-cutoff}{good prime enters the cutoff}. Bruinier and Howard compute the arithmetic volume of a fixed metrized Hodge line in signature \((n-1,1)\) over an imaginary quadratic field \cite[Theorem~8.6.1]{flag-bruinier-howard}. Guo's modular height formula uses the adelic Hodge line with one noncompact real place \cite[\S1.1 and Theorem~1.1]{flag-guo}.
 
 \input{references}
 

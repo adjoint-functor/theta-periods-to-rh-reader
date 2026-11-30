@@ -438,13 +438,20 @@ their duals in the bilinear theta integral.
 \releasecite{Development/AbelianVarietyTheory/Proofs/TwistedOperators/ContragredientThetaParamsAddBlockArrow.lean}{17}{the \(s\)-step}
 \releasecite{Development/AbelianVarietyTheory/Proofs/TwistedOperators/ContragredientThetaParamsRemoveBlockArrow.lean}{407}{and the \(t\)-step}.
 
-Here is the lower-tower check in both directions. With the
-splitting center removed, the smaller parameter is integral
+For the downward step, the centered old entries are at distance at
+least \((t+3)/2\) from zero. The positive inserted \(t\)-string and the
+computed sign changes satisfy the
+\hyperlink{proof.weighted-real-string-occurrence}{inserted-string
+criterion}, giving first occurrence in both directions with the
+splitting exponents held fixed.
+
+For the rightward step, exchange the signatures to read the negative
+string in the lower-tower check. With the splitting center removed,
+the smaller parameter is integral
 with no zero, so for the odd rank difference \(d\) the integer
 \(k_\pi\) of Ichino's criterion is \(-1\).
 The signature of the larger partner has \(l=0\) and
-\(t_{\rm Ichino}=(d-1)/2\), after exchanging the two signatures
-when the inserted string is negative. The two nearby signed
+\(t_{\rm Ichino}=(d-1)/2\). The two nearby signed
 sets in the nonvanishing criterion are empty by the preceding
 distances. A lower member in that Witt tower has negative \(l\)
 and the lift is zero. In the downward direction the larger
@@ -452,7 +459,7 @@ input has the complete centered \(d\)-string and no longer one.
 The signs of its component characters alternate along the
 string, because its signature labels there are constant.
 Hence \(k_\pi=d\). The small partner has rank \(n-d\),
-where \(n=R_{i,j+1}\) is the input rank. This is the first
+where \(n\) is the larger input rank. This is the first
 permissible rank. Indeed the criterion for a discrete-series input with
 \(k_\pi=d\) requires \(l\ge0\) in the balanced signature case
 and \(l\ge d\) otherwise. The only exception at \(l=-1\)
@@ -1736,7 +1743,8 @@ Indeed the change \(k\mapsto k_0k\) shows that the integral
 intertwines the source action \(\rho\) and the oscillator action.
 The Cauchy decomposition of rectangular polynomials pairs each
 source partition with its dual target coefficient space, with
-multiplicity one. Fixed determinant characters shift the weights;
+multiplicity one \cite[\S4(d), p.~560]{period-howe-rectangular}.
+Fixed determinant characters shift the weights;
 the source highest weight still specifies at most one partition
 in each factor. The nonzero covariant family \(B_{\ell,v}\)
 therefore gives the entire source intertwiner space, as a copy
@@ -4538,12 +4546,8 @@ vacuum and polynomial normalizations.
 \releasecite{Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BottomFieldIsNumberField.lean}{18}{Coefficient field of both sums}.
 
 Evaluation on the finite adeles distinguishes the resulting
-functions. In fact, \(U(F)\) is dense in \(U(F_\infty)\).
-The Cayley transform identifies the open subset where \(-1\) is
-not an eigenvalue with an open subset of the space of
-skew-Hermitian matrices. The \(F\)-rational matrices are dense
-there by simultaneous approximation at the infinite places,
-and this open subset is dense in the real unitary group.
+functions. \hyperlink{proof.unitary-weak-approximation}{Unitary weak
+approximation} gives density of \(U(F)\) in \(U(F_\infty)\).
 For \(g=(g_\infty,g_f)\), take \(x_\ell\in U(F)\) with
 \(x_{\ell,\infty}\to g_\infty\) and evaluate at
 \(x_\ell(1,x_{\ell,f}^{-1}g_f)\). Left rational invariance and
@@ -4972,23 +4976,9 @@ Thus \(\kappa>0\), and replacing \(\ell\) by \(\ell_w=\sqrt{\kappa}\ell\)
 gives \(\mathcal B_\infty(u,v)\xi=\langle\ell_w(v),\xi\rangle\ell_w(u)\).
 
 \leavevmode\teamanchor{proof.bessel-real-projector}%
-For an irreducible square-integrable unitary representation \(\sigma\)
-of a unimodular group, let \(u\) be a unit vector whose coefficient
-\(m(g)=\langle u,\sigma(g)u\rangle\) is integrable. With the formal
-degree \(d_\sigma\) for the chosen Haar, set
-\(e(g)=d_\sigma\overline{m(g)}\). Schur orthogonality gives
-\begin{equation}
- \label{eq:formal-degree-projector}
- e^*=e,\qquad e*e=e,\qquad e*\delta_g*e=m(g)e .
-\end{equation}
-If \(R\) is another unitary representation and \(R(e)z=z\), the
-last identity gives
-\(\langle R(g)z,R(h)z\rangle=m(g^{-1}h)\|z\|^2\).
-Thus \(\sigma(g)u\mapsto R(g)z\) extends to a unique bounded
-intertwiner, with norm \(\|z\|\). Conversely evaluation at \(u\)
-takes any bounded intertwiner to an \(R(e)\)-fixed vector, since
-\(\sigma(e)u=u\) by Schur orthogonality. Evaluation also preserves
-the action of operators commuting with \(R\).
+Use the \hyperlink{proof.shared-discrete-series-projector}{formal-degree
+projector} for the unitary discrete series \(\sigma\) in the
+chosen real Haar.
 
 Use the installed real section \(W_w\) in the Gram calculation. It has
 left covariance \(\psi_w\otimes\rho_w\), is continuous, has positive
@@ -5333,6 +5323,7 @@ is the scalar form obtained by evaluating the coefficient of \(c\)
 against \(\xi\). The finite tuple may depend on \(t,w\).
 \releasecite{Development/AbelianVarietyTheory/Definitions/TwistedInnerProducts/OffQOfSizeRows.lean}{119}{Statements of core detection, core span and ascent}.
 
+\teamanchor{proof.corank-one-separation}%
 \teamanchor{candidate.fixed-level-period}%
 \subsubsection{The bottom corank-one period}
 \textbf{AI-proposed candidate (detection at the prescribed principal level).}
@@ -5424,7 +5415,7 @@ The needed coefficient \(k_\infty\) is the tensor of matrix
 coefficients of translated lowest-compact-type vectors in the
 specified ambient discrete series. It must reproduce the value of
 \(f=t(w_*)\) for a fixed nonzero real row vector \(w_*\). In the
-real Haar factors of \(dh\), the required identities and bounds are
+real Haar factors of \(dh\), we will obtain
 \begin{align}
  \int_{U(Y_0)_\infty} k_\infty(\iota h)f(xh)\,dh_\infty
    &= c_\infty f(x), \qquad c_\infty\ne0,
@@ -5495,18 +5486,17 @@ the bilinear convention. Multiplying the identities over
 the real places gives \eqref{eq:principal-core-reproducing}
 in the prescribed measures.
 
-The smooth tensor in the row multiplicity space is algebraic.
-Its map \(t\) extends to the Hilbert tensor, as follows. Freeze
-all but one real factor. Point evaluation is continuous on the
-remaining smooth Fr\'echet space by the defining Sobolev
-condition on multiplicity maps. Every such cuspidal value is a
-bounded function by rapid decay for finite-level smooth cusp
-forms of moderate growth, finite under the center.
-See Miller--Schmid~\cite[Theorems~A and~2.23--2.24]{p2miller-schmid-decay}.
-The uniform boundedness
-principle applied to all point evaluations therefore gives
-continuity of this one-variable map into bounded functions and
-hence into \(L^2([U(Y_0)])\), since the quotient has finite volume.
+The map \(t\) on the algebraic smooth tensor extends to the Hilbert
+tensor. Freeze all but one real factor. Point evaluation on the
+remaining smooth Fr\'echet space is continuous by the Sobolev condition
+on multiplicity maps. At the fixed finite level, the row group has
+compact real center and its arithmetic quotients are covered by
+finitely many Siegel sets. On each set Miller--Schmid's rapid decay
+theorem bounds the smooth cuspidal outputs of \(t\), which are of
+moderate growth.\cite[Theorem~A]{p2miller-schmid-decay}
+The uniform boundedness principle applied to the point evaluations
+gives continuity into bounded functions, hence into \(L^2([U(Y_0)])\)
+by finite volume.
 The pullback of the \(L^2\) inner product is invariant on the
 compact-finite module. Such a form is a nonnegative scalar
 multiple of the model form: on each finite-dimensional compact
@@ -5575,26 +5565,11 @@ norms of matrices. All implicit constants below are absolute. Set
 \(T=8NB\) and \(L=T^2\).
 
 \emph{Derived vectors in the lowest compact type.}
-Put \(E_{ab}=d\pi(e_{ab})\) on the smooth space. Infinitesimal
-unitarity gives \(E_{ab}^*=\epsilon_a\epsilon_b E_{ba}\) there. Let
-\(C_G=\sum_{a,b} E_{ab}E_{ba}\) and let \(C_K\) be the same sum over
-equal-sign pairs. For any smooth vector \(y\),
-\[
- \sum_{a,b}\|E_{ab}y\|^2=\langle y,(2C_K-C_G)y\rangle .
-\]
-On the lowest type the highest weight is
-\(\lambda+\rho_{\mathrm{nc}}-\rho_K\), with each coordinate bounded in
-absolute value by \(B+N/2\). The space generated from this type by at
-most \(a\) derived factors is a quotient of a direct sum of its tensor
-products with \(\mathfrak g_{\mathbb C}^{\otimes j}\), \(j\le a\), as
-a compact module. The weights of the initial type lie in the convex
-hull of its compact Weyl orbit. Each adjoint weight has coordinates of
-absolute value at most \(1\). Hence each highest weight \(\nu\) of the
-generated space satisfies \(|\nu_i|\le B+N/2+a\). The Casimirs have
-eigenvalues \(\|\nu+\rho_K\|^2-\|\rho_K\|^2\) and
-\(\|\lambda\|^2-\|\rho_G\|^2\), respectively. For \(a\le N+2\), the
-square root of the upper bound for \(2C_K-C_G\) is at most \(L\).
-Cauchy--Schwarz now gives
+Apply the \hyperlink{proof.shared-derived-casimir}{Casimir estimate}
+\eqref{eq:shared-derived-casimir-frobenius} with \(r=N\)
+and doubled parameter bound \(2B\). For \(0\le a\le N+2\),
+its factor \(\sqrt{3N}(2B+N+1+a)\) is at most \(L=(8NB)^2\).
+Each derived operator increases the filtration by one. Iterating gives
 \begin{equation}
  \|d\pi(X_1)\cdots d\pi(X_j)v_0\|
  \le L^j\prod_{i=1}^j\|X_i\|_F\qquad (j\le N+2).
@@ -5631,9 +5606,9 @@ tuples are different. The primary decomposition for the center splits
 the filtration. This uses the tensor identity and filtered complex
 in~\cite[Proposition~3.6 and (14)]{real-branch-prudhon} and the
 good-range Borel construction in~\cite[Theorems~5.35, 5.99 and~8.2,
-and Chapter~XI]{real-branch-knapp-vogan}. The smooth spaces give the
+and Chapter~XI, \S8, pp.~730--738]{real-branch-knapp-vogan}. The smooth spaces give the
 same direct sum by Casselman--Wallach globalization
-\cite[Theorems~1.1 and~10.6]{real-branch-bernstein-kroetz}.
+\cite[Theorem~10.6 and Proposition~11.2]{real-branch-bernstein-kroetz}.
 
 Write \(p_i\) for the projections and \(R_i\) for the maps onto the
 smooth unitary models of \(\pi_i\). The summands are orthogonal for
@@ -5661,12 +5636,12 @@ The Capelli comatrix identity gives
 \[
  A(u)(\mathcal E+(u-N+1)I)=Q_G(u)I .
 \]
-This is the specialization of the antisymmetrizer identity in
-\cite[Proposition~2.7(4), Remarks~2.8(1) and~2.11]{real-branch-mno} under
-\(T(u)\mapsto I+\mathcal E/u\). Group the product by the row of
-its last factor, after fixing the column sequence consisting of
-all columns except \(a\) followed by the final column. This gives
-the stated sign and Capelli shifts. The eigenvalue of \(Q_G(u)\)
+Apply the antisymmetrizer identity to
+\(T(u)\mapsto I+\mathcal E/u\) and order the columns with \(a\) last.
+Grouping its terms by the row of the last factor gives the signs and
+consecutive shifts in \(A(u)\).\cite[Proposition~2.7, proof
+(4), Remarks~2.8(1) and~2.11]{real-branch-mno}
+The eigenvalue of \(Q_G(u)\)
 also follows by evaluation on a highest weight vector: the diagonal
 contribution in column \(l\) is \(u-l+1+\lambda_l-\rho_{G,l}\).
 The largest displaced column in each other summand gives a raising
@@ -5716,17 +5691,18 @@ unitary Hilbert spaces of the summands. For each \(l\) we obtain
    =\sum_i s_i\langle b_i,\pi_i(g) R_i x_l(v_0)\rangle .
 \]
 Schur orthogonality bounds the square integral of each summand by
-\(T^{5N}/d_{\pi_i}\). Harish--Chandra's formal-degree formula on
-the same group and for the same Haar measure is proportional to
-\(\prod_{a<b}|\lambda_a-\lambda_b|\), with a common factor for all
-these parameters. For the compact central factor, Haar integration
-of the squared coefficient contributes the same factor in every
-representation, since the central character is unitary. Decreasing
+\(T^{5N}/d_{\pi_i}\). For the derived group \(SU(p,q)\), the
+formal degree in a fixed Haar measure is proportional to the product
+of the absolute root pairings of the Harish--Chandra
+parameter.\cite[Theorem~(8.1), p.~41]{ar4-atiyah-schmid}
+On \(U(p,q)\) this gives a common constant times
+\(\prod_{a<b}|\lambda_a-\lambda_b|\). The compact central factor
+has the same contribution to each squared integral because its
+character is unitary. Decreasing
 one coordinate by \(1\) changes only
 \(N-1\) factors and each ratio is at most \(2\), because the original
 differences have absolute value at least \(2\). Thus
 \(d_\pi/d_{\pi_i}\le 2^{N-1}\le T^N\).
-\cite[(3.10), (3.12) and Theorem~(8.1)]{ar4-atiyah-schmid}
 Cauchy--Schwarz over \(i\), followed by summation over \(l\),
 introduces at most \(N^3\) in the bound \(T^{6N}/d_\pi\).
 This proves \eqref{eq:real-branch-transverse-moment}.
@@ -5741,11 +5717,12 @@ For a matrix unitary group \(D\) of matrix size \(r_D\), let
  \le(1+2R^2/\delta)^{2r_D^2}\operatorname{vol} B_D(\delta).
  \label{eq:real-branch-volume}
 \end{equation}
-Indeed \(g^{-1}=Jg^*J\) gives \(\|g^{-1}\|_F=\|g\|_F\). A maximal
-\(\delta/R\)-separated subset of \(D(R)\) gives a cover by its left
-translates of \(B_D(\delta)\) and the Euclidean packing bound in
-real dimension \(2r_D^2\) gives the number of points. With
-\(\delta=1/4\) and dyadic shells, \eqref{eq:real-branch-volume} gives
+This is the Frobenius version of the
+\hyperlink{proof.weighted-bessel-tail-haar}{Haar packing bound}
+with subgroup \(D\), identity embedding and translate, and
+\(D_{\mathrm{packing}}=\delta^{-1}\) for \(0<\delta\le1\).
+With \(\delta=1/4\), summing \eqref{eq:real-branch-volume}
+over dyadic shells gives
 \begin{equation}
  \int_D\|g\|_F^{-u}\,dg
  \le 2\,33^{2r_D^2}\operatorname{vol}B_D(1/4),
@@ -5810,64 +5787,15 @@ lowest compact type, we claim
   \le \exp(100M^3)\|g\|_F^{-40M^2} .
  \label{eq:real-branch-lowest-decay}
 \end{equation}
-Use the polar decomposition \(g=k\exp X\), with \(X\) Hermitian
-and supported in the off-sign blocks. The compact factor is
-isometric and preserves \(V\). The unitary group is connected
-reductive with finite center on its derived group. Sun's bottom-layer
-formula applies to the compression of \(\exp X\) for the upper
-triangular \(\theta\)-stable Borel and the Cartan character of weight
-\(\beta-\rho_G\). The bottom type is the lowest compact type, with
-highest weight \(\beta+\rho_{\mathrm{nc}}-\rho_K\), and occurs with
-multiplicity one. The weight is dominant for the induced compact
-ordering because the entries of \(\beta\) are decreasing with
-successive gaps at least \(1\).
-\cite[Theorem~6.3 and (25)--(26)]{real-branch-sun}
-
-In the formula take \(x=\exp(X/2)\). For \(l\) in the compact
-group, the map \(H_{\mathfrak q}\) extracts the diagonal from the
-upper triangular factor of \(l x\) modulo the compact real form
-of the complex group. Thus \(\widetilde H_{\mathfrak q}(l x)\) is
-the positive diagonal \(D\) in the factorization
-\(\exp(l X l^{-1})=u D u^*\) with \(u\) upper unitriangular.
-The scalar \((\delta_{\mathfrak n}\chi)(D)\) in Sun's formula has
-weight \(\beta+\rho_G\), since \(\delta_{\mathfrak n}\) contributes
-\(2\rho_G\). If \(D_i(\exp Z)\) denotes the principal minor on the
-coordinates \(i+1,\ldots,M\), this scalar is
-\[
- \prod_{i=1}^{M-1}D_i(\exp Z)^{-(\beta_i-\beta_{i+1}+1)},
- \qquad Z=l X l^{-1}.
-\]
-Indeed the trailing determinant is the product of the corresponding
-diagonal entries of \(D\), and \(\det D=1\). The other factor in
-the integral is the conjugate of the projection onto a highest
-weight line. With compact probability measure, its average is
-\(I_V/\dim V\). It follows by positivity that the norm of the
-compression is bounded by the supremum of the displayed scalar,
-with the factor \(\dim V\) in Sun's formula canceled by this
-average.
-
-To bound a minor, view it as the expectation of \(e^U\) in the
-spectral probability measure of the exterior-power derived operator
-of \(Z\) on the unit wedge for the trailing set. If
-\(t=\|X\|_{\mathrm{op}}\), then \(|U|\le Mt\). Its mean is zero
-because the diagonal of \(Z\) is zero. Its second moment is
-\(\sum_{a\le i<b}|Z_{ab}|^2\), as seen by replacing one vector in
-the wedge. For \(\theta=(\max(1,Mt))^{-1}\), use
-\(e^v\ge 1+v+v^2/4\) for \(|v|\le 1\), followed by
-\(\log(1+h)\ge h/2\) for \(0\le h\le 1\). Convexity of the
-logarithm of the moment-generating function then gives
-\[
- \log D_i(\exp Z)\ge \tfrac18\theta\sum_{a\le i<b}|Z_{ab}|^2.
-\]
-The sum of these variances with weights \(\beta_i-\beta_{i+1}+1\)
-has coefficient \(\beta_a-\beta_b+b-a\) at \(|Z_{ab}|^2\).
-Every nonzero entry has opposite signs, so the sum is at least
-\(1000M^3\|Z\|_F^2/2\). For \(t\ge 1\) the compression norm is
-therefore at most \(\exp(-125M^2t/2)\). For \(t<1\) it is at
-most \(1\) by unitarity. The inequality
-\(\|g\|_F\le\sqrt M e^t\) proves \eqref{eq:real-branch-lowest-decay}.
-This argument also supplies the row integrability used above by
-\eqref{eq:real-branch-power-integral}, with \(M=N-1\).
+Use the \hyperlink{proof.shared-discrete-series-decay}{lowest-type
+compression bound} with \(c=40M^2\), which is within
+the gap \(1000M^3\). The bound
+\(\lvert\det D(g)\rvert^{-c/2}\le (2/\|g\|_{\mathrm{op}})^c\)
+and \(\|g\|_F\le\sqrt M\|g\|_{\mathrm{op}}\) give the factor
+\((2\sqrt M)^{40M^2}\le\exp(100M^3)\) in
+\eqref{eq:real-branch-lowest-decay}. This also gives the row
+integrability by \eqref{eq:real-branch-power-integral}
+with \(M=N-1\).
 \releasecite{Development/AbelianVarietyTheory/Proofs/TwistedOperators/LowestKtypeCoefficientExplicitPowerDecay.lean}{124}{Lowest-type power decay}
 
 \emph{Transversal integrals and first variation.}
@@ -5977,89 +5905,66 @@ the bound. A nonzero vector on the added line has coefficient in
 \(\mathfrak m\), so the product is at least
 \(\sqrt{\mathrm N\mathfrak m}\).
 
-Use the seed \(k=k_\infty 1_{K_C}\) in the Poincar\'e series
+Let \(v_0\) be the tensor of the unit lowest-type vectors
+and let \(v_*=\pi_\infty(g_*)v_0\) be the tensor of their chosen
+translates, with \(g_*\) viewed as an adelic element trivial at
+the finite places. Use the seed
 \[
- P_x(g)=\sum_{\gamma\in U(C_0)(F)}
-          k\bigl(\iota(x)^{-1}\gamma g\bigr).
+ k^0(g)=1_{K_C}(g_f)\langle v_*,\pi_\infty(g_\infty)v_0\rangle,
+ \qquad
+ P_x^0(g)=\sum_{\gamma\in U(C_0)(F)}
+                k^0\bigl(\iota(x)^{-1}\gamma g\bigr).
 \]
-Here is the justification on the ambient smooth representation.
-At a real place the translate in the first coefficient vector
-changes the constant in \eqref{eq:real-branch-lowest-decay}.
-The bound with exponent \(40n^2\) then holds when the second
-vector is either in the lowest type or its chosen translate.
-For a fixed second \(K_\infty\)-finite vector an exponent
-\(20n^2\) suffices. Indeed the lowest type generates the
-irreducible Harish--Chandra module under the derived action.
-For a derivative of order \(j>0\) of a translated lowest-type
-coefficient, use the values on a finite stencil in real
-exponential coordinates, at scale \(h\le1\), exact on
-polynomials of degree at most \(2j-1\). Such a stencil is
-obtained by interpolation on a \(2j\)-point grid in each
-variable. The absolute value of the derivative is bounded by
-\(C_j(h^{-j}\|g\|_F^{-40n^2}+h^j)\).
-The first term uses the power decay, uniform for each right
-shift in the stencil. The remainder uses derivatives of total
-order \(2j\), bounded independently of \(g\) by unitarity and
-smoothness of the lowest-type vector. Taking
-\(h=\|g\|_F^{-20n^2/j}\) proves the assertion for every fixed
-derived word and hence for each fixed compact-finite vector.
+At each real place the first vector translate changes only
+the constant in \eqref{eq:real-branch-lowest-decay}, so the
+coefficient decays with exponent \(40n^2\).
 
-For any \(g\), two distinct rational terms surviving the
-finite indicator have their quotient, in the order
-\(a b^{-1}\) for the real arguments \(a,b\) of their
-coefficients, in the discrete real image of
-\[
- U(C_0)(F)\cap\iota(x_f)K_C\iota(x_f)^{-1},
-\]
-conjugated by \(\iota(x_\infty)^{-1}\).
-Choose \(\delta>0\) so that every nonidentity element
-of this subgroup at infinity has at least one component
-of Frobenius distance \(\delta\) or more from the identity.
-In the box \(\|a_v\|_F,\|b_v\|_F\le R_v\), the quantity
-\(\|a_v b_v^{-1}-1\|_F\) is at most
-\(R_v\|a_v-b_v\|_F\). Thus the products of real balls of
-radii \(\delta/(2R_v)\) centered at the distinct arguments
-have disjoint interiors. Volume comparison bounds the number
-of terms by
+\teamanchor{proof.core-poincare-packing}%
+For fixed \(g\), if a term \(\gamma_0\) survives the finite
+indicator, the surviving terms are the right coset
+\(\Gamma_x\gamma_0\), where
+\(\Gamma_x=U(C_0)(F)\cap\iota(x_f)K_C\iota(x_f)^{-1}\).
+Conjugation by \(\iota(x_\infty)^{-1}\) identifies its real
+image with a discrete subgroup. Its intersection with each
+real compact set is finite because the finite coordinates lie
+in a fixed compact and the rational group is discrete adelically.
+Use the \hyperlink{proof.weighted-bessel-tail-haar}{product packing bound}
+with this conjugation, the translate
+\(\iota(x_\infty)^{-1}\gamma_0g_\infty\), Frobenius norm and counting
+Haar. Take \(\delta\le1\) small enough that only the identity lies
+within Frobenius distance \(\delta\) at every real place. The identity
+neighbourhood has mass one, so the number of terms in the box of
+component radii \(R_v\) is at most
 \(\prod_{v\mid\infty}(1+2R_v^2/\delta)^{2n^2}\).
-Dyadic summation with exponent \(20n^2\) proves uniform
-boundedness and convergence of the series for every fixed
-compact-finite second vector and for the chosen diagonal
-seed. Convergence is locally normal: on compact right
-translates the matrix norms are comparable with constants
-independent of the rational term. The same bound for every
-fixed derived word allows differentiation term by term on
-the compact-finite module.
+Dyadic summation against the decay exponent \(40n^2\) bounds the
+absolute sum uniformly in \(g\). On a compact set the finite component
+meets only finitely many right \(K_C\)-cosets, and bounded real right
+translates change the component norms by bounded factors. Thus
+convergence is locally normal and \(P_x^0\) is bounded and continuous.
 
-For a compact-finite second vector, unfold the constant
-term of this series along a proper rational parabolic.
-The quotient of its unipotent radical by the rational points
-is compact, and the absolute bound above permits unfolding.
-Each resulting integral over the adelic unipotent radical
-vanishes by the real discrete-series constant-term theorem
-at a real place. The theorem applies to the lowest-type
-vector and the compact-finite second vector. Translation of
-the first vector moves the translate into the argument of
-the matrix coefficient and leaves that theorem applicable.
-The level is \(K_C\) and the right compact and derived
-actions on the Poincar\'e series agree with those on the
-second vector.
+Unfold the constant term of \(P_x^0\) along a proper rational
+parabolic. Its unipotent quotient is compact and the uniform
+absolute bound permits unfolding over the adelic radical.
+At a real place, move the translate of the first vector into
+the argument of the coefficient. Both vectors in the resulting
+untranslated coefficient are compact-finite. By the
+\hyperlink{proof.shared-discrete-series-constant-term}{discrete-series constant-term calculation},
+the resulting real radical integral vanishes. Thus \(P_x^0\)
+has zero proper constant terms. The adelic quotient has finite
+volume, so \(P_x^0\) belongs to the cuspidal Hilbert space at
+level \(K_C\). Equivalently, smoothing by compactly supported real
+approximate identities preserves the zero constant terms and
+converges to \(P_x^0\) in \(L^2\).
 
-These bounded, cuspidal functions lie in the cuspidal Hilbert
-space, since the adelic quotient has finite volume. The estimates
-for all fixed derived words identify differentiation with right
-differentiation in \(L^2\) as well, by dominated convergence.
-The resulting Harish--Chandra-module map pulls the invariant
-Hermitian form back to a scalar multiple of the given form, by
-irreducibility. It therefore extends to a bounded map from the
-ambient Hilbert representation. This map intertwines the real
-group. Indeed the compact-finite vectors are analytic for each
-real one-parameter subgroup. Their images have the same bounds
-on all powers of each infinitesimal generator, up to the single
-operator norm of the map. The intertwining follows first by
-power series and then along the entire one-parameter subgroup
-by analytic continuation. These subgroups generate the connected
-real group.
+Let \(e\) be the product of the \(L^1\) formal-degree projectors
+for the vectors making up \(v_0\), formed with the respective
+real Haar measures. Since \(\pi_\infty(e)v_0=v_0\), convolution
+on the right by \(e\) fixes each summand of \(P_x^0\). The
+uniform bound on the absolute sum permits integration against
+\(e\) term by term. Thus \(R(e)P_x^0=P_x^0\). The
+\hyperlink{proof.shared-discrete-series-projector}{projector correspondence}
+for the real tensor gives a bounded intertwiner \(y\)
+into the cuspidal Hilbert space with \(y(v_0)=P_x^0\).
 
 At the prescribed finite level, local Sobolev embedding on
 each real quotient chart gives the smooth representative of the
@@ -6072,14 +5977,24 @@ space. The same bound at \(xg_\infty\) follows by evaluating
 operators with \(\pi(g_\infty)\) via the adjoint action gives
 one moderate-growth exponent for all right derivatives, by
 applying the bound to each derived \(u\). The center acts by
-the given infinitesimal character. Compact averaging approximates
-each smooth vector in every Sobolev seminorm, hence its image
-locally uniformly by the compact-finite images. The unipotent
-quotients in the constant terms are compact, so cuspidality
-persists pointwise. This gives a smooth cuspidal multiplicity
-map \(y\) on the algebraic tensor of the prescribed local
-models, of trivial character at \(K_C\).
-\href{https://www.sciencedirect.com/science/article/pii/0022123675900348}{Harish-Chandra, Theorem~18.1.}
+the given infinitesimal character.
+
+The translates of \(v_0\) span a dense subspace of the Hilbert
+tensor. Convolution by a fixed compactly supported smooth function
+maps Hilbert convergence to convergence in every Sobolev norm, by
+moving derivatives onto that function. Taking a smooth approximate
+identity thus approximates each smooth vector by convolutions of
+finite sums of translates of \(v_0\), in the smooth topology.
+Their images have zero constant terms, and local uniform convergence
+preserves these means over the compact unipotent quotients. This
+gives the required smooth multiplicity map of trivial character at
+\(K_C\).
+
+In particular \(P_x=y(v_*)=R(g_*)P_x^0\) pointwise by
+continuity of the smooth representative and of the series.
+This is the series with the original diagonal coefficient
+\(k_\infty\) in the seed \(k_\infty 1_{K_C}\).
+
 \releasecite{Development/AutomorphicArithmetic/ThetaCorrespondence/RealBands/ExistsMultTEqPoin.lean}{75}{Cuspidal Poincar\'e series at the prescribed level}.
 
 In the pairing with \(f\), unfold using right cosets by
@@ -6140,21 +6055,11 @@ Summing the remaining weights over the boxes gives
  =\frac{(3^{4n+5}2^{2n}\,16/15)^d}{R}
  \le\frac{e^{(6n+9)d}}{R}.
 \]
-This bound also justifies absolute unfolding. The last two
-inequalities of \eqref{eq:principal-core-depth} make the tail
-at most \(\|f\|_\infty|c_\infty|\operatorname{vol}(K')/2\),
-strictly smaller than the absolute value of the stabilizer term.
-The resulting period is nonzero.
-
-Let \(v_*\) be the tensor of the translated lowest-type vectors
-in the diagonal seed. Use compact approximate identities of
-finite Peter--Weyl support for the product of the adapted
-maximal compact groups. Their averages of \(v_*\) converge in
-the smooth topology. Averaging the corresponding right
-translates of \(P_x\) commutes with the locally normal sum
-and gives the series of these compact-finite second vectors.
-By continuity of evaluation and bounded continuity of \(P_x\),
-the resulting pointwise identity is \(P_x=y(v_*)\).
+This bound also justifies absolute unfolding. The bound
+\(R\ge 2e^{Q+(6n+9)d}\) in \eqref{eq:principal-core-depth} makes
+the tail at most \(\|f\|_\infty|c_\infty|\operatorname{vol}(K')/2\).
+Since \(|f(x)|>\|f\|_\infty/2\), the stabilizer term exceeds the
+tail in modulus and the period is nonzero.
 
 For an arbitrary nonzero \(w\) in the smooth row tensor, the
 period against \(P_x\) defines a continuous functional on the
@@ -6274,10 +6179,11 @@ See Banaszczyk~\cite[Theorem~(2.2)]{depth-banaszczyk}.
 \releasecite{Development/AbelianVarietyTheory/Proofs/FlagMeasures/CoveringRadiusHomSubquotientSublattice.lean}{46}{Application to the induced quotient norms}.
 
 \paragraph{The short isotropic step.}
-Suppose \(\ell<1/2\). The Arakelov Harder--Narasimhan
-filtration of \(L\) has saturated steps and strictly
-increasing successive sizes. The normalized degree
-divided by rank equals \(-\log\operatorname{sz}\).
+Suppose \(\ell<1/2\). The Harder--Narasimhan polygon of the
+Hermitian \(\mathcal O_E\)-lattice \(L\) gives saturated steps and
+decreasing slopes on the successive quotients. Here the
+normalized slope is \(-\log\operatorname{sz}\), so their sizes
+increase strictly.\cite[\S1.2, pp.~438--439]{lt4bostchen}
 At a step \(R_i\) the largest quotient size is its last
 successive size, and the least size of \(L/R_i\) is the
 next successive size. These assertions follow by comparing
@@ -6291,7 +6197,8 @@ isotropic space for the original Hermitian form. Indeed this
 form induces an integral map \(R_i\to\overline{R_i}^{\,*}\)
 of operator norm at most \(1\) at each real place, since
 \(J_v\) is isometric. The integral metric dual has least
-size \(1/h(R_i)\) by degree additivity and duality. If the
+size \(1/h(R_i)\), since duality negates and reverses the
+slopes.\cite[\S1.3, (2), p.~439]{lt4bostchen} If the
 map were nonzero, its determinant on the quotient by its
 kernel would give a geometric mean singular value at least
 \(1/h(R_i)^2>1\). This contradicts the operator norm bound.
@@ -6577,19 +6484,11 @@ half integral, as required on the equal-parity determinant covers.
 \releasecite{Development/AbelianVarietyTheory/Proofs/TwistedOperators/CoreChainRealParametersCorrespond.lean}{76}{The actual centered signed parameters}
 \releasecite{Development/AbelianVarietyTheory/Proofs/TwistedOperators/TestGridCommonDataPropertiesHold.lean}{33}{Splitting centers and parity}.
 
-The displayed upward pair is the one in the real theta correspondence \cite[Theorem~2.7(b)]{p2paul-real-theta}. To check
-first occurrence in its tower use the real first-occurrence criterion \cite[Theorem~6.1]{p2ichino-real-theta}. The centered half-integral smaller parameter has
-no central string, so in that notation \(k_\pi=0\) and
-\((r_\pi,s_\pi)=(|A|+|D|,|B|+|C|)\). The tested signatures on
-that tower are \((r_\pi+h+l,s_\pi+l)\). At \(l=0\)
-the condition on \(C^\pm_\pi(h/2)\) is satisfied since these sets
-contain only entries in absolute value less than \(h/2\).
-The condition for \(t=h/2>0\) excludes \(l<0\).
-The reverse direction uses the complementary removal criterion \cite[Proposition~3.4(ii)]{p2paul-real-theta}.
-The inserted string in the larger parameter is maximal, since
-the neighboring half-integral entries of the string are absent.
-Deleting it gives the smaller signature and the prescribed
-parameter at first occurrence. A global smaller member in either
+Apply the \hyperlink{proof.weighted-real-string-occurrence}{inserted-string
+criterion} with \(e=h\), \(r_0=|A|+|D|\) and \(s_0=|B|+|C|\).
+The centered entries have magnitude at least \((h+3)/2\), so the
+displayed upward pair and its reverse are both at first occurrence.
+A global smaller member in either
 direction has a smaller real member at each real place. The local
 vanishing there followed by the constant-term formula for theta
 lifts gives cuspidality of the two first-occurrence lifts. This
@@ -7992,7 +7891,9 @@ is a polynomial Fock vector at infinity, let \(\Phi_s\) be the
 standard Siegel section with value
 \(\Phi_{s_0}(g)=(\omega^\square(g)\Phi)(0)\) at \(s_0=(M-n)/2\),
 in the normalized induction by \(\chi\circ\det\,|\det|^s\).
-If \(M-q>n\), Yamana's convergent Siegel--Weil formula gives
+If \(M-q>n\), Yamana's convergent Siegel--Weil formula applies to
+these polynomial Fock sections
+\cite[Theorem~2, p.~237]{tr3yamana} and gives
 \[
  E_{\rm Sieg}(g,s_0;\Phi_{s_0})
  = I(g,\Phi),\qquad
@@ -8000,9 +7901,9 @@ If \(M-q>n\), Yamana's convergent Siegel--Weil formula gives
 \]
 Here \(dh_1\) gives the quotient volume one. The theta integral
 converges absolutely and the Eisenstein series is holomorphic at
-\(s_0\). For \(M>2n\) the defining Eisenstein series itself converges
-absolutely there.
-\cite[Theorem~2 and the convergence statements preceding it]{tr3yamana}
+\(s_0\). For \(M>2n\), the defining Eisenstein series itself converges
+absolutely there in the same volume-one convention
+\cite[Theorem~2.1(1), p.~859]{tr3liu}.
 The column tower has definite targets. For the upward adjoints
 of the row maps, the rank increase is \(t\), which exceeds the
 negative index at each real place of the target and hence its
@@ -8015,11 +7916,14 @@ conventions is \(\tau(U(B))/[E:F]=1\) times \(I(g,\Phi)\).
 Let \(f_1,f_2\) be cusp forms on \(U(A)(\mathbb A_F)\).
 In the bilinear convention the lift with test \(\varphi_i\) is
 \(\theta_i(h)=\int_{[U(A)]}\theta(g,h;\varphi_i)f_i(g)\,dg\).
-The doubling seesaw uses the doubled test
+The doubling seesaw uses the diagonal and anti-diagonal polarization
+change of Gan--Qiu--Takeda
+\cite[\S11.3, p.~52 in arXiv v3]{gqt}. Use the doubled test
 \(\Phi=\delta(\varphi_1\otimes\overline{\varphi_2})\),
 where \(\delta\) intertwines the doubled Weil representation on the
 two copies of \(U(A)\) with the tensor product of the original
-representation and its dual twisted by \(\chi\circ\det\), and
+representation and its dual twisted by \(\chi\circ\det\).
+With pairing linear in the second entry,
 \(\delta(\varphi_1\otimes\overline{\varphi_2})(0)
 =\langle\varphi_2,\varphi_1\rangle\).
 In Tamagawa measures, in the convergent range where the lifts have
@@ -8048,11 +7952,22 @@ volume is the actual quotient volume. The pairing uses \(L^2\)
 bounds on both theta kernels and rapid decay of the source cusp forms.
 \releasecite{Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/GlobalFormFrameLattice.lean}{109}{square-integrable kernels and Fubini for the norm}
 
-Initially for \(\operatorname{Re}s\) sufficiently large,
-cuspidality removes the lower rational orbits. Unfolding the open
-orbit gives the integral of \(\Phi_s(g,1)\) times the full Petersson
-matrix coefficient over \(U(A)(\mathbb A_F)\). The same unfolding
-is absolute at \(s_0\) in the branch \(M>2n\).
+Liu gives the cuspidal unfolding in the quasi-split source model
+\cite[(2-2)--(2-3), pp.~861--862]{tr3liu}. In the present model,
+a maximal isotropic \(L\subset A\oplus(-A)\) meets the two summands
+in isotropic spaces \(X\) and \(X'\). The image of its first projection
+lies in \(X^\perp\) and has dimension \(n-\dim X'\). The reverse
+projection gives the opposite inequality, so \(\dim X=\dim X'\).
+If this dimension is positive, the unipotent radical of the
+stabilizer of \(X\) acts trivially on \(X^\perp/X\). It preserves
+the graph in that quotient and acts with determinant one on \(L\),
+so the corresponding integral contains a zero cuspidal constant term.
+For zero intersection the subspace is the graph of a unitary map.
+In the region of absolute convergence the open orbit therefore
+unfolds to the integral of \(\Phi_s(g,1)\) times the full
+Petersson matrix coefficient over \(U(A)(\mathbb A_F)\).
+The unfolding is absolute
+at \(s_0\) in the branch \(M>2n\).
 For factorizable vectors in one irreducible cuspidal representation
 \(\pi\), with factorizable pairings and measures, the integral gives
 \[

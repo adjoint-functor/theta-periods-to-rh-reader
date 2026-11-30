@@ -1688,10 +1688,10 @@ range is \(H_{\rm row}=s(VE_{\rm row})\).
 \paragraph{Squarefree Green types and their unipotent invariants.}
 \leavevmode\teamanchor{proof.green-unipotent-criterion}%
 For a monic squarefree label \(P=\prod_hP_h\) over \(\mathbf F_g\)
-with \(P(0)\ne0\),
-with distinct irreducible factors of degrees \(a_h\), Green
-gives one irreducible \(\tau_P\) in the label. It is the
-parabolic induction of the distinct cuspidal factors, and
+with \(P(0)\ne0\) and distinct irreducible factors of degrees \(a_h\),
+Green's construction \cite[Lemma~7.7 and Theorems~12--14]{tr3green} gives the
+irreducible parabolic induction \(\tau_P\) of the corresponding distinct
+cuspidal factors. Its degree is
 \begin{equation}
  \label{eq:squarefree-green-degree}
  \dim\tau_P=\frac{\prod_{j=1}^r(g^j-1)}{\prod_h(g^{a_h}-1)} .
@@ -1711,7 +1711,6 @@ coming from this splitting, so the summand has zero invariants.
 Thus any contributing coset places every cuspidal block wholly
 on one side, forcing the stated degree sum. The same vanishing
 holds for the dual type by finite averaging.
-\cite[Introduction, \S7 Theorem~12 and \S8 Theorems~13--14]{tr3green}
 
 \paragraph{The local test for a constant term.}
 \leavevmode\teamanchor{proof.finite-type-constant-term}%
@@ -1719,12 +1718,16 @@ Let \(P=M_PU_P\) be a rational parabolic and take a smooth
 automorphic form \(f\) in a principal-level finite type at a
 split place \(z\). Suppose the type has zero invariants under
 \(U_P(F_z)\cap K_z\), where \(K_z\) is the full compact
-stabilizer. For \(p_z\in P(F_z)\), evaluation of the constant
-term \(f_P\) at \(z\)-coordinate \(p_z\), with the other
-coordinates fixed, is unchanged by right translating \(f\) by
-\(U_P(F_z)\cap K_z\). Conjugating the translation by \(p_z\)
-puts it in \(U_P(F_z)\), under which the constant term is left
-invariant. The average over the compact radical on this finite
+stabilizer. Intersecting the parabolic flag with the lattice
+gives saturated direct summands over the local integer ring.
+In an adapted lattice basis the compact radical reduces onto
+the corresponding finite radical.
+For \(g\) with \(z\)-coordinate \(p_z\in P(F_z)\) and
+\(k\in U_P(F_z)\cap K_z\), the constant-term integrand is
+\(f(ngk)=f(n(gkg^{-1})g)\). The integration variable on
+\(U_P(F)\backslash U_P(\mathbb A_F)\) is multiplied on the right
+by \(gkg^{-1}\), which preserves the quotient Haar.
+The average over the compact radical on this finite
 type is zero, so the evaluation vanishes. Apply this also to
 each \(K_z\)-translate, which stays in the same type, and use
 Iwasawa \(G(F_z)=P(F_z)K_z\) to obtain \(f_P=0\) everywhere.
@@ -1733,9 +1736,8 @@ Now take a proper rational parabolic with first block size
 \(0<a<r\) on the window row group. For each good tuple, some
 split place \(z\mid g_0\) has a label for which no subset of
 the irreducible factor degrees sums to \(a\). For \(a>r/2\)
-use the complement \(r-a\). A basis of the local lattice
-adapted to the parabolic flag identifies the radical at
-\(z\), up to compact conjugacy, with a radical containing
+use the complement \(r-a\). In the adapted lattice basis
+the finite radical at \(z\) contains
 that of the two-block parabolic. The Green criterion gives
 the required vanishing of invariants. The real vectors of
 the cut are smooth, since they are evaluations of bounded

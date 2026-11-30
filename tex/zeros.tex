@@ -1478,68 +1478,78 @@ at every eligible scale of each full window.}
 arithmetic maximizer \(x_I\) in each chosen window. The integral
 identity propagates the bound throughout that window.}
 
-\subsection{The centered zeta transform}
+\subsection{Mellin transforms of the centered character sums}
 
 \teamanchor{proof.centered-mellin-residues}%
-Use \eqref{eq:common-ramp-mellin} with \(b(n)=\Lambda(n)\) and \(a=1\).
-By \eqref{eq:common-character-series} at modulus one,
-\(D_b(s)=-\zeta'(s)/\zeta(s)\). The Laurent expansion
-\(\zeta(s)=(s-1)^{-1}+\gamma+O(s-1)\) gives
-\(D_b(s)=(s-1)^{-1}-\gamma+O(s-1)\), so \(c=C_b(1)=-1-\gamma\).
+For a primitive character \(\chi\), use the
+\hyperlink{proof.character-ramp-residue}{centered character transform}
+with \(b_\chi(n)=\Lambda(n)\chi(n)\) and \(a=\delta_\chi\). By
+\eqref{eq:common-character-series},
+\[
+ C_b(s)=C_\chi(s):=-\frac{\widetilde L_\chi'(s)}{\widetilde L_\chi(s)}
+                   -\delta_\chi .
+\]
+The \hyperlink{proof.dirichlet-zero-free-line}{boundary calculation}
+gives holomorphy of \(C_\chi\) on \(\Re s\ge1\).
+The center \(c_\chi=C_\chi(1)\) is \(-L'(1,\chi)/L(1,\chi)\) for
+\(\chi\ne1\). For \(\chi=1\), the Laurent expansion
+\(\zeta(s)=(s-1)^{-1}+\gamma+O(s-1)\) gives \(c_1=-1-\gamma\).
 \cite[(25.2.4)--(25.2.5)]{dlmf}
-Thus \(y\mathcal R_b(y)=G_1(y)\) with the centering in
-\eqref{eq:principal-ramp}, and
+Thus \(x\mathcal R_b(x)=G_\chi(x)\) by \eqref{eq:centred-prime-sums}
+and \eqref{eq:principal-ramp}. The
+\hyperlink{proof.mellin-ramp-kernel}{common Mellin formula}
+\eqref{eq:common-ramp-mellin} gives
 \[
- \Phi_1(s)=\int_1^\infty G_1(x)x^{-s-1}\,dx
-   =\frac{-\zeta'(s)/\zeta(s)}{s(s-1)}
-                  -\frac{1}{(s-1)^2}+\frac{1+\gamma}{s-1}.
+ \Phi_\chi(s)=\int_1^\infty G_\chi(x)x^{-s-1}\,dx
+   =\frac{C_\chi(s)/s-c_\chi}{s-1}\qquad(\Re s>1).
 \]
-The shared calculation makes the singularity at \(1\) removable.
-The \hyperlink{proof.dirichlet-zero-free-line}{modulus-one boundary
-calculation} excludes other poles for \(\Re s\ge1\).
-On the real segment \(0<\sigma<1\), pairing consecutive terms
-in the alternating zeta series gives
-\[
- (1-2^{1-\sigma})\zeta(\sigma)
- =\sum_{j\ge1}\bigl((2j-1)^{-\sigma}-(2j)^{-\sigma}\bigr)>0.
-\]
-The prefactor is negative, so \(\zeta(\sigma)<0\).
-\cite[(25.2.3)]{dlmf}
-
-It follows that \(\Phi_1\) is meromorphic on \(\Re s>0\) with
-one simple pole at each zero \(\rho\) in the open strip and with
-residue
+The continuation and residue are those of
+\eqref{eq:character-ramp-residue}, where \(m_\chi(\rho)\) is also the
+order of \(L(s,\chi)\) in the open strip. In particular,
 \begin{equation}
 \label{eq:zeta-window-residue}
  \operatorname{Res}_{s=\rho}\Phi_1(s)
-   =-\frac{m_\rho}{\rho(\rho-1)}
-   =\frac{m_\rho}{\rho(1-\rho)} .
+   =\frac{m_1(\rho)}{\rho(1-\rho)} .
 \end{equation}
-The factor \((s-\rho)^{m_\rho}\) in \(\zeta(s)\) gives
-residue \(-m_\rho\) in \(D_b\), and \eqref{eq:common-ramp-mellin}
-gives the displayed residue. The poles are nonreal, come in conjugate
-pairs and are locally finite in \(\Re s>0\).
+
+For a finite set \(\mathcal F\) of primitive characters and positive
+weights \(a_\chi\), let \(G_{\mathcal F}(x)=\sum_{\chi\in\mathcal F}
+a_\chi\Re G_\chi(x)\). Conjugating the Dirichlet series and
+continuing gives \(L(s,\bar\chi)=\overline{L(\bar s,\chi)}\), hence
+\(G_{\bar\chi}(x)=\overline{G_\chi(x)}\). The transform of
+\(G_{\mathcal F}\) is \(\Phi_{\mathcal F}=\frac12\sum_{\chi\in\mathcal F}
+a_\chi(\Phi_\chi+\Phi_{\bar\chi})\). In the open strip it has residue
+\[
+ \operatorname{Res}_{s=\rho}\Phi_{\mathcal F}(s)
+   =\frac{\sum_{\chi\in\mathcal F}
+            a_\chi\bigl(m_\chi(\rho)+m_{\bar\chi}(\rho)\bigr)}
+           {2\rho(1-\rho)}.
+\]
+A zero of a retained character or its conjugate gives a simple pole,
+since the numerator is positive there. At a real pole, \(0<\rho<1\) makes the
+residue positive. The continuity and growth
+\(G_{\mathcal F}(x)=O(x(1+\log^2 x))\) for \(x\ge1\) follow from
+the common ramp calculation, with the finite set and weights fixed.
 
 \subsection{One-sided windows and the critical line}
 
 \teamanchor{proof.one-sided-window-criterion}%
-Use the following case of Kaczorowski and Pintz, Part~I, Theorem~1.
+Use the meromorphic case of Kaczorowski and Pintz, Part~I, Corollary~1.
 Let \(h\) be real and locally integrable on \((0,\infty)\), with Mellin integral
 \(\int_0^\infty h(x)x^{-s-1}\,dx\) absolutely convergent on some closed
 right half-plane. Suppose this transform has a meromorphic continuation
 to a neighborhood of \(\Re s\ge\Theta-c_0\), for \(\Theta>0,\ c_0>0\),
 holomorphic on \(\Re s>\Theta\). Suppose its poles in the closed
 half-plane are simple, nonreal, locally finite and paired by conjugation,
-with supremum of real parts \(\Theta\).
-Every half-plane \(\Re s>\Theta-\eta\) with \(\eta>0\) contains
-a pole by the supremum property, which gives condition~(1) even
-if no pole occurs on the boundary line. Cut \(\Re s>\Theta-c_0\)
-leftward from the poles in this strip, and take the polynomials of
-condition~(3) to be zero. This gives the continuation required in
-conditions~(2) and (3). Conclusion~(2.2) gives, for each
+with supremum of real parts \(\Theta\). The supremum gives poles in
+every \(\Re s>\Theta-\eta\) with \(\eta>0\). The parameter \(\gamma\) in
+the theorem is the least positive ordinate of a pole on \(\Re s=\Theta\),
+or \(+\infty\) if the supremum is unattained. Local finiteness and the
+absence of real poles put this in the \(\gamma>0\) case of the proof.
+Conclusion~(2.2) gives, for each
 \(0<\delta<1\), both a strictly positive and a strictly negative value
 of \(h\) in every \([X^{1-\delta},X]\) with \(X>X_0(h,\delta)\).
-\cite[Thm.~1 and (2.2)]{z6kaczorowski-pintz}
+\cite[Cor.~1, (2.2), and the meromorphic case on pp.~178--179]{z6kaczorowski-pintz}
 
 \paragraph{A bound on power windows.}
 \teamanchor{proof.one-sided-power-window-bound}%
@@ -1586,6 +1596,14 @@ Since the correction terms are nonnegative before subtraction,
 the supplied bounds instead give \(h\le0\) on arbitrarily distant
 intervals of this form, a contradiction.
 
+\teamanchor{proof.character-power-window}%
+If \(G_{\mathcal F}(x)\le x^\theta\) throughout arbitrarily distant
+\([Y,Y^\lambda]\) at fixed \(0<\theta<1\) and \(\lambda>1\), the
+power-window bound applies with \(H=G_{\mathcal F}\).
+The growth and real residue signs of the character sum give its
+hypotheses. Thus \(\Phi_{\mathcal F}\) is holomorphic on \(\Re s>\theta\),
+excluding zeros there of every \(L(s,\chi)\) with \(\chi\in\mathcal F\).
+
 \paragraph{The bound for the ordinary zeta sum.}
 \teamanchor{proof.zero-precision}%
 Suppose \(\zeta(\rho)=0\) with \(1/2<\beta=\Re\rho<1\).
@@ -1595,14 +1613,10 @@ with \(9\varepsilon\le\theta-1/2\). Use the
 \eqref{eq:prime-window}, obtained from the selected runs and donor
 under the stated lattice and Fourier hypotheses. At this precision
 it gives arbitrarily distant \([Y,Y^{3/2}]\) on which \(G_1(x)\le x^\theta\)
-at every real point.
-
-The finite ramp and its centering make \(G_1\) continuous, of growth
-\(O(x(1+\log^2x))\) by \(\Lambda(n)\le\log n\).
-The transform \(\Phi_1\) has no real poles on \(\Re s>0\).
-The \hyperlink{proof.one-sided-power-window-bound}{power-window bound}
-with \(H=G_1\) and \(\lambda=3/2\) makes \(\Phi_1\) holomorphic on
-\(\Re s>\theta\), contradicting \eqref{eq:zeta-window-residue} at \(\rho\).
+at every real point. Apply the
+\hyperlink{proof.character-power-window}{character window criterion}
+with \(\mathcal F=\{1\}\), \(a_1=1\), and \(\lambda=3/2\).
+This contradicts the pole at \(\rho\) in \eqref{eq:zeta-window-residue}.
 
 We have thus obtained \(\zeta(s)\ne0\) throughout \(1/2<\Re s<1\)
 from the ordinary prime-sum estimate \eqref{eq:prime-window} on the
@@ -1646,51 +1660,54 @@ characters, including \(\psi\) when \(\psi\ne1\).
 is applied to the primitive character class in the
 \releasecite{Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean}{26}{Dirichlet construction}.
 
-\paragraph{The Mellin poles.}
-For any finite set \(\mathcal F\) of primitive Dirichlet characters
-with weights \(a_\chi>0\), put
-\[
- G_{\mathcal F}(x)=\sum_{\chi\in\mathcal F}a_\chi\Re G_\chi(x),
- \qquad
- \Phi(s)=\int_1^\infty G_{\mathcal F}(x)x^{-s-1}\,dx .
-\]
-For primitive \(\chi\ne1\), apply \eqref{eq:common-ramp-mellin} with
-\(b(n)=\Lambda(n)\chi(n)\), \(a=0\) and
-\(C_b(s)=D_b(s)=-L'(s,\chi)/L(s,\chi)\) by
-\eqref{eq:common-character-series}. The function \(D_b\) is holomorphic
-at \(1\) by the \hyperlink{proof.dirichlet-zero-free-line}{boundary
-calculation}. Then \(c=-L'(1,\chi)/L(1,\chi)\) and
-\(y\mathcal R_b(y)=G_\chi(y)\) by \eqref{eq:centred-prime-sums}.
-Its transform is
-\[
- \Phi_\chi(s)=\frac{-L'(s,\chi)/L(s,\chi)}{s(s-1)}
-                 +\frac{L'(1,\chi)/L(1,\chi)}{s-1}.
-\]
-The boundary calculation and removal of the pole at \(1\)
-put all poles of \(\Phi_\chi\) in \(\Re s>0\) in the open strip.
+\paragraph{Primitive and imprimitive targets.}
+\leavevmode\teamanchor{proof.dirichlet-single-window-exclusion}%
+For any \(1/2<\theta<1\), fix a sufficiently small \(\varepsilon>0\)
+with \(1/2+9\varepsilon\le\theta\). Equation~\eqref{eq:primitive-target-window}
+gives \(G_{\mathcal K}(x)\le x^\theta\) throughout arbitrarily distant
+power windows at this precision. Use the
+\hyperlink{proof.character-power-window}{character window criterion}
+with \(\mathcal F=\mathcal K\), its positive weights, and \(\lambda=3/2\).
+It excludes zeros on \(\Re s>\theta\) for the retained characters.
+As \(\theta\) approaches \(1/2\), the window premise for \(\psi\)
+gives the right-half exclusion for both \(\psi\) and \(\bar\psi\),
+which belong to \(\mathcal K\).
 
-Conjugating the Dirichlet series and continuing gives
-\(L(s,\bar\chi)=\overline{L(\bar s,\chi)}\), so
-\(G_{\bar\chi}(x)=\overline{G_\chi(x)}\). The transform of
-\(\Re G_\chi\) is \((\Phi_\chi+\Phi_{\bar\chi})/2\).
-Write \(m_\chi(\rho)\) for the zero multiplicity at \(\rho\),
-with value zero at nonzeros. The calculation of
-\eqref{eq:zeta-window-residue} gives
-\[
- \operatorname{Res}_{s=\rho}\Phi(s)
- =\frac{\sum_{\chi\in\mathcal F}
-        a_\chi\bigl(m_\chi(\rho)+m_{\bar\chi}(\rho)\bigr)}
-        {2\rho(1-\rho)}
- \qquad(0<\Re\rho<1).
-\]
-For \(\mathcal F=\mathcal K\), the term indexed by \(\psi\) contributes
-\(a_\psi(m_\psi(\rho)+m_{\bar\psi}(\rho))\) to the numerator.
-A zero of either character makes this term positive, and all other
-terms are nonnegative. This also covers real characters, for which
-the two multiplicities agree. At a real pole the residue is positive
-since \(0<\rho<1\).
+The trivial target was treated above. For a primitive nonprincipal
+\(\psi\) of conductor \(d\) and parity \(a\in\{0,1\}\), defined by
+\(\psi(-1)=(-1)^a\), the completed function is entire and satisfies
+\begin{equation}
+\label{eq:primitive-functional-equation}
+ \begin{aligned}
+ \Lambda_\psi(s)&=(d/\pi)^{(s+a)/2}\Gamma\bigl((s+a)/2\bigr)L(s,\psi),\\
+ \Lambda_\psi(s)&=\epsilon_\psi\Lambda_{\bar\psi}(1-s)
+       \qquad(s\in\mathbf C),
+ \end{aligned}
+\end{equation}
+where \(\epsilon_\psi=i^{-a}d^{-1/2}\sum_{r\bmod d}\psi(r)e^{2\pi i r/d}\)
+has modulus \(1\).
+\cite[(10.17) and Cor.~10.8]{z6montgomery-vaughan}
+The gamma and conductor factors are finite and nonzero in the open
+strip. A zero there with \(\Re s<1/2\) would give one at \(1-s\) for
+\(\bar\psi\), which the same window premise excludes.
 
-\paragraph{Positive majorants and real poles.}
+For any Dirichlet character \(\chi\) modulo \(N\ge1\), use
+\eqref{eq:common-character-conductor} with its inducing primitive
+character \(\chi^*\) of conductor \(d\mid N\).
+The omitted Euler factors preserve the zero orders in \(\Re s>0\).
+For a principal character \(\chi^*=1\), so \(L(s,\chi)\) has a simple
+pole at \(s=1\) of residue \(\prod_{p\mid N}(1-p^{-1})=\varphi(N)/N\).
+Thus \eqref{eq:primitive-target-window} for \(\psi=\chi^*\),
+together with \hyperlink{proof.dirichlet-zero-free-line}{boundary
+nonvanishing}, gives nonvanishing of \(L(s,\chi)\) in \(\Re s>1/2\)
+away from the principal pole. Every zero in \(0<\Re s<1\) then
+has real part \(1/2\).
+Alp\"oge uses
+\releasecite{Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean}{5}{the same change of conductor}
+for the right-hand nonvanishing in the
+\releasecite{Main.lean}{8}{formal Dirichlet theorem}.
+
+\paragraph{An integrated window criterion.}
 \teamanchor{proof.one-sided-positive-majorant}%
 An integrated window bound also suffices. Let \(g\) be real and
 measurable on \([0,\infty)\) with \(|g(u)|\ll e^{2u}\), and assume its
@@ -1734,56 +1751,4 @@ The real function \(H(x)=\widetilde g(\log x)\) is continuous, is
 residue because \(\alpha>\theta\). The
 \hyperlink{proof.one-sided-power-window-bound}{power-window bound}
 therefore excludes its pole at \(\rho\), a contradiction.
-
-\paragraph{Primitive and imprimitive targets.}
-\leavevmode\teamanchor{proof.dirichlet-single-window-exclusion}%
-For a hypothetical zero \(\rho\) of \(L(s,\psi)\) or \(L(s,\bar\psi)\) with
-\(1/2<\Re\rho<1\), choose \(1/2<\theta<\Re\rho\) and a fixed
-sufficiently small \(\varepsilon>0\) with \(9\varepsilon\le\theta-1/2\).
-Apply the \hyperlink{proof.one-sided-power-window-bound}{pointwise
-power-window criterion} to \(H=G_{\mathcal K}\) for this \(\psi\).
-The finite real sum is continuous and \(O_\psi(x(1+\log^2 x))\)
-by its ramp formula. Its centered Mellin transform has at most
-simple poles in \(\Re s>0\), with positive residues at real poles.
-Equation~\eqref{eq:primitive-target-window} bounds this same \(H(x)\)
-by \(x^\theta\) throughout arbitrarily distant \([Y,Y^{3/2}]\).
-The criterion gives holomorphy on \(\Re s>\theta\), contradicting
-the nonzero residue at \(\rho\).
-
-For the conductor-one target, \(\mathcal K=\{1\}\) and the
-\hyperlink{proof.zeta-reflection}{zeta functional equation} completes
-the argument. Otherwise take \(\chi=\psi\), of conductor \(d\)
-and parity \(a\in\{0,1\}\), defined by \(\chi(-1)=(-1)^a\). Its
-completed function is entire and satisfies
-\begin{equation}
-\label{eq:primitive-functional-equation}
- \begin{aligned}
- \Lambda_\chi(s)&=(d/\pi)^{(s+a)/2}\Gamma\bigl((s+a)/2\bigr)L(s,\chi),\\
- \Lambda_\chi(s)&=\epsilon_\chi\Lambda_{\bar\chi}(1-s)
-       \qquad(s\in\mathbf C),
- \end{aligned}
-\end{equation}
-where \(\epsilon_\chi=i^{-a}d^{-1/2}\sum_{r\bmod d}\chi(r)e^{2\pi i r/d}\)
-has modulus \(1\).
-\cite[(10.17) and Cor.~10.8]{z6montgomery-vaughan}
-The gamma and conductor factors are finite and nonzero in the open
-strip, so a zero there at \(s\) gives one at \(1-s\) for \(\bar\chi\).
-The right-strip exclusion just proved for \(\bar\psi\) therefore
-excludes left-strip zeros of \(\psi\) using the same target window.
-
-For any Dirichlet character \(\chi\) modulo \(N\ge1\), use
-\eqref{eq:common-character-conductor} with its inducing primitive
-character \(\chi^*\) of conductor \(d\mid N\).
-The omitted Euler factors preserve the zero orders in \(\Re s>0\).
-For a principal character \(\chi^*=1\), so \(L(s,\chi)\) has a simple
-pole at \(s=1\) of residue \(\prod_{p\mid N}(1-p^{-1})=\varphi(N)/N\).
-Thus \eqref{eq:primitive-target-window} for \(\psi=\chi^*\),
-together with \hyperlink{proof.dirichlet-zero-free-line}{boundary
-nonvanishing}, gives nonvanishing of \(L(s,\chi)\) in \(\Re s>1/2\)
-away from the principal pole. Every zero in \(0<\Re s<1\) then
-has real part \(1/2\).
-Alp\"oge uses
-\releasecite{Development/AutomorphicArithmetic/CharacterBoxes/Imprimitive.lean}{5}{the same change of conductor}
-for the right-hand nonvanishing in the
-\releasecite{Main.lean}{8}{formal Dirichlet theorem}.
 \par

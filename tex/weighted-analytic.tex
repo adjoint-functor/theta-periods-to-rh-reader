@@ -15,63 +15,152 @@ Integrating the step function \(A_b\) gives
  \int_1^\infty H_b(t)t^{-s-1}\,dt
    =\frac{D_b(s)}s-\frac{a}{s-1}\quad(\Re s>1).
 \end{equation}
-Indeed, a term at \(n\) contributes the integral over \(t\ge n\).
-For the infinite integral, the absolute sum of those integrals at
-\(\sigma=\Re s>1\) is \(\sigma^{-1}\sum_n |b(n)|n^{-\sigma}<\infty\).
+In the integral up to \(y\), each term \(b(n)\) with \(n\le y\)
+is integrated over \([n,y]\). In the infinite integral, each term
+is integrated over \([n,\infty)\). The bound
+\(\sigma^{-1}\sum_n |b(n)|n^{-\sigma}<\infty\) for \(\sigma=\Re s>1\)
+justifies exchanging the sum and integral. The integral up to \(y\)
+gives continuity on \([1,\infty)\) and \(\mathcal R_b(1)=-c\).
 
 \teamanchor{proof.mellin-ramp-kernel}%
-Suppose \(D_b\) continues meromorphically to \(\Re s>0\) and
-\(C_b(s)=D_b(s)-as/(s-1)\) is holomorphic at \(1\).
-Choose \(c=C_b(1)\). For \(\Re s>1\), the Mellin integral of
-\(y\mathcal R_b(y)\) converges absolutely and satisfies
+Put \(C_b(s)=D_b(s)-as/(s-1)\) and \(\sigma=\Re s>1\).
+The bound \(H_b(t)=O(t\log(2t))\) gives
+\(\mathcal R_b(y)=O(1+\log^2 y)\) by \eqref{eq:common-ramp-count}.
+In the Mellin integral of that identity the absolute triangular
+integral is finite, since
+\[
+ \int_1^\infty\int_t^\infty |H_b(t)|t^{-2}y^{-\sigma}\,dy\,dt
+ =\frac1{\sigma-1}\int_1^\infty |H_b(t)|t^{-\sigma-1}\,dt<\infty .
+\]
+Integrate first over \(y\ge t\) and use the second identity of
+\eqref{eq:common-ramp-count} to obtain
 \begin{equation}\label{eq:common-ramp-mellin}
  \Phi_b(s)=\int_1^\infty y\mathcal R_b(y)y^{-s-1}\,dy
- =\frac{D_b(s)}{s(s-1)}-\frac{a}{(s-1)^2}-\frac{c}{s-1}
+ =\frac{-c+\int_1^\infty H_b(t)t^{-s-1}\,dt}{s-1}
  =\frac{C_b(s)/s-c}{s-1}.
 \end{equation}
-The integral of one ramp is
-\(\int_n^\infty (y/n-1)y^{-s-1}\,dy=n^{-s}/[s(s-1)]\).
-At \(\sigma=\Re s>1\) the sum of the absolute integrals is
-\(\sum_n |b(n)|n^{-\sigma}/[\sigma(\sigma-1)]<\infty\).
-Integration of \(y\log y\) and \(y\) gives the remaining two terms.
-The last expression makes \(1\) removable. At a simple pole
-\(\rho\ne1\) of \(D_b\) in \(\Re s>0\), the residue of \(\Phi_b\) is
+If \(D_b\) continues meromorphically to \(\Re s>0\), the last expression
+continues \(\Phi_b\) there. It is holomorphic at \(1\) when \(C_b\) is
+holomorphic there and \(c=C_b(1)\). At a simple pole \(\rho\ne1\) of
+\(D_b\) in \(\Re s>0\), the residue of \(\Phi_b\) is
 \(\operatorname{Res}_{s=\rho}D_b(s)/[\rho(\rho-1)]\).
 
-If \(\int_1^\infty |H_b(t)|t^{-2}\,dt<\infty\), take the limit
-along real \(s\downarrow1\) in \eqref{eq:common-ramp-count}.
-By dominated convergence its value is \(C_b(1)=c\). Consequently
+\teamanchor{proof.centered-ramp-tail}%
+Suppose \(\int_1^\infty |H_b(t)|t^{-2}\,dt<\infty\). The identity
+\[
+ C_b(s)=s\int_1^\infty H_b(t)t^{-s-1}\,dt \qquad(\Re s>1)
+\]
+extends \(C_b\) continuously to \(\Re s\ge1\) by dominated convergence,
+locally in \(s\). Its value at \(1\) is the full integral of
+\(H_b(t)t^{-2}\). With \(c=C_b(1)\), \eqref{eq:common-ramp-count} gives
 \begin{equation}\label{eq:common-ramp-tail}
  \mathcal R_b(y)=-\int_y^\infty H_b(t)t^{-2}\,dt .
 \end{equation}
 
-\teamanchor{proof.centered-ramp-maximum}%
-For real \(b(n),a,c\), fix \(0<\alpha<1\) and \(\kappa>0\).
-The continuous function \(D(y)=\mathcal R_b(y)-\kappa y^{\alpha-1}\)
-attains a maximum on every nonempty compact set of scales in \([1,\infty)\).
-The maximizers form a compact set, so there is a least one \(y_*\).
-If \(\mathcal R_b(y_*)\le \kappa y_*^{\alpha-1}\), then
-\(\mathcal R_b(y)\le \kappa y^{\alpha-1}\) at every scale in the set.
-The constant \(c\) does not affect the choice.
+\subsection*{Fixed moduli and the boundary of the strip}
 
-On a real interval \([Y,Z]\), \eqref{eq:common-ramp-count} gives
-\begin{equation}\label{eq:common-ramp-maximum}
- D(y)-D(Y)=\int_Y^y
-      \frac{A_b(t)-at+(1-\alpha)\kappa t^\alpha}{t^2}\,dt
-       \qquad (Y\le y\le Z).
+\teamanchor{proof.fixed-modulus-pnt}%
+For \(2\le u\le\log t\), use the logarithmic range exponent one in
+Siegel--Walfisz \cite[Corollary~11.19, p.~381]{z6montgomery-vaughan}.
+For \(u=1\), use the ordinary prime number theorem
+\cite[Theorem~6.9, (6.12), p.~179]{z6montgomery-vaughan}.
+Both estimates give the main term \(t/\varphi(u)\) and error
+\(O(t e^{-c\sqrt{\log t}})\) for some \(c>0\).
+Every fixed \(u\) eventually lies in the stated range. For every
+\(B>0\), \(e^{-c\sqrt{\log t}}=O_B((\log t)^{-B-1})\).
+Thus for every fixed \(u\ge1\) and reduced class \(r\bmod u\), as real
+\(t\to\infty\),
+\begin{equation}\label{eq:weighted-fixed-pnt}
+ \sum_{n\le t,\ n\equiv r\bmod u}\Lambda(n)
+ =\frac{t}{\varphi(u)}+O_{u,B}\!\left(\frac{t}{(\log t)^{B+1}}\right).
 \end{equation}
-If \(a>\alpha(1-\alpha)\kappa Y^{\alpha-1}\), the function
-\(at-(1-\alpha)\kappa t^\alpha\) is strictly increasing on this interval.
-Between consecutive changes of \(A_b\) it follows from the integrand
-that \(D\) has at most one internal critical point.
-The first piece uses \(A_b(Y)\), and each interior support point
-adds its coefficient to the count.
-It suffices to compare the endpoints, the support points of \(b\)
-in \((Y,Z)\), and the interior point where
-\(at-(1-\alpha)\kappa t^\alpha=A_b(t)\) in each open piece if it exists.
-For a finite set of scales one can compare its values directly.
+For the weighted estimate the moduli \(1,d,M,Md\) are held fixed as
+\(t\) varies. The selection of the twist prime below uses only
+\(u=M\).
+
+\teamanchor{proof.dirichlet-zero-free-line}%
+Extend each character \(\xi\bmod u\) by zero off the units of its declared
+modulus. Let \(\delta_\xi\) be \(1\) if \(\xi\) is principal and \(0\)
+otherwise, and put \(\widetilde L_\xi(s)=(s-1)^{\delta_\xi}L(s,\xi)\).
+The Euler product, differentiated in \(\Re s>1\), gives
+\begin{equation}\label{eq:common-character-series}
+ \sum_{n\ge1}\frac{\Lambda(n)\xi(n)}{n^s}
+  =-\frac{L'(s,\xi)}{L(s,\xi)}
+  =\delta_\xi\frac{s}{s-1}
+       -\frac{\widetilde L'_\xi(s)}{\widetilde L_\xi(s)}-\delta_\xi .
+\end{equation}
+\cite[(25.2.11), (25.15.1)]{dlmf}
+The product gives nonvanishing for \(\Re s>1\). The nonprincipal
+\(L\)-functions are entire. For the principal character the only pole
+is simple, at \(1\), with residue \(\varphi(u)/u\)
+\cite[\S25.15(i), (25.15.1)--(25.15.2)]{dlmf}.
+Thus \(\widetilde L_\xi\) extends holomorphically across \(1\).
+At modulus one, \(\zeta(s)=(s-1)^{-1}+\gamma+O(s-1)\), where
+\(\gamma\) is Euler's constant \cite[(25.2.4)--(25.2.5)]{dlmf}.
+\teamanchor{proof.fixed-character-count}%
+Let \(H_\xi(t)=\sum_{n\le t}\Lambda(n)\xi(n)-\delta_\xi t\).
+Summing \eqref{eq:weighted-fixed-pnt} against \(\xi\) gives
+\(H_\xi(t)=O_{u,B}(t/(\log t)^{B+1})\) for every \(B>0\).
+Apply the \hyperlink{proof.centered-ramp-tail}{continuous extension of \(C_b\)}
+with \(b(n)=\Lambda(n)\xi(n)\) and \(a=\delta_\xi\). Then
+\(C_b=-\widetilde L'_\xi/\widetilde L_\xi-\delta_\xi\) has finite
+boundary values. A zero of \(\widetilde L_\xi\) on \(\Re s=1\)
+would give its logarithmic derivative a pole there.
+This proves nonvanishing of
+\(\widetilde L_\xi\) on \(\Re s\ge1\) for every fixed modulus,
+including \(u=1\).
+
+\teamanchor{proof.character-ramp-residue}%
+For a character \(\xi\) of any fixed modulus, use
+\(b_\xi(n)=\Lambda(n)\xi(n)\), \(a=\delta_\xi\), and \(c=C_{b_\xi}(1)\)
+in \eqref{eq:common-ramp-mellin}. The transform \(\Phi_{b_\xi}\)
+continues meromorphically to \(\Re s>0\) and is holomorphic on
+\(\Re s\ge1\) by the boundary nonvanishing and the cancellation at \(1\).
+In the open strip, the residue of \(D_{b_\xi}=-L'/L\) is the
+negative of the zero order \(m_\xi(\rho)=\operatorname{ord}_\rho
+\widetilde L_\xi\). The poles are simple, so the ramp kernel gives
+\begin{equation}\label{eq:character-ramp-residue}
+ \operatorname{Res}_{s=\rho}\Phi_{b_\xi}(s)
+   =\frac{m_\xi(\rho)}{\rho(1-\rho)}\qquad (0<\Re\rho<1).
+\end{equation}
+Both sides are zero where \(\widetilde L_\xi(\rho)\ne0\).
 
 \subsection*{The signed remainder as a weighted prime sum}
+
+\paragraph{Conductors and Euler factors.}
+\teamanchor{proof.coprime-character-product}%
+The product of primitive characters of pairwise coprime conductors
+is primitive of conductor equal to their product. In fact, the
+Chinese remainder theorem lets us restrict the character to the
+units of one factor with all other coordinates equal to \(1\).
+If the product were induced from a proper divisor of the product
+modulus, this restriction would factor through a proper divisor
+of some factor conductor, contrary to primitivity.
+
+\teamanchor{proof.dirichlet-change-of-conductor}%
+If \(\xi\) modulo \(u\) is induced by \(\xi^*\) of conductor \(f\),
+their Euler products give the meromorphic identity
+\begin{equation}\label{eq:common-character-conductor}
+ L(s,\xi)=L(s,\xi^*)\prod_{\substack{p\mid u\\p\nmid f}}(1-\xi^*(p)p^{-s}).
+\end{equation}
+\cite[(25.15.4)]{dlmf}
+These finite factors are nonzero on \(\Re s>0\), since
+\(|\xi^*(p)p^{-s}|<1\) there.
+
+\paragraph{The primitive associates of the twists.}
+\teamanchor{proof.weighted-twist-conductor}%
+For a fixed character \(\xi\bmod M\), let \(\xi^*\) be its primitive
+associate of conductor \(f_\xi\mid M\). For a prime
+\(d\equiv9239\pmod M\), the character \(\psi_d=\xi^*\chi_d\) is primitive of
+conductor \(f_\xi d\) by the
+\hyperlink{proof.coprime-character-product}{coprime conductor rule},
+and is nonprincipal because \(d>1\). In particular
+\(\widetilde L_{\xi\chi_d}(s)=L(s,\xi\chi_d)\) at its declared modulus
+\(Md\), so \eqref{eq:common-character-conductor} gives
+\[
+ \widetilde L_{\xi\chi_d}(s)=L(s,\psi_d)
+      \prod_{\substack{p\mid M\\p\nmid f_\xi}}(1-\psi_d(p)p^{-s}).
+\]
 
 \teamanchor{proof.weighted-prime-series}%
 Keep \(M=18480\) and a fixed prime \(d\equiv9239\pmod M\). Write
@@ -79,30 +168,25 @@ Keep \(M=18480\) and a fixed prime \(d\equiv9239\pmod M\). Write
 real \(y\ge1\), define
 \begin{align*}
  \lambda_{d,Q}(n)&=\mathbf{1}_{n\equiv1\bmod Q}\Lambda(n)(1-\chi_d(n)),\\
- S_{d,Q}(y)&=\sum_{n\le y}\lambda_{d,Q}(n)\left(\frac1n-\frac1y\right),\\
- R_{d,Q}(y)&=S_{d,Q}(y)-\frac{\log y}{\varphi(Q)}-c_{d,Q}.
+ S_{d,Q}(y)&=\sum_{n\le y}\lambda_{d,Q}(n)\left(\frac1n-\frac1y\right).
 \end{align*}
-At \(Q=1\) the progression condition is automatic, with \(\varphi(1)=1\),
-and the weight is still \(\Lambda(n)(1-\chi_d(n))\).
-
-For any Dirichlet character \(\xi\), let \(\widetilde L_\xi(s)=L(s,\xi)\) for
-nonprincipal \(\xi\) and let \(\widetilde L_\xi(s)=(s-1)L(s,\xi)\) for
-principal \(\xi\), with the value at \(1\) supplied by continuation. The
-twist \(\xi\chi_d\) is a character modulo \(Qd\). Euler products are taken
-at the declared moduli. The regularized functions are holomorphic on
-\(\Re s>0\) and nonzero on \(\Re s\ge1\), as shown in the
-\hyperlink{proof.dirichlet-zero-free-line}{boundary calculation}.
-Put
+For either \(Q\), the primitive conductor \(f_\xi\) of a character
+\(\xi\bmod Q\) divides \(M\). By the
+\hyperlink{proof.coprime-character-product}{coprime conductor rule},
+the twist has conductor \(f_\xi d>1\) and is nonprincipal. At the declared moduli
+\(Q,Qd\), the regularized functions are holomorphic on \(\Re s>0\) and
+\hyperlink{proof.dirichlet-zero-free-line}{nonzero on \(\Re s\ge1\)}.
+Their quotient
+\[
+ \mathcal L_{d,Q}(s)=
+ \prod_{\xi\bmod Q}\frac{\widetilde L_\xi(s)}{\widetilde L_{\xi\chi_d}(s)}
+\]
+gives the centered series
 \begin{equation}\label{eq:weighted-centered-log-derivative}
- G_{d,Q}(s)=\frac{1}{\varphi(Q)}
- \left(\sum_{\xi\bmod Q}\left(
- \frac{\widetilde L'_{\xi\chi_d}(s)}{\widetilde L_{\xi\chi_d}(s)}
- -\frac{\widetilde L'_\xi(s)}{\widetilde L_\xi(s)}\right)-1\right),
- \qquad c_{d,Q}=\Re G_{d,Q}(1).
+ G_{d,Q}(s)=-\frac1{\varphi(Q)}
+   \left(\frac{\mathcal L'_{d,Q}(s)}{\mathcal L_{d,Q}(s)}+1\right).
 \end{equation}
-Since \((d,Q)=1\), the Chinese remainder theorem gives a unit modulo
-\(Qd\) that is \(1\) modulo \(Q\) and on which \(\chi_d\) is \(-1\).
-Hence every twist is nonprincipal. Let
+Let
 \(F_{d,Q}(s)=\sum_{n\ge1}\lambda_{d,Q}(n)n^{-s}\) for \(\Re s>1\).
 For every \(n\), character orthogonality gives
 \(\varphi(Q)\mathbf 1_{n\equiv1\bmod Q}(1-\chi_d(n))
@@ -113,15 +197,43 @@ therefore give
 \begin{equation}\label{eq:weighted-series}
  F_{d,Q}(s)=\frac{s}{\varphi(Q)(s-1)}+G_{d,Q}(s).
 \end{equation}
-Only the untwisted principal character contributes the pole term.
-The coefficients of \(F_{d,Q}\) are real, so \(G_{d,Q}\) is real for
-real \(s>1\) and, by continuation, at \(1\). Thus \(c_{d,Q}=G_{d,Q}(1)\).
+The single untwisted principal character accounts for the pole term
+and the subtraction of \(1/\varphi(Q)\).
+The regularized \(L\)-functions are holomorphic and nonzero at \(1\),
+so \(G_{d,Q}\) is holomorphic there. The series \(F_{d,Q}\) has real
+coefficients, so \(G_{d,Q}\) is real for real \(s>1\) and, by continuity,
+at \(1\). Put
+\[
+ c_{d,Q}=G_{d,Q}(1),\qquad
+ R_{d,Q}(y)=S_{d,Q}(y)-\frac{\log y}{\varphi(Q)}-c_{d,Q}.
+\]
 At \(Q=1\) there is just the untwisted function \((s-1)\zeta(s)\) and
 its twist \(L(s,\chi_d)\). The Laurent expansion of \(\zeta\) at \(1\) gives
 \(\widetilde L'_1(1)/\widetilde L_1(1)=\gamma\), so
 \(c_{d,1}=-1-\ell_d\) for
 \(\ell_d=\gamma-\Re(L'(1,\chi_d)/L(1,\chi_d))\).\footnote{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L23-L65}{Compact rewrite, definition of the error and evaluation at modulus one}.}
 
+\teamanchor{proof.weighted-fixed-scale-tail}%
+The same character decomposition combines the centered counts
+\[
+ H_{d,Q}(t):=\sum_{n\le t}\lambda_{d,Q}(n)-\frac{t}{\varphi(Q)}
+   =\frac1{\varphi(Q)}\sum_{\xi\bmod Q}
+      \bigl(H_\xi(t)-H_{\xi\chi_d}(t)\bigr).
+\]
+The \hyperlink{proof.fixed-character-count}{fixed-character estimate}
+at \(Q,Qd\) bounds this by \(O_{Q,d,B}(t(\log t)^{-B-1})\) for any
+\(B>0\). The centered series and its value at \(1\) are \(G_{d,Q}\)
+and \(c_{d,Q}\), respectively. The tail formula \eqref{eq:common-ramp-tail}
+therefore gives, as \(y\to\infty\),
+\begin{equation}\label{eq:weighted-fixed-remainder}
+ R_{d,Q}(y)=-\int_y^\infty H_{d,Q}(t)t^{-2}\,dt
+       =O_{Q,d,B}\bigl((\log y)^{-B}\bigr).
+\end{equation}
+\footnote{The
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L211-L237}{readable rewrite's fixed-modulus estimate}
+uses the same centering.}
+
+\teamanchor{proof.weighted-analytic-finish}%
 \teamanchor{proof.weighted-prime-identity}%
 Take the \hyperlink{proof.weighted-data}{same datum} used for the row
 comparison, with set \(\mathcal T\) of top places, set \(\mathcal J\) of
@@ -131,8 +243,8 @@ reduction of the place group from conductor \(N_1\) to \(M\), and thick
 places belong to the class \(-1\). If \(n\) is a unit modulo \(M\), it is a
 unit modulo \(N_1\) because \(N_1/M\) has only the prime factors \(2,3\),
 which divide \(M\). Then \(\tau\mapsto[-n]\tau\) sends the top fiber
-bijectively onto the class \(-n\). For the other \(n\) the place \([-n]\)
-is the identity. In either case the number of top places for which
+bijectively onto the class \(-n\). For a nonunit \(n\), \([-n]\) is
+the identity. In either case the number of top places for which
 \([-n]\tau\) is thick is \(J\mathbf{1}_{n\equiv1\bmod M}\).
 
 In \eqref{eq:weighted-remainder}, the nominal weight \(w\) equals \(a/x\)
@@ -168,111 +280,29 @@ This is the counting argument in the compact
 \subsection*{The error at the supplied second scale}
 
 \teamanchor{proof.weighted-second-scale}%
-\teamanchor{proof.fixed-modulus-pnt}%
-For each \(A>0\), Koukoulopoulos's progression theorem gives
-uniformly for \(t\ge3\), \(u\le(\log t)^A\) and \((r,u)=1\)
-\[
- \sum_{n\le t,\ n\equiv r\bmod u}\Lambda(n)
- =\frac{t}{\varphi(u)}
-  +O_A\!\left(t\exp\!\left(-c_A(\log t)^{3/5}
-                             (\log\log t)^{-1/5}\right)\right).
-\]
-The positive constant \(c_A\) is ineffective.
-\cite[Theorem~1.1, arXiv v3, p.~2]{f1koukoulopoulos}
-Take \(A=1\). Each fixed \(u\ge2\) satisfies the modulus bound
-eventually, and at this fixed modulus the error is
-\(O_{u,B}(t/(\log t)^{B+1})\) for every \(B>0\).
-For \(u=1\) take the odd class modulo \(2\) and restore the powers of
-\(2\), which have total weight \(O(\log t)\). Since
-\(\varphi(1)=\varphi(2)=1\), for every fixed \(u\ge1\), reduced class
-\(r\bmod u\) and \(B>0\), as real \(t\to\infty\),
-\begin{equation}\label{eq:weighted-fixed-pnt}
- \sum_{n\le t,\ n\equiv r\bmod u}\Lambda(n)
- =\frac{t}{\varphi(u)}+O_{u,B}\!\left(\frac{t}{(\log t)^{B+1}}\right).
+Fix \(d\) and \(0<\varepsilon<1/100\). At a sufficiently large
+first scale \(x\) with the two-scale identity
+\eqref{eq:weighted-prime-identity}, take \(\log x_1=x^{\varepsilon/6}\)
+and \(\log b=x^\varepsilon\).
+By the \hyperlink{proof.weighted-fixed-scale-tail}{fixed-modulus tail}
+\eqref{eq:weighted-fixed-remainder} with \(B>12/\varepsilon\),
+\(\lvert R_{d,Q}(x_1)\rvert\le x^{-2}\) for both moduli once \(x\)
+is sufficiently large. Using \(T/J\le\log b\) in the identity gives
+\begin{equation}\label{eq:weighted-second-scale-error}
+ R_{d,M}(x)\le \frac{m\operatorname{rem}}{maJ}
+                          +(1+x^\varepsilon)x^{-2}.
 \end{equation}
-For the weighted estimate the moduli \(1,d,M,Md\) are held fixed as
-\(t\) varies. The selection of the twist prime below uses only
-\(u=M\). The applications need only eventual estimates at those moduli.
-
-\teamanchor{proof.dirichlet-zero-free-line}%
-For any character \(\xi\bmod u\), let \(\delta_\xi\) be \(1\) if \(\xi\)
-is principal and \(0\) otherwise. The Euler product, differentiated
-in \(\Re s>1\), gives
-\begin{equation}\label{eq:common-character-series}
- \sum_{n\ge1}\frac{\Lambda(n)\xi(n)}{n^s}
-  =-\frac{L'(s,\xi)}{L(s,\xi)}
-  =\delta_\xi\frac{s}{s-1}
-       -\frac{\widetilde L'_\xi(s)}{\widetilde L_\xi(s)}-\delta_\xi .
-\end{equation}
-\cite[(25.2.11), (25.15.1)--(25.15.4)]{dlmf}
-The product gives nonvanishing for \(\Re s>1\). The nonprincipal
-\(L\)-functions are entire, and the factor \(s-1\) removes the
-principal pole. Summing \eqref{eq:weighted-fixed-pnt} against \(\xi\)
-gives \(H_b(t)=O_{u,B}(t/(\log t)^{B+1})\) for
-\(b(n)=\Lambda(n)\xi(n)\), \(a=\delta_\xi\) in
-\eqref{eq:common-ramp-count}. Therefore
-\(-\widetilde L'_\xi(s)/\widetilde L_\xi(s)-\delta_\xi
-=s\int_1^\infty H_b(t)t^{-s-1}\,dt\) there. The integral has a finite
-limit along each horizontal approach from the right to \(\Re s=1\).
-A zero of \(\widetilde L_\xi\) at any such point would give a pole
-of its logarithmic derivative. This proves nonvanishing of
-\(\widetilde L_\xi\) on \(\Re s\ge1\) for every fixed modulus,
-including \(u=1\).
-
-For \(Q\in\{M,1\}\), write \(A_{d,Q}(t)=\sum_{n\le t}\lambda_{d,Q}(n)\)
-and \(H_{d,Q}(t)=A_{d,Q}(t)-t/\varphi(Q)\).
-Apply \eqref{eq:weighted-fixed-pnt} to the reduced classes modulo \(Qd\)
-that are \(1\) modulo \(Q\). By the Chinese remainder theorem the weights
-\(1-\chi_d\) on these classes sum to \(d-1\), and
-\(\varphi(Qd)=(d-1)\varphi(Q)\). Among the remaining terms, only powers
-of \(d\) can have \(\Lambda(n)\ne0\) and \(n\equiv1\bmod Q\), and their
-total weight is \(O(\log t)\). Thus for every \(B>0\),
-\[
- H_{d,Q}(t)=O_{Q,d,B}\!\left(t(\log t)^{-B-1}\right).
-\]
-With \(b=\lambda_{d,Q}\), \(a=1/\varphi(Q)\), the series
-\eqref{eq:weighted-series} gives \(C_b=G_{d,Q}\). Then
-\eqref{eq:common-ramp-count} reads
-\begin{equation}\label{eq:weighted-centered-count}
- \int_1^\infty H_{d,Q}(t)t^{-s-1}\,dt
- =\frac{F_{d,Q}(s)}{s}-\frac{1}{\varphi(Q)(s-1)}
- =\frac{G_{d,Q}(s)}{s} \qquad (\Re s>1).
-\end{equation}
-Since \(c_{d,Q}=G_{d,Q}(1)\) by the series calculation, this is the
-centering in \eqref{eq:common-ramp-tail}. For all sufficiently large real \(y\),
-\begin{equation}\label{eq:weighted-fixed-remainder}
- R_{d,Q}(y)=-\int_y^\infty H_{d,Q}(t)t^{-2}\,dt
- =O_{Q,d,B}\big((\log y)^{-B}\big).
-\end{equation}
-This verifies the centering in the compact identity at both moduli.\footnote{The
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L211-L237}{readable rewrite's fixed-modulus estimate}
-uses the same centering.}
-
-Fix \(0<\varepsilon<1/100\) as well as \(d\). Let \(x\) be a sufficiently
-large first scale carrying the matching datum and row comparison.
-The selected argument uses the \hyperlink{proof.weighted-square-selection}{test squares}
-specified below. The original auxiliary scale satisfies
-\(\log x_1=x^{\varepsilon/6}\), and \(\log b=x^\varepsilon\).
-Choose \(B>12/\varepsilon\) in \eqref{eq:weighted-fixed-remainder}.
-The implied constants at the two fixed moduli are then absorbed by the
-exponent margin, so \(\lvert R_{d,M}(x_1)\rvert\) and
-\(\lvert R_{d,1}(x_1)\rvert\) are at most \(x^{-2}\) for all sufficiently
-large \(x\). Divide \(m\operatorname{rem}\le fa(\log b)^5\) by \(maJ>0\).
-Using \eqref{eq:weighted-prime-identity}, \(f=\varphi(M)T\),
-\(T/J\le\log b\), and \(m\ge\sqrt x\) gives
-\begin{align*}
- R_{d,M}(x)
- &\le \frac{f(\log b)^5}{mJ}
-       +R_{d,M}(x_1)-\frac{T}{J}R_{d,1}(x_1)\\
- &\le \varphi(M)x^{-1/2+6\varepsilon}+(1+x^\varepsilon)x^{-2}.
-\end{align*}
-Since \(x^{2\varepsilon}\) eventually exceeds \(\varphi(M)+2\), this is
+For every sufficiently large integer square, divide the signed
+estimate \eqref{eq:weighted-star} by \(maJ>0\) on the same datum.
+Since \(f=\varphi(M)T\), \(T/J\le\log b\) and \(m\ge\sqrt x\), it
+contributes at most \(C_{d,\varepsilon}\varphi(M)x^{-1/2+5\varepsilon}\)
+to \eqref{eq:weighted-second-scale-error}. With \(M\) fixed, the
+factor \(\varphi(M)\) and the second-scale error
+\((1+x^\varepsilon)x^{-2}=o(x^{-1/2+5\varepsilon})\) can be absorbed
+into a constant \(C_{d,\varepsilon}>0\) such that
 \begin{equation}\label{eq:weighted-square-bound}
- R_{d,M}(x)\le x^{-1/2+8\varepsilon}
- \qquad\text{at every such sufficiently large }x.
+ R_{d,M}(x)\le C_{d,\varepsilon} x^{-1/2+5\varepsilon}.
 \end{equation}
-The fixed-modulus theorem controls the errors at the supplied second scale.
-The saving at the first scale comes from the comparison on the common rows.
 
 \subsection*{One twist prime for the entire character family}
 
@@ -288,43 +318,11 @@ The class is a unit because \(a_0^2\equiv1\pmod M\). Its primes satisfy
 \(d_k\equiv7\pmod8\), \(M\mid2(d_k+1)\) and \(M\nmid d_k+1\), as
 required by the arithmetic datum.
 
-\paragraph{Conductors and Euler factors.}
-\teamanchor{proof.coprime-character-product}%
-The product of primitive characters of pairwise coprime conductors
-is primitive of conductor equal to their product. In fact, the
-Chinese remainder theorem lets us restrict the character to the
-units of one factor with all other coordinates equal to \(1\).
-If the product were induced from a proper divisor of the product
-modulus, this restriction would factor through a proper divisor
-of some factor conductor, contrary to primitivity.
-
-\teamanchor{proof.dirichlet-change-of-conductor}%
-If \(\xi\) modulo \(u\) is induced by \(\xi^*\) of conductor \(f\),
-their Euler products give the meromorphic identity
-\begin{equation}\label{eq:common-character-conductor}
- L(s,\xi)=L(s,\xi^*)\prod_{\substack{p\mid u\\p\nmid f}}(1-\xi^*(p)p^{-s}).
-\end{equation}
-\cite[(25.15.4)]{dlmf}
-These finite factors are nonzero on \(\Re s>0\), since
-\(|\xi^*(p)p^{-s}|<1\) there.
-
-\paragraph{The candidate twists.}
-\teamanchor{proof.weighted-twist-conductor}%
-For a fixed character \(\xi\bmod M\), let \(\xi^*\) be its primitive
-associate of conductor \(f_\xi\mid M\). At a candidate prime \(d\) in the
-class \(a_0\), the character \(\psi_d=\xi^*\chi_d\) is primitive of
-conductor \(f_\xi d\) by the
-\hyperlink{proof.coprime-character-product}{coprime conductor rule},
-and is nonprincipal because \(d>1\). In particular
-\(\widetilde L_{\xi\chi_d}(s)=L(s,\xi\chi_d)\) at its declared modulus
-\(Md\), so \eqref{eq:common-character-conductor} gives
-\[
- \widetilde L_{\xi\chi_d}(s)=L(s,\psi_d)
-      \prod_{\substack{p\mid M\\p\nmid f_\xi}}(1-\psi_d(p)p^{-s}).
-\]
-A failure of
-\eqref{eq:weighted-twist-free} for this candidate therefore supplies a zero
-of \(L(s,\psi_d)\) in \(\beta_k\le\Re s\le1\), \(|\Im s|\le k\), by
+For each \(\xi\bmod M\), the
+\hyperlink{proof.weighted-twist-conductor}{primitive twist} at a candidate
+\(d\) is \(\psi_d=\xi^*\chi_d\). A failure of
+\eqref{eq:weighted-twist-free} therefore supplies a zero of
+\(L(s,\psi_d)\) in \(\beta_k\le\Re s\le1\), \(|\Im s|\le k\), by
 nonvanishing for \(\Re s>1\).
 
 \teamanchor{proof.weighted-twist-exceptions}%
@@ -344,20 +342,14 @@ Dirichlet polynomials and the quadratic large sieve.
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean\#L679-L722}{readable count after the Gaussian estimate}.}
 
 \teamanchor{proof.weighted-mollified-zero-test}%
-For integral \(X\ge3\), take \(U=\lfloor X^{\Delta/4}\rfloor\) and
-\(P=\lfloor X/U\rfloor\). Then \(N=UP\le X\) and \(P\ge U\).
-For a primitive nonprincipal character \(\psi\) of conductor \(q\),
-the P\'olya--Vinogradov inequality gives
-\(|A_\psi(t)|\ll\sqrt q\log(2q)\) for \(A_\psi(t)=\sum_{n\le t}\psi(n)\).
-Indeed its finite Fourier coefficients have modulus \(\sqrt q\) at
-unit frequencies and vanish at nonunits. A change of variable shows
-that the coefficients at units differ by unit-modulus factors.
-For a nonunit frequency \(h\), multiplication by a unit congruent to
-\(1\bmod q/(q,h)\) on which \(\psi\) is nontrivial fixes the additive
-phase, giving zero. Such a unit exists by primitivity, and finite
-Parseval then gives the magnitude \(\sqrt q\).
-Fourier inversion and the geometric-sum bound
-\(O(q/\min(h,q-h))\) for \(1\le h<q\) give the inequality.
+Put \(U=\lfloor X^{\Delta/4}\rfloor\), \(P=\lfloor X/U\rfloor\) and
+\(N=UP\le X\). Since \(U^2\le X\), we have \(P\ge U\).
+For a primitive character \(\psi\) of conductor \(q>1\),
+P\'olya--Vinogradov \cite[(9.16), p.~307]{z6montgomery-vaughan}
+gives
+\[
+ |A_\psi(t)|\le\sqrt q\log q,\qquad A_\psi(t)=\sum_{n\le t}\psi(n).
+\]
 For \(\Re s>0\), partial summation gives
 \[
  L(s,\psi)-\sum_{n\le P}\psi(n)n^{-s}
@@ -399,11 +391,12 @@ coefficients gives
      \sum_{\substack{n,m\le N\\nm\text{ a square}}}|a_n a_m|
  \qquad(\alpha>0).
 \]
-\cite[Corollary~2, p.~238]{f1heath-brown}\footnote{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf\#page=4}{Heath-Brown, original printing, Corollary~2 on p.~238}.}
+\cite[Corollary~2, p.~238]{f1heath-brown}
 
-Apply the inequality with \(Q_0=X\) to the distinct real primitive
-characters \(\chi_d\). The fixed factor \(\xi^*(n)\) occurs in
-\(a_n=b_{U,P}(n)\xi^*(n)n^{-s}\) on \(U<n\le N\).
+Take \(Q_0=X\) and restrict the sum to the distinct real primitive
+characters \(\chi_d\). Use \(a_n=b_{U,P}(n)\xi^*(n)n^{-s}\) on
+\(U<n\le N\), zero elsewhere, so the fixed, possibly nonreal character
+\(\xi^*\) enters the coefficients.
 For \(\Re s\ge1/2+\Delta/2\), the divisor bound
 \(\tau(n)\ll_\Delta n^{\Delta/8}\) gives
 \[
@@ -428,8 +421,9 @@ rectangle
  \mathcal R=\bigl\{s:1/2+\Delta/2\le\Re s\le1+\Delta/2,\
                           |\Im s|\le k+\Delta/2\bigr\}.
 \]
-The finite Dirichlet polynomial \(E_d\) is entire. The submean inequality
-for \(|E_d|^2\) on that disk, followed by \eqref{eq:weighted-mollified-zero-test}, gives
+Expand the entire function \(E_d\) in powers of \(s-\rho_d\) and
+integrate on circles. The mean of \(|E_d|^2\) on the disk is at
+least \(|E_d(\rho_d)|^2\). Using \eqref{eq:weighted-mollified-zero-test} gives
 \[
  \frac{\#\mathcal B_\xi(X)}4
  \le \frac{4}{\pi\Delta^2}
@@ -461,53 +455,28 @@ In particular \(\alpha=2/(3k-2)\) gives
 \(O_{M,k}(X^{1-2/(3k-2)})\).
 \cite[Corollary~1 and Theorem~3]{f1heath-brown}
 
-\subsection*{One test square per block}
-
-\teamanchor{proof.weighted-square-selection}%
-Hold \(M,k,d_k\) fixed. For each integer \(j\ge1\), put \(X_j=2^{2^j}\).
-Both endpoints of \([X_j,X_{j+1}]\) are squares, so its set of integer
-squares is finite and nonempty. Choose the least square \(y_j\) in this
-interval maximizing
-\begin{equation}\label{eq:weighted-square-selection}
- S_{d_k,M}(y)-\frac{\log y}{\varphi(M)}-\tfrac12 y^{\beta_k-1}.
-\end{equation}
-This also maximizes \(R_{d_k,M}(y)-\tfrac12 y^{\beta_k-1}\), since the
-centering constant \(c_{d_k,M}\) is common to all points. This is the
-\hyperlink{proof.centered-ramp-maximum}{centered ramp maximum} on the
-finite square set, with \(b=\lambda_{d_k,M}\), \(a=1/\varphi(M)\),
-\(\alpha=\beta_k\) and \(\kappa=1/2\). The weights specify the test
-squares before any arithmetic datum is chosen at them.
+\subsection*{Interpolation from integer squares}
 
 \teamanchor{proof.weighted-squares}%
-At each selected \(y_j\) use the matching datum and row comparison with
-\(d=d_k\) and \(\varepsilon=\varepsilon_k\). Put
-\(\alpha_k=1/2+8\varepsilon_k=1/2+1/(2k)<\beta_k\). By
-\eqref{eq:weighted-square-bound}, \(R_{d_k,M}(y_j)\le y_j^{\alpha_k-1}\)
-for all large \(j\), since \(y_j\ge X_j\to\infty\) and the threshold is
-fixed. Eventually \(y_j^{\alpha_k-1}\le\tfrac12 y_j^{\beta_k-1}\).
-The centered ramp maximum rule gives
-\(R_{d_k,M}(y)\le\tfrac12 y^{\beta_k-1}\) at every square in that interval.
-The consecutive intervals \([X_j,X_{j+1}]\) cover the entire tail, hence
-the last inequality holds at all sufficiently large squares.
-
-For real \(x\ge1\) put \(y=\lceil\sqrt x\rceil^2\). Because the weights
-are nonnegative and each kernel \((1/n-1/x)_+\) is nondecreasing in \(x\),
-\(S_{d_k,M}(x)\le S_{d_k,M}(y)\). For sufficiently large \(x\) we obtain
-\begin{align*}
- R_{d_k,M}(x)
- &\le R_{d_k,M}(y)+\frac{\log(y/x)}{\varphi(M)}\\
- &\le \tfrac12 x^{\beta_k-1}+\frac{2}{\varphi(M)\sqrt x}
- \le x^{\beta_k-1}.
-\end{align*}
-Here \(\beta_k<1\), and \(\log(y/x)\le2\log(1+x^{-1/2})\le2x^{-1/2}\).
-The second half of the power bound absorbs the correction because
-\(x^{\beta_k-1/2}\to\infty\). Thus
+Fix \(d=d_k\) and \(\varepsilon=\varepsilon_k\).
+For real \(t\ge1\), let
+\(x=\lceil\sqrt t\rceil^2\) be the upper adjacent square.
+Each kernel \((1/n-1/t)_+\) is nondecreasing in \(t\), so the
+nonnegative weights give \(S_{d_k,M}(t)\le S_{d_k,M}(x)\).
+The centering constant is the same at the two scales. Thus
+\(R_{d_k,M}(t)\le R_{d_k,M}(x)+\log(x/t)/\varphi(M)\).
+Here \(\log(x/t)\le2\log(1+t^{-1/2})\le2t^{-1/2}\).
+Since \(-1/2+5\varepsilon_k<0\), the bound
+\eqref{eq:weighted-square-bound} at \(x\ge t\) is at most
+\(C_{d_k,\varepsilon_k}t^{-1/2+5\varepsilon_k}\).
+This and the centering correction \(2/(\varphi(M)\sqrt t)\) are
+\(o(t^{\beta_k-1})\), since \(\beta_k=1/2+16\varepsilon_k\).
+Thus
 \begin{equation}\label{eq:weighted-real-bound}
- R_{d_k,M}(x)\le x^{\beta_k-1}\qquad\text{for every sufficiently large real }x.
+ R_{d_k,M}(t)\le R_{d_k,M}(x)+\frac{2}{\varphi(M)\sqrt t}
+ \le t^{\beta_k-1}
 \end{equation}
-The size threshold may depend on \(k\) and on its chosen prime \(d_k\).
-The \hyperlink{proof.weighted-window-variant}{power-window variant}
-uses its own intervals with a positive-majorant criterion.
+for all sufficiently large real \(t\).
 
 \subsection*{The polar transform and Landau's lemma}
 
@@ -527,65 +496,57 @@ and the shared calculation gives
    -\frac{1}{\varphi(Q)(s-1)^2}-\frac{c_{d,Q}}{s-1}
    =\frac{G_{d,Q}(s)/s-c_{d,Q}}{s-1}.
 \end{equation}
-The formula continues meromorphically to \(\Re s>0\), and the shared
-calculation removes the apparent pole at \(1\). The nonvanishing of the
-regularized \(L\)-functions makes \(\Phi_{d,Q}\) holomorphic at every other
-point with \(\Re s\ge1\). At each point
-\(\rho\) with \(0<\Re\rho<1\), a logarithmic derivative has at most a
-simple pole with residue equal to its zero order. Thus the poles there
-are at most simple and the residue, taken to be zero at a regular point,
-is
+The quotient \(\mathcal L_{d,Q}\) is holomorphic and nonvanishing
+on \(\Re s\ge1\), and \(c_{d,Q}=G_{d,Q}(1)\) gives cancellation at \(1\).
+Hence \(\Phi_{d,Q}\) continues meromorphically to \(\Re s>0\)
+with at most simple poles in \(0<\Re s<1\). The logarithmic derivative
+of \(\mathcal L_{d,Q}\) has residue \(\operatorname{ord}_\rho\mathcal L_{d,Q}\)
+at \(\rho\), negative at a pole of the quotient. Dividing the residue
+of \(G_{d,Q}\) by \(\rho(\rho-1)\) gives
 \begin{equation}\label{eq:weighted-residue}
  r_{d,Q}(\rho)=
- \frac{\displaystyle\sum_{\xi\bmod Q}
-       \bigl(\operatorname{ord}_\rho\widetilde L_\xi-
-             \operatorname{ord}_\rho\widetilde L_{\xi\chi_d}\bigr)}
+ \frac{\operatorname{ord}_\rho\mathcal L_{d,Q}}
       {\varphi(Q)\rho(1-\rho)}.
 \end{equation}
 This is the residue convention of the compact
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L66-L90}{polar-transform theorem}.
 
+\teamanchor{proof.weighted-real-residue-sign}%
+Take \(d=d_k\) and \(Q=M\). For every real \(\beta_k<\sigma<1\),
+\eqref{eq:weighted-twist-free} makes every denominator factor of
+\(\mathcal L_{d_k,M}\) nonzero. The quotient is holomorphic there,
+so its order is nonnegative and \eqref{eq:weighted-residue}
+gives \(r_{d_k,M}(\sigma)\ge0\).
+At real \(\sigma\ge1\) the transform is holomorphic. Hence every real
+pole above \(\beta_k\) has positive residue.
+
 \teamanchor{proof.weighted-landau}%
-Take \(d=d_k\), \(Q=M\), and put \(\beta=\beta_k\). For every real
-\(\beta<\sigma<1\), all the twisted orders at \(\sigma\) vanish by
-\eqref{eq:weighted-twist-free}, and the denominator in
-\eqref{eq:weighted-residue} is positive. Thus \(r_{d,M}(\sigma)\ge0\).
-At real \(\sigma\ge1\) there is no pole. These are the signs on the whole
-real interval \(\sigma>\beta\) required by the compact
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L84-L123}{one-sided Landau lemma}.
+Write \(d=d_k\) and \(\beta=\beta_k\), and use the
+\hyperlink{proof.weighted-real-residue-sign}{real residue signs}
+for this \(d\) and \(\beta\).
+\footnote{See the compact \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L31}{one-sided criterion}.}
 
-Put \(E(v)=R_{d,M}(e^v)\). The ramp kernels are continuous and locally only
-finitely many are nonzero, so \(E\) is continuous. By
-\eqref{eq:weighted-real-bound}, take
-\(K\ge1\) large enough that \(g(v)=K e^{\beta v}-e^v E(v)\ge0\) for
-all \(v\ge0\). Its Laplace transform is
+By \eqref{eq:weighted-real-bound} and continuity on compact intervals, choose
+\(K>0\) so that \(A(x)=Kx^{\beta-1}-R_{d,M}(x)\ge0\) for all \(x\ge1\).
+For \(\Re s>1\) the defining transform gives
 \[
- P(s)=\int_0^\infty g(v)e^{-sv}\,dv
-     =\frac{K}{s-\beta}-\Phi_{d,M}(s) \qquad (\Re s>2).
+ P(s)=\int_1^\infty A(x)x^{-s}\,dx
+     =\frac{K}{s-\beta}-\Phi_{d,M}(s).
 \]
-Suppose the abscissa of convergence \(\sigma_c\) of the nonnegative
-integral satisfies \(\sigma_c>\beta\). In \(\Re s>\sigma_c\) the integral
-is holomorphic and agrees with the displayed expression by continuation.
-At \(\sigma_c\) that expression has at most a simple pole, with residue
-\(-r_{d,M}(\sigma_c)\le0\). For real \(s>\sigma_c\), the integral gives
-\((s-\sigma_c)P(s)\ge0\). Its limit as \(s\downarrow\sigma_c\) is the
-residue, hence the residue is zero and \(P\) is holomorphic in a
-neighborhood of \(\sigma_c\).
-
-Choose a real center \(a>\sigma_c\) so close to \(\sigma_c\) that the
-Taylor series of \(P\) at \(a\) converges at some real \(a-\delta<\sigma_c\).
-The derivatives at \(a\) are obtained by differentiating the integral in
-its half-plane of convergence. Positivity of \(g\) and monotone
-convergence give
-\[
- \sum_{j\ge0}\frac{P^{(j)}(a)(-\delta)^j}{j!}
- =\int_0^\infty g(v)e^{-av}\sum_{j\ge0}\frac{(\delta v)^j}{j!}\,dv
- =\int_0^\infty g(v)e^{-(a-\delta)v}\,dv.
-\]
-The left side is finite, contradicting the abscissa. It follows that
-\(P\) is holomorphic for \(\Re s>\beta\), and by the continuation formula
-so is \(\Phi_{d,M}\). In particular \(r_{d,M}(\rho)=0\) for
-\(\Re\rho>\beta\).
+The integral for \(P\) is holomorphic to the right of its abscissa
+of convergence \(\sigma_c\). Since \(A\) is continuous and nonnegative
+on \([1,\infty)\), Landau's lemma gives a singularity at \(\sigma_c\)
+whenever that abscissa is finite
+\cite[Lemma~15.1, p.~463]{z6montgomery-vaughan}.
+If \(\sigma_c>\beta\),
+the displayed continuation has at most a simple pole at \(\sigma_c\) with
+residue \(-r_{d,M}(\sigma_c)\le0\). Since the integral gives
+\(P(\sigma)\ge0\) for real \(\sigma>\sigma_c\), the limit of
+\((\sigma-\sigma_c)P(\sigma)\) there is nonnegative. The singularity is
+therefore removable, contradicting Landau's lemma.
+Thus \(\sigma_c\le\beta\), and the integral and the continuation formula
+give holomorphy of \(\Phi_{d,M}\) on \(\Re s>\beta\). In particular
+\(r_{d,M}(\rho)=0\) for \(\Re\rho>\beta\).
 
 \subsection*{The classical zeta target}
 
@@ -598,13 +559,12 @@ conductor-one principal character induces the principal character
 \[
  \widetilde L_{\xi_0}(s)=(s-1)\zeta(s)\prod_{p\mid M}(1-p^{-s}).
 \]
-The finite factors are nonzero at \(\rho\), so the
-untwisted principal term contributes a positive zero order to
-the numerator of \eqref{eq:weighted-residue}. All other untwisted orders
-are nonnegative and all twisted orders vanish by
-\eqref{eq:weighted-twist-free}. The residue is then nonzero, contrary to
-Landau's lemma. This proves the right-strip exclusion for the classical
-zeta function.
+The multiplier of \(\zeta(s)\) is nonzero at \(\rho\). The other
+numerator factors of \(\mathcal L_{d_k,M}\) are holomorphic there,
+and \eqref{eq:weighted-twist-free} makes all its denominator factors
+nonzero. Thus the quotient has positive order and the residue in
+\eqref{eq:weighted-residue} is nonzero, contrary to
+holomorphy of \(\Phi_{d,M}\) on \(\Re s>\beta_k\).
 
 The compact source's
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L169-L197}{Dirichlet GRH deduction}
